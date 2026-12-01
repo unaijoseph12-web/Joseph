@@ -2073,7 +2073,7 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
   function moveWorldDrag(e) {
     const d=dragState.current;
     if(!d || d.pointerId!==e.pointerId) return;
-    setCamera(c=>({...c,x:d.originX+(e.clientX-d.startX),y:d.originY+(e.clientY-d.startY)}));
+    setCamera(c=>({...c,x:d.originX+(e.clientX-d.startX)*Number(prefs.cameraSensitivity||1),y:d.originY+(e.clientY-d.startY)*Number(prefs.cameraSensitivity||1)}));
   }
   function stopWorldDrag() { dragState.current=null; }
   function openWorldHub(z,e) {
@@ -2111,8 +2111,49 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
         <button className={'jw-tab '+(tab==='journey'?'active':'')} onClick={()=>setTab('journey')}>🗺️ Justice World</button>
         <button className={'jw-tab '+(tab==='cases'?'active':'')} onClick={()=>setTab('cases')}>📁 My Cases</button>
         <button className={'jw-tab '+(tab==='appointments'?'active':'')} onClick={()=>setTab('appointments')}>📅 Appointments</button>
-        <button className={'jw-tab '+(tab==='payments'?'active':'')} onClick={()=>setTab('payments')}>💳 Payments</button>
+
+        <button className={'jw-tab '+(tab==='settings'?'active':'')} onClick={()=>setTab('settings')}>⚙️ Settings</button>
       </div>
+      {tab==='settings' && <section className="jw-panel">
+        <div className="jw-eyebrow">CONTROL CENTRE</div><h2>Settings &amp; preferences</h2>
+        <p className="jw-muted">Preferences are saved in this browser for your account. They do not change your justice case records.</p>
+        <div className="jw-settings">
+          <nav className="jw-settings-nav" aria-label="Settings categories">
+            {[['profile','👤 Profile'],['audio','🔊 Audio'],['display','🗺️ Map & display'],['accessibility','♿ Accessibility'],['notifications','🔔 Notifications'],['privacy','🔐 Privacy'],['progress','🏆 Game progress'],['help','❔ Help']].map(([id,label])=><button key={id} className={settingsSection===id?'active':''} onClick={()=>setSettingsSection(id)}>{label}</button>)}
+          </nav>
+          <div className="jw-settings-content">
+            {settingsSection==='profile' && <><h3>Player profile &amp; personalisation</h3><p className="jw-settings-intro">Your optional nickname is separate from your verified account identity.</p>
+              <div className="jw-setting-row"><div><strong>Display name (gameworld only)</strong><small>Does not change your verified account name.</small></div><div className="jw-setting-control"><input type="text" maxLength="32" value={prefs.displayName} onChange={e=>updatePref('displayName',e.target.value)} placeholder={displayName.split('@')[0]}/></div></div>
+              <div className="jw-setting-row"><div><strong>Interface language</strong><small>Some screens may still appear in English until translation is completed.</small></div><div className="jw-setting-control"><select value={prefs.language} onChange={e=>updatePref('language',e.target.value)}><option>English</option><option>Kinyarwanda</option><option>Français</option></select></div></div>
+              <div className="jw-setting-row"><div><strong>School or team tag</strong><small>Not required for justice services and not collected here.</small></div><div className="jw-setting-control">Not enabled</div></div></>}
+            {settingsSection==='audio' && <><h3>Audio &amp; feedback</h3><p className="jw-settings-intro">Preferences are saved; sound and vibration are not yet connected to playback.</p>
+              <div className="jw-setting-row"><div><strong>Master volume · {prefs.masterVolume}%</strong></div><div className="jw-setting-control"><input type="range" min="0" max="100" value={prefs.masterVolume} onChange={e=>updatePref('masterVolume',Number(e.target.value))}/></div></div>
+              {[[ 'music','Background music'],['soundEffects','Sound effects'],['vibration','Mobile vibration']].map(([k,label])=><div className="jw-setting-row" key={k}><div><strong>{label}</strong></div><div className="jw-setting-control"><input type="checkbox" checked={!!prefs[k]} onChange={e=>updatePref(k,e.target.checked)}/></div></div>)}</>}
+            {settingsSection==='display' && <><h3>Map &amp; visual display</h3><p className="jw-settings-intro">Choose your preferred visual settings.</p>
+              <div className="jw-setting-row"><div><strong>Graphics quality</strong></div><div className="jw-setting-control"><select value={prefs.graphics} onChange={e=>updatePref('graphics',e.target.value)}><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="battery">Battery saver</option></select></div></div>
+              <div className="jw-setting-row"><div><strong>Theme</strong></div><div className="jw-setting-control"><select value={prefs.theme} onChange={e=>updatePref('theme',e.target.value)}><option value="system">System</option><option value="light">Day / light</option><option value="dark">Night / dark</option></select></div></div>
+              <div className="jw-setting-row"><div><strong>Camera sensitivity · {Number(prefs.cameraSensitivity).toFixed(1)}×</strong></div><div className="jw-setting-control"><input type="range" min="0.5" max="2" step="0.1" value={prefs.cameraSensitivity} onChange={e=>updatePref('cameraSensitivity',Number(e.target.value))}/></div></div>
+              <div className="jw-setting-row"><div><strong>Auto-centre map</strong></div><div className="jw-setting-control"><input type="checkbox" checked={prefs.autoCenter} onChange={e=>updatePref('autoCenter',e.target.checked)}/></div></div>
+              <div className="jw-setting-row"><div><strong>Text size</strong></div><div className="jw-setting-control"><select value={prefs.textSize} onChange={e=>updatePref('textSize',e.target.value)}><option value="small">Small</option><option value="normal">Normal</option><option value="large">Large</option></select></div></div></>}
+            {settingsSection==='accessibility' && <><h3>Accessibility</h3><p className="jw-settings-intro">Some options are saved preferences and need further implementation across the app.</p>
+              {[[ 'reducedMotion','Reduce motion'],['highContrast','High contrast'],['colorFriendly','Colour-friendly indicators'],['screenReader','Screen-reader support']].map(([k,label])=><div className="jw-setting-row" key={k}><div><strong>{label}</strong></div><div className="jw-setting-control"><input type="checkbox" checked={!!prefs[k]} onChange={e=>updatePref(k,e.target.checked)}/></div></div>)}</>}
+            {settingsSection==='notifications' && <><h3>Notifications</h3><p className="jw-settings-intro">No email or push notification is sent until a provider and consent workflow are configured.</p>
+              {[[ 'dailyReminders','Daily quest reminders'],['leaderboardAlerts','Leaderboard updates']].map(([k,label])=><div className="jw-setting-row" key={k}><div><strong>{label}</strong></div><div className="jw-setting-control"><input type="checkbox" checked={!!prefs[k]} onChange={e=>updatePref(k,e.target.checked)}/></div></div>)}</>}
+            {settingsSection==='privacy' && <><h3>Privacy &amp; account data</h3><p className="jw-settings-intro">Case records and account identity remain separate from gameworld preferences.</p>
+              <div className="jw-setting-row"><div><strong>Leaderboard visibility</strong><small>Local preference only; public leaderboard visibility is not enabled.</small></div><div className="jw-setting-control"><input type="checkbox" checked={!!prefs.leaderboardVisible} onChange={e=>updatePref('leaderboardVisible',e.target.checked)}/></div></div>
+              <div className="jw-setting-row"><div><strong>Export settings</strong><small>Exports preferences only—not cases, identity documents or passwords.</small></div><div className="jw-setting-control"><button type="button" className="jw-secondary" onClick={exportSettings}>Export settings</button></div></div></>}
+            {settingsSection==='progress' && <><h3>Game progress &amp; achievements</h3><p className="jw-settings-intro">Game points never affect case priority or justice outcomes.</p>
+              <div className="jw-setting-row"><div><strong>Reset demo game progress</strong><small>Only removes a dedicated gameworld demo key. Cases, appointments and account details are preserved.</small></div><div className="jw-setting-control"><button type="button" className="jw-danger-button" onClick={resetGameProgress}>Reset game progress</button></div></div>
+              <div className="jw-setting-row"><div><strong>Save sync</strong><small>Preferences are stored in this browser; cloud sync is not connected.</small></div><div className="jw-setting-control">Local only · not synced</div></div></>}
+            {settingsSection==='help' && <><h3>Help, tutorial &amp; credits</h3>
+              <div className="jw-setting-row"><div><strong>Getting started</strong><small>Explore a hub, submit a case, then use My Cases to review its status.</small></div><div className="jw-setting-control"><button className="jw-secondary" onClick={()=>setTab('journey')}>Open Justice World</button></div></div>
+              <div className="jw-setting-row"><div><strong>Ask Unai</strong><small>Get general guidance; Unai is not a lawyer.</small></div><div className="jw-setting-control"><button className="jw-secondary" onClick={onOpenUnai}>Open Ask Unai</button></div></div>
+              <div className="jw-setting-row"><div><strong>Platform status</strong><small>Independent prototype concept, not an official government service.</small></div><div className="jw-setting-control">Prototype</div></div></>}
+            {settingsNotice && <div className="jw-settings-note" role="status">{settingsNotice}</div>}
+            <button type="button" className="jw-secondary" style={{marginTop:16}} onClick={()=>{setPrefs(defaultSettings);setSettingsNotice('Preferences restored to defaults on this device.')}}>Restore default preferences</button>
+          </div>
+        </div>
+      </section>}
       {tab==='journey' && <div className="jw-layout">
         <section className="jw-panel">
           <div className="jw-eyebrow">EXPLORE RWANDA</div><h2>Choose your service zone</h2>
