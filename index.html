@@ -344,7 +344,35 @@
 .jw-panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow-card)}
 .jw-panel h2{font-size:22px;margin:5px 0 8px}
 .jw-muted{font-size:13px;line-height:1.6;color:var(--ink-soft)}
-.jw-map{position:relative;overflow:hidden;min-height:355px;margin-top:18px;border-radius:16px;background:radial-gradient(circle at 50% 45%,#e7f1ed,#d8e9e2 58%,#c8ddd4);padding:22px;color:#153e3c}
+.jw-map{position:relative;overflow:hidden;min-height:440px;margin-top:18px;border-radius:18px;background:radial-gradient(ellipse at 48% 42%,#e4f1df 0%,#c5dfcf 48%,#9fc8b4 100%);padding:22px;color:#153e3c;isolation:isolate}
+.jw-map:before{content:"";position:absolute;inset:-20%;z-index:-2;background:repeating-linear-gradient(145deg,transparent 0 45px,rgba(255,255,255,.12) 46px 49px,transparent 50px 92px);animation:jw-terrain-drift 32s linear infinite}
+.jw-map:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.48;background:radial-gradient(ellipse at 12% 20%,#fff8 0 2%,transparent 22%),radial-gradient(ellipse at 82% 78%,#fff7 0 2%,transparent 24%),radial-gradient(ellipse at 58% 12%,#fff6 0 2%,transparent 19%)}
+.jw-map-land{position:absolute;z-index:0;border-radius:48% 52% 42% 58%;background:linear-gradient(145deg,#a8cfae,#76b18d);box-shadow:inset 0 0 0 2px #ffffff35,0 12px 25px #376d4b18;opacity:.62;pointer-events:none}
+.jw-land-one{width:38%;height:24%;left:4%;top:62%;transform:rotate(-18deg)}
+.jw-land-two{width:34%;height:22%;right:4%;top:18%;transform:rotate(22deg);background:linear-gradient(145deg,#b8d9ad,#86bd8e)}
+.jw-map-label{position:absolute;z-index:5;left:18px;top:16px;display:flex;flex-direction:column;gap:4px;font-size:10px;letter-spacing:.13em;font-weight:900;color:#245c4c}
+.jw-map-label small{font-size:8px;letter-spacing:.1em;color:#487663}
+.jw-road{position:absolute;height:7px;background:repeating-linear-gradient(90deg,#fff 0 15px,#d7e9d8 15px 23px);border:1px solid #8fb9a0;border-radius:10px;transform-origin:left center;z-index:1;opacity:.9;box-shadow:0 2px 4px #355d4930;overflow:hidden}
+.jw-road:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#f6d77b,transparent);transform:translateX(-100%);animation:jw-road-flow 4.8s linear infinite}
+.jw-road.r1{width:57%;left:21%;top:48%;transform:rotate(-18deg)}
+.jw-road.r2{width:49%;left:28%;top:49%;transform:rotate(28deg)}
+.jw-road.r3{width:43%;left:48%;top:43%;transform:rotate(72deg)}
+.jw-road.r4{width:40%;left:17%;top:61%;transform:rotate(-55deg)}
+.jw-road.r5{width:34%;left:48%;top:48%;transform:rotate(5deg)}
+.jw-traveller{position:absolute;z-index:4;width:22px;height:22px;border-radius:50%;border:3px solid #fff;background:#f4b944;box-shadow:0 0 0 7px #f4b94445,0 4px 12px #173f3a55;transform:translate(-50%,-50%);transition:left 1.15s cubic-bezier(.2,.8,.2,1),top 1.15s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.jw-traveller i{position:absolute;inset:5px;border-radius:50%;background:#fff}
+.jw-node{position:absolute;z-index:3;transform:translate(-50%,-50%);border:2px solid #fff;background:linear-gradient(145deg,#14766a,#0b4e4a);color:#fff;border-radius:14px;padding:8px 10px;min-width:104px;max-width:145px;box-shadow:0 7px 18px #194d4440;text-align:center;cursor:pointer;font-size:10px;font-weight:850;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.jw-node:hover{transform:translate(-50%,-55%) scale(1.04);box-shadow:0 12px 22px #194d4460}
+.jw-node-symbol{display:block;font-size:18px;line-height:1.2;margin-bottom:3px}
+.jw-node small{display:block;font-size:8px;font-weight:700;letter-spacing:.04em;opacity:.88;margin-top:4px}
+.jw-node.active{background:linear-gradient(145deg,#123f45,#082e36);outline:3px solid #f4c66b;animation:jw-hub-pulse 2.5s ease-in-out infinite}
+.jw-node.headquarters{background:linear-gradient(145deg,#f5cb70,#e7a83c);color:#263e37}
+.jw-map-compass{position:absolute;right:16px;top:15px;z-index:5;border:1px solid #fff9;border-radius:10px;background:#ffffffa8;color:#356b58;padding:6px 9px;text-align:center;font-size:9px;font-weight:900;line-height:1.35}
+.jw-map-caption{position:absolute;left:15px;right:15px;bottom:12px;z-index:5;text-align:center;font-size:9px;color:#356b58;background:#ffffff9c;border:1px solid #ffffff9c;border-radius:20px;padding:6px 10px}
+@keyframes jw-road-flow{to{transform:translateX(100%)}}
+@keyframes jw-hub-pulse{0%,100%{box-shadow:0 7px 18px #194d4440,0 0 0 0 #f4c66b55}50%{box-shadow:0 9px 22px #194d4460,0 0 0 7px #f4c66b00}}
+@keyframes jw-terrain-drift{to{background-position:240px 160px}}
+@media(prefers-reduced-motion:reduce){.jw-map:before,.jw-road:after,.jw-node.active{animation:none!important}.jw-traveller{transition:none!important}}
 .jw-map:before,.jw-map:after{content:"";position:absolute;border:2px dashed rgba(12,91,80,.24);border-radius:50%;transform:rotate(-22deg);pointer-events:none}
 .jw-map:before{width:78%;height:55%;left:10%;top:20%}
 .jw-map:after{width:55%;height:75%;left:23%;top:8%;transform:rotate(36deg)}
@@ -1957,12 +1985,12 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
   }, [session]);
 
   const zone = [
-    {id:'headquarters',name:'Justice Headquarters',x:'50%',y:'47%',desc:'Start here: learn how the platform works.'},
-    {id:'north',name:'Northern Zone',x:'52%',y:'20%',desc:'Access services for Northern Province.'},
-    {id:'west',name:'Western Zone',x:'22%',y:'48%',desc:'Access services for Western Province.'},
-    {id:'kigali',name:'Kigali City',x:'69%',y:'45%',desc:'Explore services in Kigali City.'},
-    {id:'south',name:'Southern Zone',x:'43%',y:'77%',desc:'Access services for Southern Province.'},
-    {id:'east',name:'Eastern Zone',x:'82%',y:'64%',desc:'Access services for Eastern Province.'},
+    {id:'headquarters',name:'Justice Headquarters',x:'49%',y:'48%',desc:'Your starting hub: understand the platform, privacy and how to find the right service.'},
+    {id:'north',name:'Northern Province Hub',x:'51%',y:'19%',desc:'Explore justice information and service pathways for Northern Province.'},
+    {id:'west',name:'Western Province Hub',x:'19%',y:'49%',desc:'Explore justice information and service pathways for Western Province.'},
+    {id:'kigali',name:'Kigali City Hub',x:'70%',y:'43%',desc:'Explore justice information and service pathways for Kigali City.'},
+    {id:'south',name:'Southern Province Hub',x:'42%',y:'78%',desc:'Explore justice information and service pathways for Southern Province.'},
+    {id:'east',name:'Eastern Province Hub',x:'84%',y:'65%',desc:'Explore justice information and service pathways for Eastern Province.'},
   ];
   const selectedZone = zone.find(z => z.id === activeZone) || zone[0];
   const completed = cases ? cases.filter(c => ['Resolved','Completed'].includes(c.status)).length : 0;
@@ -2001,10 +2029,14 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
         <section className="jw-panel">
           <div className="jw-eyebrow">EXPLORE RWANDA</div><h2>Choose your service zone</h2>
           <p className="jw-muted">Select a zone to explore its justice services. This is an illustrative service map, not an official administrative boundary map.</p>
-          <div className="jw-map" role="group" aria-label="Interactive justice service map">
-            <div className="jw-map-label">RWANDA · JUSTICE SERVICE ROUTES</div>
-            <i className="jw-road r1"></i><i className="jw-road r2"></i><i className="jw-road r3"></i><i className="jw-road r4"></i>
-            {zone.map(z=><button key={z.id} className={'jw-node '+(z.id==='headquarters'?'headquarters ':'')+(activeZone===z.id?'active':'')} style={{left:z.x,top:z.y}} onClick={()=>setActiveZone(z.id)}>{z.id==='headquarters'?'⚖️ ':''}{z.name}<small>{z.id==='headquarters'?'START HERE':'Explore services'}</small></button>)}
+          <div className="jw-map" role="group" aria-label="Animated illustrative Rwanda justice world map">
+            <div className="jw-map-land jw-land-one"></div><div className="jw-map-land jw-land-two"></div>
+            <div className="jw-map-label"><span>RWANDA JUSTICE WORLD</span><small>SELECT A HUB TO EXPLORE</small></div>
+            <i className="jw-road r1"></i><i className="jw-road r2"></i><i className="jw-road r3"></i><i className="jw-road r4"></i><i className="jw-road r5"></i>
+            <span className="jw-traveller" aria-hidden="true" style={{left:selectedZone.x,top:selectedZone.y}}><i></i></span>
+            {zone.map(z=><button key={z.id} aria-pressed={activeZone===z.id} className={'jw-node '+(z.id==='headquarters'?'headquarters ':'')+(activeZone===z.id?'active':'')} style={{left:z.x,top:z.y}} onClick={()=>setActiveZone(z.id)}><span className="jw-node-symbol">{z.id==='headquarters'?'⚖':z.id==='kigali'?'🏛':'⌂'}</span>{z.name}<small>{z.id==='headquarters'?'START YOUR JOURNEY':'OPEN SERVICE HUB'}</small></button>)}
+            <div className="jw-map-compass" aria-hidden="true">N<br/>↑</div>
+            <div className="jw-map-caption">A conceptual service map · Not an official government map</div>
           </div>
           <div className="jw-map-legend"><span><i className="jw-dot gold"></i>Starting hub</span><span><i className="jw-dot"></i>Service zone</span></div>
           <div className="jw-section"><div className="jw-eyebrow">SELECTED DESTINATION</div><h2>{selectedZone.name}</h2><p className="jw-muted">{selectedZone.desc}</p></div>
