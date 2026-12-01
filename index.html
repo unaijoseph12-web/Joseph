@@ -570,6 +570,10 @@
 
 /* Settings Control Centre */
 .jw-settings{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;margin-top:18px}.jw-settings-nav,.jw-settings-content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}.jw-settings-nav{display:flex;flex-direction:column;gap:7px}.jw-settings-nav button{border:0;border-radius:9px;background:transparent;text-align:left;padding:11px;color:var(--ink-soft)}.jw-settings-nav button.active{background:var(--teal-100);color:var(--teal-800)}.jw-settings-intro{color:var(--ink-soft);font-size:13px;line-height:1.55;margin-bottom:18px}.jw-setting-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px solid var(--line)}.jw-setting-row strong{display:block;font-size:14px}.jw-setting-row small{display:block;color:var(--ink-faint);font-size:12px;line-height:1.45;margin-top:4px}.jw-setting-control{min-width:145px;max-width:220px}.jw-setting-control select,.jw-setting-control input[type=text],.jw-setting-control input[type=range]{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}.jw-setting-control input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal-800)}.jw-settings-note{padding:12px 14px;border-radius:10px;background:var(--teal-050);color:var(--ink-soft);font-size:12px;line-height:1.55;margin-top:14px}.jw-danger-button{border:1px solid #c96b6b;color:#a33333;background:transparent;border-radius:9px;padding:10px 13px;font-weight:700}@media(max-width:700px){.jw-settings{grid-template-columns:1fr}.jw-settings-nav{display:grid;grid-template-columns:1fr 1fr}.jw-setting-row{align-items:flex-start;flex-direction:column}.jw-setting-control{width:100%;max-width:none}}
+
+/* User display and motion preferences */
+.jw-page{font-size:calc(1rem * var(--jw-ui-scale,1))}
+:root[data-reduced-motion="true"] *, :root[data-reduced-motion="true"] *::before, :root[data-reduced-motion="true"] *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 </style>
 </head>
 <body>
