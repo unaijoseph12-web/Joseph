@@ -567,6 +567,9 @@
   @media(max-width:700px){.jw-gameworld{height:530px}.jw-world-canvas{transform-origin:0 0}.jw-world-hud{top:8px;left:8px;right:8px}.jw-world-hud strong{font-size:10px}.jw-world-status{font-size:8px;padding:8px}.jw-world-controls{right:8px;bottom:48px}.jw-world-controls button{padding:8px 10px}.jw-world-instructions{font-size:7px}.jw-hub-services{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:reduce){.jw-road-glow{animation:none}.jw-world-canvas{transition:none}.jw-world-avatar{transition:none}}
 
+
+/* Settings Control Centre */
+.jw-settings{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;margin-top:18px}.jw-settings-nav,.jw-settings-content{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}.jw-settings-nav{display:flex;flex-direction:column;gap:7px}.jw-settings-nav button{border:0;border-radius:9px;background:transparent;text-align:left;padding:11px;color:var(--ink-soft)}.jw-settings-nav button.active{background:var(--teal-100);color:var(--teal-800)}.jw-settings-intro{color:var(--ink-soft);font-size:13px;line-height:1.55;margin-bottom:18px}.jw-setting-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px solid var(--line)}.jw-setting-row strong{display:block;font-size:14px}.jw-setting-row small{display:block;color:var(--ink-faint);font-size:12px;line-height:1.45;margin-top:4px}.jw-setting-control{min-width:145px;max-width:220px}.jw-setting-control select,.jw-setting-control input[type=text],.jw-setting-control input[type=range]{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}.jw-setting-control input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal-800)}.jw-settings-note{padding:12px 14px;border-radius:10px;background:var(--teal-050);color:var(--ink-soft);font-size:12px;line-height:1.55;margin-top:14px}.jw-danger-button{border:1px solid #c96b6b;color:#a33333;background:transparent;border-radius:9px;padding:10px 13px;font-weight:700}@media(max-width:700px){.jw-settings{grid-template-columns:1fr}.jw-settings-nav{display:grid;grid-template-columns:1fr 1fr}.jw-setting-row{align-items:flex-start;flex-direction:column}.jw-setting-control{width:100%;max-width:none}}
 </style>
 </head>
 <body>
@@ -1987,6 +1990,15 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
   const [camera, setCamera] = useState({x:-125,y:-95,scale:0.78});
   const dragState = useRef(null);
   const [tab, setTab] = useState('journey');
+  const [settingsSection,setSettingsSection]=useState('profile');
+  const defaultSettings={displayName:'',language:'English',masterVolume:70,music:true,soundEffects:true,vibration:false,graphics:'medium',theme:'system',cameraSensitivity:1,autoCenter:true,textSize:'normal',reducedMotion:false,highContrast:false,colorFriendly:false,screenReader:false,dailyReminders:false,leaderboardAlerts:false,leaderboardVisible:false};
+  const [prefs,setPrefs]=useState(defaultSettings); const [settingsNotice,setSettingsNotice]=useState('');
+  const settingsKey='rwandaJustice.settings.'+(session?.user?.id||'guest');
+  useEffect(()=>{const saved=readJSON(settingsKey,{});setPrefs({...defaultSettings,...(saved&&typeof saved==='object'?saved:{})});},[settingsKey]);
+  useEffect(()=>{writeJSON(settingsKey,prefs);document.documentElement.dataset.theme=prefs.theme==='system'?'':prefs.theme;document.documentElement.style.setProperty('--jw-ui-scale',prefs.textSize==='large'?'1.08':prefs.textSize==='small'?'0.94':'1');},[prefs,settingsKey]);
+  function updatePref(key,value){setPrefs(p=>({...p,[key]:value}));setSettingsNotice('Preference saved on this device.');}
+  function exportSettings(){const blob=new Blob([JSON.stringify({app:'RWANDA JUSTICE',type:'settings-export',version:1,preferences:prefs},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='rwanda-justice-settings.json';a.click();URL.revokeObjectURL(url);setSettingsNotice('Export contains preferences only, not cases or account credentials.');}
+  function resetGameProgress(){if(!window.confirm('Reset only demo game progress on this device? Your cases, appointments and account will remain.'))return;try{localStorage.removeItem('rwandaJustice.gameworld.demo.'+session.user.id);}catch(e){}setSettingsNotice('Gameworld demo progress reset. Cases and account were not changed.');}
   const [appointment, setAppointment] = useState({ service: 'Legal guidance', date: '', time: '', note: '' });
   const [appointmentPrepared, setAppointmentPrepared] = useState(false);
   const [subscription, setSubscription] = useState(null);
