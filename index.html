@@ -66,7 +66,16 @@
   @media (max-width: 600px) { .navbar { padding: 0 5%; } .navbar nav select, .ask-button { display: none; } }
 
   /* Hero */
-  .hero { padding: 90px 8%; display: grid; grid-template-columns: 1.2fr .8fr; gap: 70px; align-items: center; background: linear-gradient(135deg, var(--teal-050) 0%, var(--parchment) 75%); }
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding: 90px 8%; display: grid; grid-template-columns: 1.2fr .8fr; gap: 70px; align-items: center; background: #082f35 url('https://images.pexels.com/photos/31466702/pexels-photo-31466702.jpeg?cs=srgb&dl=pexels-faustin-nkurunziza-2151028521-31466702.jpg&fm=jpg') center/cover no-repeat; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, rgba(4,31,37,.91) 0%, rgba(5,43,49,.79) 52%, rgba(5,35,41,.60) 100%); }
+  .hero-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+  .hero-content, .tracker-card { position: relative; z-index: 1; }
+  .hero .badge { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.24); color: #fff; backdrop-filter: blur(8px); }
+  .hero h1 { color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.22); }
+  .hero h1 span { color: #8ee0d5; }
+  .hero-content > p { color: rgba(255,255,255,.88); }
+  .hero .secondary-button { background: rgba(255,255,255,.92); color: #0b4f55; }
+  .hero .trust-row { color: rgba(255,255,255,.82); }
   .badge { display: inline-block; padding: 9px 14px; border-radius: 30px; background: var(--teal-100); color: var(--teal-800); font-size: 13px; font-weight: 700; }
   .hero h1 { font-size: clamp(38px, 5.6vw, 66px); line-height: 1.04; margin: 22px 0; }
   .hero h1 span { color: var(--teal-700); }
@@ -88,6 +97,7 @@
   .tracker-message { margin-top: 12px; font-size: 13px; color: var(--teal-800); }
   .tracker-message.error { color: var(--error); }
   .demo-note { display: block; margin-top: 13px; color: var(--ink-faint); font-size: 10px; }
+  @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
   @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
   @media (max-width: 600px) { .hero { padding: 55px 6%; } .trust-row { flex-direction: column; gap: 8px; } }
 
@@ -781,6 +791,9 @@ function Hero({ onNavigate }) {
 
   return (
     <section className="hero">
+      <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/photos/31466702/pexels-photo-31466702.jpeg?cs=srgb&dl=pexels-faustin-nkurunziza-2151028521-31466702.jpg&fm=jpg" aria-hidden="true">
+        <source src="https://videos.pexels.com/video-files/35145691/14888797_3840_2160_24fps.mp4" type="video/mp4" />
+      </video>
       <div className="hero-content">
         <div className="badge">🇷🇼 Designed for citizens in Rwanda</div>
         <h1>Access justice.<br /><span>Simply. Securely.</span></h1>
