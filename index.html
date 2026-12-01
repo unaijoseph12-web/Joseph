@@ -515,6 +515,58 @@
   @media(max-width:800px){.j2050-real-world-grid,.jw-quest-grid{grid-template-columns:1fr 1fr;}}
   @media(max-width:560px){.j2050-real-world-grid,.jw-quest-grid{grid-template-columns:1fr;}.j2050-place img{height:190px;}}
 
+
+  /* Justice Gameworld: original interactive map styling */
+  .jw-gameworld{padding:0;min-height:0;height:590px;display:flex;flex-direction:column;background:#173b35;color:#f4f7ef;border:1px solid #254d43;box-shadow:inset 0 0 50px #071f1c55}
+  .jw-gameworld:before,.jw-gameworld:after{display:none!important}
+  .jw-world-hud{position:absolute;z-index:12;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
+  .jw-world-hud>div,.jw-world-status{background:#102b27eF;border:1px solid #ffffff26;border-radius:12px;padding:9px 12px;box-shadow:0 6px 18px #061b1870}
+  .jw-world-hud strong{display:block;font-size:12px;letter-spacing:.05em;color:#f6d58b}
+  .jw-world-hud small{display:block;font-size:8px;letter-spacing:.12em;color:#b5d1c1;margin-top:3px}
+  .jw-world-status{font-size:9px;color:#a7e4bf;font-weight:800}
+  .jw-world-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 45%,#356a4f 0%,#214b3e 55%,#15342f 100%)}
+  .jw-world-viewport:active{cursor:grabbing}
+  .jw-world-canvas{position:absolute;left:0;top:0;width:1200px;height:760px;transform-origin:0 0;transition:transform .12s ease-out;background-image:radial-gradient(#ffffff10 1px,transparent 1px);background-size:32px 32px;will-change:transform}
+  .jw-terrain{position:absolute;border-radius:48% 52% 38% 62%;background:linear-gradient(140deg,#5c9466,#2f674b);box-shadow:inset 0 0 0 2px #b9d6a12b,0 20px 30px #0a241c45;opacity:.7}
+  .jw-terrain-a{width:530px;height:260px;left:65px;top:120px;transform:rotate(-16deg)}
+  .jw-terrain-b{width:570px;height:310px;left:560px;top:330px;transform:rotate(18deg);background:linear-gradient(140deg,#477e5b,#27583f)}
+  .jw-lake{position:absolute;left:390px;top:525px;width:230px;height:125px;border-radius:48% 52% 58% 42%;background:radial-gradient(ellipse,#4da5b0,#176b79);opacity:.82;box-shadow:inset 0 0 24px #092f3c}
+  .jw-hills{position:absolute;right:70px;top:65px;width:230px;height:140px;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(#a3b6a0,#3e6652);opacity:.35}
+  .jw-world-roads{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .jw-road-bed{fill:none;stroke:#c8d4b7;stroke-width:17;stroke-linecap:round;opacity:.75}
+  .jw-road-glow{fill:none;stroke:#f5d37b;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:9 17;animation:jw-route-flow 1.4s linear infinite;filter:drop-shadow(0 0 5px #f5d37b)}
+  @keyframes jw-route-flow{to{stroke-dashoffset:-52}}
+  .jw-world-label{position:absolute;left:32px;top:88px;color:#d3e7d2;font-size:10px;font-weight:900;letter-spacing:.16em;text-shadow:0 2px 5px #0b211b}
+  .jw-world-node{z-index:4;min-width:132px;max-width:160px;padding:10px 9px;background:linear-gradient(145deg,#1a7164,#10473f);border:2px solid #c4e3c9;border-radius:16px;color:#fff;font-size:11px;box-shadow:0 10px 22px #061e1b88;touch-action:manipulation}
+  .jw-world-node .jw-node-symbol{font-size:24px;margin-bottom:4px}
+  .jw-world-node small{font-size:8px;letter-spacing:.08em}
+  .jw-world-node.active{background:linear-gradient(145deg,#f5ce79,#d99b3d);color:#243b31;border-color:#fff3ca;outline:4px solid #f5ce794d}
+  .jw-world-node.headquarters{background:linear-gradient(145deg,#f5ce79,#d99b3d);color:#243b31;border-color:#fff3ca}
+  .jw-world-avatar{z-index:8;width:28px;height:28px;background:#4cb8ec;border:3px solid white;box-shadow:0 0 0 8px #4cb8ec40,0 6px 18px #071d35;display:grid;place-items:center}
+  .jw-world-avatar i{inset:7px;background:white}
+  .jw-world-avatar b{position:absolute;top:29px;background:#102b27;color:white;border-radius:7px;padding:3px 6px;font-size:8px;letter-spacing:.08em}
+  .jw-world-landmark{position:absolute;color:#e4f0d8a8;font-size:9px;font-weight:900;letter-spacing:.14em}
+  .landmark-one{left:115px;top:590px}.landmark-two{right:90px;top:170px}
+  .jw-world-instructions{position:absolute;z-index:9;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;background:#102b27df;border:1px solid #ffffff24;color:#d7e9dc;border-radius:30px;padding:8px 13px;font-size:8px;letter-spacing:.08em;text-align:center;pointer-events:none}
+  .jw-world-controls{position:absolute;z-index:14;right:13px;bottom:54px;display:flex;gap:7px;align-items:center}
+  .jw-world-controls button{border:1px solid #ffffff3b;border-radius:10px;background:#102b27ed;color:#fff;padding:9px 12px;font-weight:800;box-shadow:0 5px 14px #071c1a66}
+  .jw-world-controls button:hover{background:#e9b95f;color:#20372e}
+  .jw-map-compass{position:absolute;right:22px;top:86px;border:1px solid #ffffff44;border-radius:10px;background:#102b27cf;color:#f1d58e;padding:7px 10px;text-align:center;font-size:10px;font-weight:900}
+  .jw-hub-backdrop{position:absolute;z-index:20;inset:0;background:#071b18a8;display:grid;place-items:center;padding:16px;backdrop-filter:blur(5px)}
+  .jw-hub-modal{position:relative;width:min(470px,100%);max-height:calc(100% - 20px);overflow:auto;background:#fdfcf7;color:#183a34;border:1px solid #ffffff8a;border-radius:20px;padding:25px;box-shadow:0 24px 60px #061b1b99}
+  .jw-hub-modal h3{font-size:25px;margin:7px 35px 8px 0}
+  .jw-hub-modal>p{font-size:13px;line-height:1.6;color:#58706a}
+  .jw-hub-close{position:absolute;right:14px;top:14px;border:0;border-radius:50%;width:34px;height:34px;background:#e9f1ec;font-size:22px;color:#183a34}
+  .jw-hub-services{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+  .jw-hub-services button{display:grid;grid-template-columns:32px 1fr;align-items:center;text-align:left;gap:2px 8px;border:1px solid #dce8df;border-radius:12px;background:#f4f8f4;padding:12px;color:#183a34}
+  .jw-hub-services button>span{grid-row:span 2;font-size:21px}
+  .jw-hub-services button strong{font-size:12px}
+  .jw-hub-services button small{font-size:10px;line-height:1.35;color:#667d74}
+  .jw-hub-services button:hover{border-color:#2a7969;background:#eaf4ed}
+  .jw-hub-disclaimer{display:block;margin-top:15px;color:#71847c;font-size:10px;line-height:1.5}
+  @media(max-width:700px){.jw-gameworld{height:530px}.jw-world-canvas{transform-origin:0 0}.jw-world-hud{top:8px;left:8px;right:8px}.jw-world-hud strong{font-size:10px}.jw-world-status{font-size:8px;padding:8px}.jw-world-controls{right:8px;bottom:48px}.jw-world-controls button{padding:8px 10px}.jw-world-instructions{font-size:7px}.jw-hub-services{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){.jw-road-glow{animation:none}.jw-world-canvas{transition:none}.jw-world-avatar{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1931,6 +1983,9 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
   const [cases, setCases] = useState(null);
   const [caseError, setCaseError] = useState('');
   const [activeZone, setActiveZone] = useState('headquarters');
+  const [openHub, setOpenHub] = useState(null);
+  const [camera, setCamera] = useState({x:-125,y:-95,scale:0.78});
+  const dragState = useRef(null);
   const [tab, setTab] = useState('journey');
   const [appointment, setAppointment] = useState({ service: 'Legal guidance', date: '', time: '', note: '' });
   const [appointmentPrepared, setAppointmentPrepared] = useState(false);
@@ -1993,6 +2048,27 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
     {id:'east',name:'Eastern Province Hub',x:'84%',y:'65%',desc:'Explore justice information and service pathways for Eastern Province.'},
   ];
   const selectedZone = zone.find(z => z.id === activeZone) || zone[0];
+  const openedHub = zone.find(z => z.id === openHub) || null;
+  function zoomWorld(amount) {
+    setCamera(c => ({...c,scale:Math.max(0.55,Math.min(1.35,Number((c.scale+amount).toFixed(2))))}));
+  }
+  function resetWorld() { setCamera({x:-125,y:-95,scale:0.78}); }
+  function startWorldDrag(e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    dragState.current = {pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,originX:camera.x,originY:camera.y};
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  }
+  function moveWorldDrag(e) {
+    const d=dragState.current;
+    if(!d || d.pointerId!==e.pointerId) return;
+    setCamera(c=>({...c,x:d.originX+(e.clientX-d.startX),y:d.originY+(e.clientY-d.startY)}));
+  }
+  function stopWorldDrag() { dragState.current=null; }
+  function openWorldHub(z,e) {
+    e.stopPropagation();
+    setActiveZone(z.id);
+    setOpenHub(z.id);
+  }
   const completed = cases ? cases.filter(c => ['Resolved','Completed'].includes(c.status)).length : 0;
   const pending = cases ? cases.filter(c => !['Resolved','Completed'].includes(c.status)).length : 0;
 
@@ -2029,14 +2105,55 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
         <section className="jw-panel">
           <div className="jw-eyebrow">EXPLORE RWANDA</div><h2>Choose your service zone</h2>
           <p className="jw-muted">Select a zone to explore its justice services. This is an illustrative service map, not an official administrative boundary map.</p>
-          <div className="jw-map" role="group" aria-label="Animated illustrative Rwanda justice world map">
-            <div className="jw-map-land jw-land-one"></div><div className="jw-map-land jw-land-two"></div>
-            <div className="jw-map-label"><span>RWANDA JUSTICE WORLD</span><small>SELECT A HUB TO EXPLORE</small></div>
-            <i className="jw-road r1"></i><i className="jw-road r2"></i><i className="jw-road r3"></i><i className="jw-road r4"></i><i className="jw-road r5"></i>
-            <span className="jw-traveller" aria-hidden="true" style={{left:selectedZone.x,top:selectedZone.y}}><i></i></span>
-            {zone.map(z=><button key={z.id} aria-pressed={activeZone===z.id} className={'jw-node '+(z.id==='headquarters'?'headquarters ':'')+(activeZone===z.id?'active':'')} style={{left:z.x,top:z.y}} onClick={()=>setActiveZone(z.id)}><span className="jw-node-symbol">{z.id==='headquarters'?'⚖':z.id==='kigali'?'🏛':'⌂'}</span>{z.name}<small>{z.id==='headquarters'?'START YOUR JOURNEY':'OPEN SERVICE HUB'}</small></button>)}
-            <div className="jw-map-compass" aria-hidden="true">N<br/>↑</div>
-            <div className="jw-map-caption">A conceptual service map · Not an official government map</div>
+          <div className="jw-map jw-gameworld" role="group" aria-label="Interactive Rwanda Justice World map">
+            <div className="jw-world-hud">
+              <div><strong>⚖ RWANDA JUSTICE</strong><small>THE JUSTICE GAMEWORLD · CONCEPT MAP</small></div>
+              <span className="jw-world-status">● YOUR JOURNEY</span>
+            </div>
+            <div className="jw-world-viewport"
+              onPointerDown={startWorldDrag} onPointerMove={moveWorldDrag}
+              onPointerUp={stopWorldDrag} onPointerCancel={stopWorldDrag}
+              onLostPointerCapture={stopWorldDrag}>
+              <div className="jw-world-canvas" style={{transform:`translate(${camera.x}px,${camera.y}px) scale(${camera.scale})`}}>
+                <div className="jw-terrain jw-terrain-a"></div><div className="jw-terrain jw-terrain-b"></div>
+                <div className="jw-lake"></div><div className="jw-hills"></div>
+                <svg className="jw-world-roads" viewBox="0 0 1200 760" aria-hidden="true">
+                  <path className="jw-road-bed" d="M600 365 C510 280 430 220 370 145 S220 175 190 320 S350 475 520 470 S780 390 870 300 S1020 360 1040 510"/>
+                  <path className="jw-road-glow" d="M600 365 C510 280 430 220 370 145 S220 175 190 320 S350 475 520 470 S780 390 870 300 S1020 360 1040 510"/>
+                  <path className="jw-road-bed" d="M370 145 C520 210 720 230 870 300 M520 470 C560 580 680 625 790 640"/>
+                  <path className="jw-road-glow" d="M370 145 C520 210 720 230 870 300 M520 470 C560 580 680 625 790 640"/>
+                </svg>
+                <div className="jw-world-label">RWANDA · JUSTICE SERVICE NETWORK</div>
+                {zone.map(z=><button key={z.id} aria-pressed={activeZone===z.id}
+                  className={'jw-node jw-world-node '+(z.id==='headquarters'?'headquarters ':'')+(activeZone===z.id?'active':'')}
+                  style={{left:z.x,top:z.y}} onPointerDown={e=>e.stopPropagation()} onClick={e=>openWorldHub(z,e)}>
+                  <span className="jw-node-symbol">{z.id==='headquarters'?'⚖':z.id==='kigali'?'🏛':z.id==='north'?'🌿':z.id==='west'?'🏞':z.id==='south'?'🌱':'🏘'}</span>
+                  {z.name}<small>{z.id==='headquarters'?'START HERE':'OPEN SERVICE HUB'}</small>
+                </button>)}
+                <span className="jw-traveller jw-world-avatar" style={{left:selectedZone.x,top:selectedZone.y}} aria-label="Your journey marker"><i></i><b>YOU</b></span>
+                <div className="jw-map-compass">N<br/>↑</div>
+                <div className="jw-world-landmark landmark-one">COMMUNITY</div><div className="jw-world-landmark landmark-two">SERVICE ROUTE</div>
+              </div>
+              <div className="jw-world-instructions">DRAG TO EXPLORE · SELECT A HUB TO OPEN ITS SERVICES</div>
+            </div>
+            <div className="jw-world-controls">
+              <button type="button" aria-label="Zoom in" onClick={()=>zoomWorld(.1)}>＋</button>
+              <button type="button" aria-label="Zoom out" onClick={()=>zoomWorld(-.1)}>−</button>
+              <button type="button" onClick={resetWorld}>◎ Reset map</button>
+            </div>
+            {openedHub && <div className="jw-hub-backdrop" role="presentation" onClick={()=>setOpenHub(null)}>
+              <section className="jw-hub-modal" role="dialog" aria-modal="true" aria-label={openedHub.name} onClick={e=>e.stopPropagation()}>
+                <button type="button" className="jw-hub-close" aria-label="Close service hub" onClick={()=>setOpenHub(null)}>×</button>
+                <div className="jw-eyebrow">JUSTICE SERVICE HUB</div><h3>{openedHub.name}</h3><p>{openedHub.desc}</p>
+                <div className="jw-hub-services">
+                  <button type="button" onClick={()=>{setOpenHub(null);onNavigate('wizard')}}><span>📝</span><strong>Submit a case</strong><small>Start a guided case submission</small></button>
+                  <button type="button" onClick={()=>{setOpenHub(null);setTab('cases')}}><span>🔎</span><strong>Track a case</strong><small>Review your submitted cases</small></button>
+                  <button type="button" onClick={()=>{setOpenHub(null);setTab('appointments')}}><span>📅</span><strong>Appointments</strong><small>Prepare an appointment request</small></button>
+                  <button type="button" onClick={()=>{setOpenHub(null);onOpenUnai()}}><span>🤖</span><strong>Ask Unai</strong><small>Get general process guidance</small></button>
+                </div>
+                <small className="jw-hub-disclaimer">Illustrative service zones only—not an official government office directory or administrative map.</small>
+              </section>
+            </div>}
           </div>
           <div className="jw-map-legend"><span><i className="jw-dot gold"></i>Starting hub</span><span><i className="jw-dot"></i>Service zone</span></div>
           <div className="jw-section"><div className="jw-eyebrow">SELECTED DESTINATION</div><h2>{selectedZone.name}</h2><p className="jw-muted">{selectedZone.desc}</p></div>
