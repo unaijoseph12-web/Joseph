@@ -42,7 +42,11 @@ jobs:
           grep -q 'Access-Control-Allow-Methods' supabase/functions/ask-unai/index.ts
           test -s supabase/functions/photo-check/index.ts
           grep -q 'Access-Control-Allow-Methods' supabase/functions/photo-check/index.ts
+          grep -q 'get_edge_secret' supabase/functions/ask-unai/index.ts
+          grep -q 'get_edge_secret' supabase/functions/photo-check/index.ts
           test -s supabase/migrations/20261203134059_tighten_trigger_function_permissions.sql
+          test -s supabase/migrations/20261203134855_move_admin_rls_helper_to_private_schema.sql
+          test -s supabase/migrations/20261203135207_secure_edge_function_vault_access.sql
           echo "RWANDA JUSTICE entry point and backend source checks passed."
 
       - name: Configure GitHub Pages
