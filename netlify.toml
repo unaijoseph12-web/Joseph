@@ -2,4 +2,24 @@
   publish = "."
 
 # RWANDA JUSTICE is a static single-page HTML site.
-# No build command is required.
+# No build command or package installation is required.
+
+# Safer browser defaults for the public site.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=()"
+
+# Always revalidate the HTML entry point so new releases are not hidden by cache.
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
