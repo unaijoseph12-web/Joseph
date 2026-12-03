@@ -2331,7 +2331,8 @@ function RevenueDashboard({ onSignOut, onOpenUnai }) {
       };
       const {error}=await sb.from('case_staff_assignments').insert(assignment);
       if(error) throw error;
-      event.currentTarget.reset();
+      const submittedForm=event.currentTarget;
+      if(submittedForm) submittedForm.reset();
       setTeamMessage('Staff assignment saved. The staff member can now see the case at the assigned level.');
       await refreshCaseWorkspace();
     } catch(err) { setTeamMessage(err?.message||'Could not create this assignment.'); }
@@ -2596,6 +2597,8 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
   const dragState = useRef(null);
   const [tab, setTab] = useState('journey');
   const [expandedCase, setExpandedCase] = useState(null);
+  const [caseHistory, setCaseHistory] = useState({});
+  const [historyLoading, setHistoryLoading] = useState({});
   const [settingsSection,setSettingsSection]=useState('profile');
   const defaultSettings={displayName:'',language:'English',masterVolume:70,music:true,soundEffects:true,vibration:false,voiceGuidance:false,graphics:'medium',theme:'system',cameraSensitivity:1,autoCenter:true,textSize:'normal',reducedMotion:false,highContrast:false,colorFriendly:false,screenReader:false,dailyReminders:false,leaderboardAlerts:false,leaderboardVisible:false,dataSaver:false,offlineHelpSaved:false,inAppAlerts:true,caseUpdates:true,appointmentAlerts:true,securityAlerts:true,keyboardShortcuts:true,avatarStyle:'explorer',schoolTag:'',profilePhotoData:'',dateFormat:'local'};
   const [prefs,setPrefs]=useState(defaultSettings); const [settingsNotice,setSettingsNotice]=useState('');
@@ -2660,7 +2663,7 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
 
   useEffect(() => {
     let cancelled = false;
-    sb.from('cases').select('reference,service,status,submitted_at,province,district')
+    sb.from('cases').select('id,reference,service,status,status_note,submitted_at,province,district')
       .eq('user_id', session.user.id).order('submitted_at', { ascending: false }).limit(20)
       .then(({ data, error }) => {
         if (cancelled) return;
@@ -2704,6 +2707,16 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
   }
   const completed = cases ? cases.filter(c => ['Resolved','Completed','Closed'].includes(c.status)).length : 0;
   const pending = cases ? cases.filter(c => !['Resolved','Completed','Closed'].includes(c.status)).length : 0;
+  async function loadCaseHistory(caseId) {
+    setHistoryLoading(v=>({...v,[caseId]:true}));
+    try {
+      const {data,error}=await sb.from('case_status_history').select('status,note,actor_level,created_at').eq('case_id',caseId).order('created_at',{ascending:true});
+      if(error) throw error;
+      setCaseHistory(v=>({...v,[caseId]:data||[]}));
+    } catch(err) {
+      setCaseHistory(v=>({...v,[caseId]:{error:err?.message||'Could not load case history.'}}));
+    } finally { setHistoryLoading(v=>({...v,[caseId]:false})); }
+  }
   const caseStages = ['Submitted','Under review','Referred','Action in progress','Resolved','Closed'];
   function getCaseStage(status) {
     const value=String(status||'Under review').toLowerCase();
@@ -2915,8 +2928,12 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
         {cases && cases.map(c=>{const stage=getCaseStage(c.status);const status=String(c.status||'Under review');return <article className="jw-case-card" key={c.reference}>
           <div className="jw-case-card-head"><div><strong>{c.reference}</strong><div className="jw-muted">{SERVICES.find(s=>s.id===c.service)?.title || c.service} · {c.district || ''} {c.province || ''}</div><small className="jw-muted">Submitted: {formatDate(c.submitted_at)}</small></div><span className="jw-pill">{status}</span></div>
           <div className="jw-case-progress" aria-label={'Progress stage '+(stage+1)+' of 6'}>{caseStages.map((item,i)=><span key={item} className={i<=stage?'done':''}/>)}</div>
+          {c.status_note&&<div className="jw-case-detail-note"><strong>Latest staff update:</strong> {c.status_note}</div>}
           <div className="jw-case-stages">{caseStages.map((item,i)=><div key={item} className={'jw-case-stage '+(i===stage?'current':'')}>{i===stage?'● Current · ':i<stage?'✓ ':''}{i===stage && stage===1 && status.toLowerCase().includes('more information')?'More information required':item}</div>)}</div>
           <button type="button" className="jw-secondary" aria-expanded={expandedCase===c.reference} onClick={()=>setExpandedCase(expandedCase===c.reference?null:c.reference)}>{expandedCase===c.reference?'Hide guidance':'View next-step guidance'}</button>
+          <button type="button" className="jw-secondary" style={{marginLeft:8}} onClick={()=>loadCaseHistory(c.id)} disabled={historyLoading[c.id]}>{historyLoading[c.id]?'Loading history…':'View dated update history'}</button>
+          {caseHistory[c.id]?.error&&<p className="jw-note">{caseHistory[c.id].error}</p>}
+          {Array.isArray(caseHistory[c.id])&&<div className="jw-case-detail-note"><strong>Case update history</strong>{caseHistory[c.id].length===0?<p>No status updates have been recorded yet.</p>:<ol>{caseHistory[c.id].map((entry,i)=><li key={i}><strong>{entry.status}</strong> · {new Date(entry.created_at).toLocaleString()}<div>{entry.actor_level==='citizen'?'Citizen submission':entry.actor_level==='system'?'System record':entry.actor_level+' level update'}</div>{entry.note&&<p>{entry.note}</p>}</li>)}</ol>}</div>}
           {expandedCase===c.reference && <div className="jw-case-detail-note"><strong>What this status means:</strong> {status.toLowerCase().includes('more information')?'The case record indicates that more information is required. Check any official message from the responsible team before responding.':status.toLowerCase().includes('referred')?'The case record indicates referral to a responsible institution. Follow official communication channels for updates.':status.toLowerCase().includes('action in progress')?'The case record indicates that action is in progress. Wait for an authorized update or contact the responsible office through verified channels.':status.toLowerCase().includes('resolved')||status.toLowerCase().includes('completed')?'The case is marked resolved. Review the official explanation or contact the responsible office if you need clarification.':status.toLowerCase().includes('closed')?'The case is marked closed. Review the closure explanation through the official channel.':'The case has been received or is under review. Keep your reference number private and check this page for an authorized status update.'}<br/><br/><strong>Important:</strong> The dashboard currently stores the latest case status, not a full staff action history. A dated audit timeline will appear after the authorized case-update workflow is connected.</div>}
         </article>})}
         <div style={{marginTop:18}}><button className="jw-primary" onClick={()=>onNavigate('wizard')}>＋ Submit a new case</button></div>
