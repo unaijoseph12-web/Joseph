@@ -25,6 +25,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Validate static website before deployment
+        run: |
+          set -eu
+          test -s index.html
+          grep -q '<div id="root"></div>' index.html
+          grep -q 'ReactDOM.createRoot' index.html
+          grep -q 'type="text/babel"' index.html
+          grep -q 'supabase.createClient' index.html
+          grep -q 'Settings &amp; preferences' index.html
+          grep -q 'function showStartupError' index.html
+          echo "RWANDA JUSTICE entry point checks passed."
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
