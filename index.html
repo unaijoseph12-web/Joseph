@@ -298,6 +298,12 @@
   .signout-button { border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 7px 12px; font-size: 12px; color: var(--ink-soft); }
   .signout-button:hover { color: var(--error); border-color: var(--error); }
   .login-card { max-width: 420px; margin: 0 auto; }
+  .owner-login-card { max-width: 440px; margin: 0 auto; }
+  .owner-login-card .owner-lock { width: 54px; height: 54px; display:grid; place-items:center; margin:0 auto 18px; border-radius:16px; background:var(--teal-100); color:var(--teal-800); font-size:25px; }
+  .owner-access-icon { border:1px solid var(--line); background:var(--paper); color:var(--ink-soft); width:36px; height:36px; border-radius:10px; display:inline-grid; place-items:center; font-size:16px; padding:0; }
+  .owner-access-icon:hover { color:var(--teal-800); border-color:var(--teal-700); }
+  .owner-login-note { color:var(--ink-faint); font-size:12px; line-height:1.5; margin-top:16px; }
+
   .cases-table-wrap { overflow-x: auto; }
   .cases-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   .cases-table th { text-align: left; padding: 8px 10px; color: var(--ink-faint); font-weight: 600; border-bottom: 1px solid var(--line); white-space: nowrap; }
@@ -812,6 +818,81 @@ function AskUnaiModal({ open, onClose, language = 'English' }) {
   );
 }
 
+function OwnerLogin({ onNavigate, onAuthenticated }) {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setError('');
+    if (!username.trim() || !password) {
+      setError('Enter your owner username and password.');
+      return;
+    }
+    setBusy(true);
+    try {
+      const { data, error: invokeError } = await sb.functions.invoke('owner-login', {
+        body: { username: username.trim(), password },
+      });
+      if (invokeError || !data?.access_token || !data?.refresh_token) {
+        throw new Error(data?.error || invokeError?.message || 'Owner sign-in was not accepted.');
+      }
+      const { data: sessionData, error: sessionError } = await sb.auth.setSession({
+        access_token: data.access_token,
+        refresh_token: data.refresh_token,
+      });
+      if (sessionError || !sessionData?.user) throw new Error('The secure owner session could not be started.');
+      const ownerProfile = await fetchProfile(sessionData.user.id);
+      if (ownerProfile?.role !== 'admin') {
+        await sb.auth.signOut();
+        throw new Error('This account is not authorized for Owner Access.');
+      }
+      onAuthenticated(ownerProfile);
+      onNavigate('owner');
+    } catch (err) {
+      setError(err?.message || 'Owner sign-in could not be completed. Please try again.');
+    } finally {
+      setBusy(false);
+      setPassword('');
+    }
+  }
+
+  return (
+    <main className="wizard-page">
+      <section className="wizard-card owner-login-card">
+        <div className="owner-lock" aria-hidden="true">🔒</div>
+        <div className="section-label" style={{textAlign:'center'}}>PRIVATE AREA</div>
+        <h2 style={{textAlign:'center'}}>Owner Access</h2>
+        <p className="step-intro" style={{textAlign:'center'}}>Sign in to open the protected administration dashboard.</p>
+        <form onSubmit={handleSubmit}>
+          <div className="field">
+            <label htmlFor="owner-username">Username</label>
+            <input id="owner-username" name="username" type="text" value={username}
+              onChange={e=>setUsername(e.target.value)} autoComplete="off" required
+              placeholder="Enter owner username" maxLength="80" />
+          </div>
+          <div className="field">
+            <label htmlFor="owner-password">Password</label>
+            <input id="owner-password" name="password" type="password" value={password}
+              onChange={e=>setPassword(e.target.value)} autoComplete="current-password"
+              required placeholder="Enter owner password" maxLength="256" />
+          </div>
+          {error && <p className="field-error" role="alert" style={{marginBottom:14}}>{error}</p>}
+          <button type="submit" className="btn-primary full" disabled={busy}>
+            {busy ? 'Verifying securely…' : 'Open Owner Dashboard'}
+          </button>
+        </form>
+        <p className="owner-login-note">Owner credentials are checked by the secure server. This page does not display or save your password.</p>
+        <div style={{textAlign:'center',marginTop:18}}>
+          <button type="button" className="btn-secondary" onClick={()=>onNavigate('home')}>Return to website</button>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 /* ---------------- Navbar / Footer ---------------- */
 
 function Navbar({ onNavigate, session, profile, onSignOut }) {
@@ -840,6 +921,7 @@ function Navbar({ onNavigate, session, profile, onSignOut }) {
           <a href="#jobs" onClick={() => onNavigate('home')}>Jobs</a>
           {session && <a href="#" onClick={(e) => { e.preventDefault(); onNavigate('dashboard'); }}>👤 My Dashboard</a>}
           {session && profile?.role === 'admin' && <a href="#" onClick={(e) => { e.preventDefault(); onNavigate('owner'); }}>🛡️ Owner</a>}
+          <button type="button" className="owner-access-icon" aria-label="Owner access" title="Owner access" onClick={() => onNavigate('owner-login')}>♙</button>
           <button className="ask-button" onClick={() => setUnaiOpen(true)}>🤖 Ask Unai</button>
           <select aria-label="Language" value={language} onChange={(e) => changeLanguage(e.target.value)}><option>English</option><option>Kinyarwanda</option><option>Français</option><option>Kiswahili</option></select>
           {session ? (
@@ -2344,6 +2426,9 @@ function App() {
   useEffect(() => {
     if (session && view === 'account') setView('dashboard');
   }, [session, view]);
+  useEffect(() => {
+    if (session && profile?.role === 'admin' && view === 'owner-login') setView('owner');
+  }, [session, profile, view]);
 
   function navigate(next) {
     setView(next);
@@ -2362,6 +2447,7 @@ function App() {
     ? <main className="wizard-page"><div className="wizard-card login-card" style={{ textAlign: 'center' }}><h2>You're signed in</h2><p className="step-intro">{session.user.email || session.user.phone}</p><button type="button" className="btn-primary" onClick={() => navigate('dashboard')}>Open User Dashboard</button><p style={{marginTop:12}}><button type="button" className="btn-secondary" onClick={signOutUser}>Sign out</button></p></div></main>
     : <AuthForm />;
   else if (view === 'dashboard') page = <AuthGate session={session} profile={profile}><UserDashboard session={session} onNavigate={navigate} onOpenUnai={() => setUnaiDashboardOpen(true)} onSignOut={signOutUser} /></AuthGate>;
+  else if (view === 'owner-login') page = <OwnerLogin onNavigate={navigate} onAuthenticated={setProfile} />;
   else if (view === 'owner') page = <AuthGate session={session} profile={profile} requireAdmin><RevenueDashboard onSignOut={signOutUser} /></AuthGate>;
   else page = <main className="wizard-page"><div className="wizard-card"><h2>Page not found</h2><button className="btn-primary" onClick={() => navigate('home')}>Return home</button></div></main>;
 
