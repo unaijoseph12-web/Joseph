@@ -2341,6 +2341,9 @@ function App() {
       .catch(() => { if (!cancelled) setProfile(null); });
     return () => { cancelled = true; };
   }, [session]);
+  useEffect(() => {
+    if (session && view === 'account') setView('dashboard');
+  }, [session, view]);
 
   function navigate(next) {
     setView(next);
