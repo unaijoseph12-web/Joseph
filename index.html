@@ -2370,6 +2370,8 @@ function App() {
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(<App />);
+// Prevent later network/auth errors from replacing an already-rendered application.
+document.getElementById('root').dataset.appStarted = 'true';
 </script>
 </body>
 </html>
