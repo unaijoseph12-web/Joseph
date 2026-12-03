@@ -2313,9 +2313,10 @@ function RevenueDashboard({ onSignOut, onOpenUnai }) {
 
   async function assignCaseStaff(event) {
     event.preventDefault();
+    const submittedForm=event.currentTarget;
     setTeamBusy(true); setTeamMessage('');
     try {
-      const form=new FormData(event.currentTarget);
+      const form=new FormData(submittedForm);
       const caseId=String(form.get('case_id')||'');
       const staffId=String(form.get('staff_user_id')||'');
       const level=String(form.get('assigned_level')||'');
@@ -2331,7 +2332,6 @@ function RevenueDashboard({ onSignOut, onOpenUnai }) {
       };
       const {error}=await sb.from('case_staff_assignments').insert(assignment);
       if(error) throw error;
-      const submittedForm=event.currentTarget;
       if(submittedForm) submittedForm.reset();
       setTeamMessage('Staff assignment saved. The staff member can now see the case at the assigned level.');
       await refreshCaseWorkspace();
