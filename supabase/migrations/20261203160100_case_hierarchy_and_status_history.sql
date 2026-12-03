@@ -35,11 +35,12 @@ CREATE INDEX IF NOT EXISTS case_status_history_case_created_idx ON public.case_s
 
 ALTER TABLE public.case_staff_assignments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.case_status_history ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.case_staff_assignments FROM PUBLIC,anon,authenticated;
 GRANT SELECT,INSERT,UPDATE,DELETE ON public.case_staff_assignments TO authenticated;
+REVOKE ALL ON public.case_status_history FROM PUBLIC,anon,authenticated;
 GRANT SELECT ON public.case_status_history TO authenticated;
 GRANT SELECT,UPDATE ON public.cases TO authenticated;
-REVOKE ALL ON public.case_status_history FROM PUBLIC,anon;
-REVOKE INSERT,UPDATE,DELETE ON public.case_status_history FROM authenticated;
+REVOKE TRUNCATE,REFERENCES,TRIGGER ON public.cases FROM PUBLIC,anon,authenticated;
 
 CREATE OR REPLACE FUNCTION private.can_manage_case(p_case_id uuid)
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog,public
