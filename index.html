@@ -695,6 +695,7 @@
   .owner-setting-card p{font-size:10px;line-height:1.65;color:var(--ink-soft);min-height:54px}
   .owner-setting-card em{display:inline-block;font-style:normal;font-size:8px;font-weight:800;letter-spacing:.06em;color:var(--teal-700);margin-top:10px}
   .owner-login-photo{height:120px;margin:-32px -32px 24px;background-image:linear-gradient(90deg,rgba(4,38,43,.15),rgba(4,38,43,.25)),url('https://upload.wikimedia.org/wikipedia/commons/0/04/Kigali_skyline.jpg');background-size:cover;background-position:center 46%;border-radius:20px 20px 0 0}
+  .owner-login-photo-credit{font-size:9px;color:var(--ink-faint);text-align:center;margin:-16px 0 18px}.owner-login-photo-credit a{text-decoration:underline}
   .owner-mfa-icon{width:42px;height:42px;display:grid;place-items:center;margin:0 auto 12px;background:var(--teal-100);color:var(--teal-800);border-radius:14px;font-size:20px}
   @media(max-width:900px){.owner-admin-shell{grid-template-columns:1fr}.owner-side-nav{position:static;display:flex;overflow-x:auto;gap:4px;align-items:center;padding:9px}.owner-side-title,.owner-side-note{display:none}.owner-nav-item{width:auto;white-space:nowrap;flex:0 0 auto;padding:10px}.owner-nav-item.active{box-shadow:inset 0 -3px var(--teal-700)}.owner-two-col,.owner-security-grid{grid-template-columns:1fr}.owner-settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:600px){.owner-hero{min-height:250px;border-radius:16px}.owner-hero-content{padding:18px}.owner-hero-kicker{margin-top:35px}.owner-photo-strip{grid-template-columns:1fr 1fr}.owner-photo-card:first-child{grid-column:span 2}.owner-stats,.owner-projection-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-section-heading{align-items:flex-start;flex-direction:column}.owner-section-heading h2{font-size:25px}.owner-filter-row{flex-direction:column}.owner-feature-banner{grid-template-columns:1fr}.owner-feature-image{min-height:150px}.owner-feature-banner>div:last-child{padding:6px}.owner-settings-grid{grid-template-columns:1fr}.owner-projection-note{align-items:flex-start;flex-direction:column}.owner-login-photo{margin:-26px -22px 22px}.owner-login-card{overflow:hidden}}
@@ -1025,7 +1026,7 @@ function OwnerLogin({ onNavigate, onAuthenticated }) {
   return (
     <main className="wizard-page">
       <section className="wizard-card owner-login-card">
-        <div className="owner-login-photo" role="img" aria-label="Kigali skyline, Rwanda"></div>
+        <div className="owner-login-photo" role="img" aria-label="Kigali skyline, Rwanda"></div><p className="owner-login-photo-credit">Kigali skyline photo by Honeybarger · <a href="https://commons.wikimedia.org/wiki/File:Kigali_skyline.jpg" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></p>
         <div className="owner-lock" aria-hidden="true">🔒</div>
         <div className="section-label" style={{textAlign:'center'}}>PRIVATE AREA</div>
         <h2 style={{textAlign:'center'}}>Owner Access</h2>
@@ -2008,7 +2009,24 @@ function AuthForm({ notice: initialNotice }) {
     </main>
   );
 }
-function AuthGate({ session, profile, requireAdmin, children }) {
+function AuthGate({ session, profile, requireAdmin, children, onNavigate }) {
+  const [aalStatus, setAalStatus] = useState('checking');
+  useEffect(() => {
+    let active = true;
+    if (!requireAdmin || !session) {
+      setAalStatus('not-required');
+      return () => { active = false; };
+    }
+    setAalStatus('checking');
+    sb.auth.mfa.getAuthenticatorAssuranceLevel().then(({ data, error }) => {
+      if (!active) return;
+      if (error) setAalStatus('error');
+      else if (data?.nextLevel === 'aal2' && data?.currentLevel !== 'aal2') setAalStatus('needs-mfa');
+      else setAalStatus('ready');
+    }).catch(() => { if (active) setAalStatus('error'); });
+    return () => { active = false; };
+  }, [requireAdmin, session?.access_token]);
+
   if (session === undefined) return <main className="wizard-page"><div className="wizard-card login-card" role="status">Loading your secure session…</div></main>;
   if (session === null) return <AuthForm />;
   if (requireAdmin && (!profile || profile.role !== 'admin')) {
@@ -2017,10 +2035,16 @@ function AuthGate({ session, profile, requireAdmin, children }) {
         <div className="wizard-card login-card" style={{ textAlign: 'center' }}>
           <div className="section-label">OWNER DASHBOARD</div>
           <h2>Admins only</h2>
-          <p className="step-intro">This account doesn't have admin access. Signed in as {session.user.email || session.user.phone}.</p>
+          <p className="step-intro">This account does not have administrator access.</p>
         </div>
       </main>
     );
+  }
+  if (requireAdmin && (aalStatus === 'checking' || aalStatus === 'error')) {
+    return <main className="wizard-page"><div className="wizard-card login-card" role="status"><div className="section-label">SECURE OWNER ACCESS</div><h2>Checking verification…</h2><p className="step-intro">Confirming the security level of this session.</p></div></main>;
+  }
+  if (requireAdmin && aalStatus === 'needs-mfa') {
+    return <main className="wizard-page"><div className="wizard-card login-card" style={{textAlign:'center'}}><div className="section-label">SECOND VERIFICATION REQUIRED</div><h2>Complete owner verification</h2><p className="step-intro">This account has two-step verification enabled. Complete the authenticator check before opening the Owner Dashboard.</p><button type="button" className="btn-primary full" onClick={()=>onNavigate?.('owner-login')}>Continue to verification</button></div></main>;
   }
   return children;
 }
@@ -2708,7 +2732,7 @@ function App() {
     : <AuthForm />;
   else if (view === 'dashboard') page = <AuthGate session={session} profile={profile}><UserDashboard session={session} onNavigate={navigate} onOpenUnai={() => setUnaiDashboardOpen(true)} onSignOut={signOutUser} /></AuthGate>;
   else if (view === 'owner-login') page = <OwnerLogin onNavigate={navigate} onAuthenticated={setProfile} />;
-  else if (view === 'owner') page = <AuthGate session={session} profile={profile} requireAdmin><RevenueDashboard onSignOut={signOutUser} onOpenUnai={() => setUnaiDashboardOpen(true)} /></AuthGate>;
+  else if (view === 'owner') page = <AuthGate session={session} profile={profile} requireAdmin onNavigate={navigate}><RevenueDashboard onSignOut={signOutUser} onOpenUnai={() => setUnaiDashboardOpen(true)} /></AuthGate>;
   else page = <main className="wizard-page"><div className="wizard-card"><h2>Page not found</h2><button className="btn-primary" onClick={() => navigate('home')}>Return home</button></div></main>;
 
   return (
