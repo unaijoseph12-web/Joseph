@@ -741,7 +741,7 @@ function formatSize(bytes) {
 
 /* ---------------- Ask Unai modal (real AI chat) ---------------- */
 
-function AskUnaiModal({ open, onClose }) {
+function AskUnaiModal({ open, onClose, language = 'English' }) {
   const [messages, setMessages] = useState([
     { role: 'assistant', content: 'Muraho! I\'m Unai. Ask me anything about justice services on this platform, or about your situation in general — I\'ll give you a straight answer.' },
   ]);
@@ -766,7 +766,7 @@ function AskUnaiModal({ open, onClose }) {
     setError('');
     setSending(true);
     try {
-      const reply = await askUnai(nextMessages);
+      const reply = await askUnai(nextMessages, language);
       setMessages((m) => [...m, { role: 'assistant', content: reply }]);
     } catch (err) {
       setError(err.message || 'Something went wrong. Please try again.');
@@ -813,6 +813,17 @@ function AskUnaiModal({ open, onClose }) {
 
 function Navbar({ onNavigate, session, profile, onSignOut }) {
   const [unaiOpen, setUnaiOpen] = useState(false);
+  const [language, setLanguage] = useState('English');
+  const languageSettingsKey = 'rwandaJustice.settings.' + (session?.user?.id || 'guest');
+  useEffect(() => {
+    const saved = readJSON(languageSettingsKey, {});
+    setLanguage(['English','Kinyarwanda','Français','Kiswahili'].includes(saved.language) ? saved.language : 'English');
+  }, [languageSettingsKey]);
+  function changeLanguage(next) {
+    setLanguage(next);
+    const saved = readJSON(languageSettingsKey, {});
+    writeJSON(languageSettingsKey, { ...saved, language: next });
+  }
   return (
     <>
       <header className="navbar">
@@ -827,7 +838,7 @@ function Navbar({ onNavigate, session, profile, onSignOut }) {
           {session && <a href="#" onClick={(e) => { e.preventDefault(); onNavigate('dashboard'); }}>👤 My Dashboard</a>}
           {session && profile?.role === 'admin' && <a href="#" onClick={(e) => { e.preventDefault(); onNavigate('owner'); }}>🛡️ Owner</a>}
           <button className="ask-button" onClick={() => setUnaiOpen(true)}>🤖 Ask Unai</button>
-          <select aria-label="Language"><option>English</option><option>Kinyarwanda</option><option>Français</option><option>Kiswahili</option></select>
+          <select aria-label="Language" value={language} onChange={(e) => changeLanguage(e.target.value)}><option>English</option><option>Kinyarwanda</option><option>Français</option><option>Kiswahili</option></select>
           {session ? (
             <button className="login-button" onClick={() => onNavigate('dashboard')} title={session.user.email}>My Dashboard</button>
           ) : (
@@ -835,7 +846,7 @@ function Navbar({ onNavigate, session, profile, onSignOut }) {
           )}
         </nav>
       </header>
-      <AskUnaiModal open={unaiOpen} onClose={() => setUnaiOpen(false)} />
+      <AskUnaiModal open={unaiOpen} onClose={() => setUnaiOpen(false)} language={language} />
     </>
   );
 }
