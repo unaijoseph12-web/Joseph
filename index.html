@@ -414,6 +414,11 @@
 .jw-back-button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--teal-800);padding:10px 14px;font-weight:800;cursor:pointer}
 .jw-back-button:hover{background:var(--teal-050);border-color:var(--teal-700)}
 .jw-case-card{margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.owner-case-update-form{display:grid;gap:10px;margin-top:12px;min-width:220px}
+.owner-case-update-form label{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--ink-soft)}
+.owner-case-update-form select,.owner-case-update-form textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;background:var(--paper);color:var(--ink);font:inherit;font-size:12px}
+.owner-case-update-form textarea{resize:vertical;min-width:220px}
+.owner-case-update-form summary{cursor:pointer;color:var(--teal-800);font-weight:800}
 .jw-case-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .jw-case-progress{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:16px 0 8px}
 .jw-case-progress span{height:7px;border-radius:20px;background:var(--teal-100)}
@@ -2212,16 +2217,22 @@ function RevenueDashboard({ onSignOut, onOpenUnai }) {
   const [mfaBusy, setMfaBusy] = useState(false);
   const [mfaMessage, setMfaMessage] = useState('');
   const [sessionExpiry, setSessionExpiry] = useState(null);
+  const [teamAssignments, setTeamAssignments] = useState([]);
+  const [teamError, setTeamError] = useState('');
+  const [teamMessage, setTeamMessage] = useState('');
+  const [statusMessage, setStatusMessage] = useState('');
+  const [teamBusy, setTeamBusy] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     Promise.all([
-      sb.from('cases').select('reference, full_name, service, province, district, status, submitted_at').order('submitted_at', {ascending:false}).limit(200),
+      sb.from('cases').select('id, reference, full_name, service, province, district, sector, status, status_note, submitted_at').order('submitted_at', {ascending:false}).limit(200),
       sb.from('profiles').select('id, full_name, role, created_at').order('created_at', {ascending:false}).limit(200),
       sb.rpc('get_owner_login_activity'),
+      sb.from('case_staff_assignments').select('id, case_id, staff_user_id, assigned_level, province, district, sector, active, created_at').order('created_at',{ascending:false}).limit(300),
       sb.auth.getSession(),
       sb.auth.mfa.listFactors(),
-    ]).then(([caseResult, citizenResult, activityResult, sessionResult, factorResult]) => {
+    ]).then(([caseResult, citizenResult, activityResult, assignmentResult, sessionResult, factorResult]) => {
       if (cancelled) return;
       if (caseResult.error) setLoadError(caseResult.error.message || 'Could not load cases.');
       else setCases(caseResult.data || []);
@@ -2229,6 +2240,8 @@ function RevenueDashboard({ onSignOut, onOpenUnai }) {
       else setCitizens(citizenResult.data || []);
       if (activityResult.error) setActivityError(activityResult.error.message || 'Login activity is not available.');
       else setActivity(activityResult.data || []);
+      if (assignmentResult.error) setTeamError(assignmentResult.error.message || 'Could not load case team assignments.');
+      else setTeamAssignments(assignmentResult.data || []);
       setSessionExpiry(sessionResult?.data?.session?.expires_at || null);
       if (!factorResult.error) setMfaFactors((factorResult.data?.totp || []).filter(f => f.status === 'verified'));
     }).catch(err => {
@@ -2258,6 +2271,81 @@ function RevenueDashboard({ onSignOut, onOpenUnai }) {
     const [{data: factors}, {data: logs}] = await Promise.all([sb.auth.mfa.listFactors(), sb.rpc('get_owner_login_activity')]);
     setMfaFactors((factors?.totp || []).filter(f => f.status === 'verified'));
     setActivity(logs || []);
+  }
+
+  async function refreshCaseWorkspace() {
+    const [caseResult, assignmentResult] = await Promise.all([
+      sb.from('cases').select('id, reference, full_name, service, province, district, sector, status, status_note, submitted_at').order('submitted_at',{ascending:false}).limit(200),
+      sb.from('case_staff_assignments').select('id, case_id, staff_user_id, assigned_level, province, district, sector, active, created_at').order('created_at',{ascending:false}).limit(300)
+    ]);
+    if (caseResult.error) setLoadError(caseResult.error.message);
+    else setCases(caseResult.data||[]);
+    if (assignmentResult.error) setTeamError(assignmentResult.error.message);
+    else setTeamAssignments(assignmentResult.data||[]);
+  }
+
+  async function updateCaseStatus(event, caseId) {
+    event.preventDefault();
+    setStatusMessage('');
+    const form = new FormData(event.currentTarget);
+    const status = String(form.get('status')||'').trim();
+    const note = String(form.get('note')||'').trim();
+    if (!status) return;
+    try {
+      const {error} = await sb.from('cases').update({status,status_note:note||null,updated_at:new Date().toISOString()}).eq('id',caseId);
+      if (error) throw error;
+      setStatusMessage('Case status updated and recorded in its history.');
+      await refreshCaseWorkspace();
+    } catch (err) {
+      setStatusMessage(err?.message||'Could not update this case.');
+    }
+  }
+
+  async function makeCaseStaff(profileId) {
+    setTeamMessage('');
+    try {
+      const {error}=await sb.from('profiles').update({role:'staff'}).eq('id',profileId);
+      if(error) throw error;
+      setCitizens(rows=>(rows||[]).map(row=>row.id===profileId?{...row,role:'staff'}:row));
+      setTeamMessage('Account role changed to case staff. Assign a case and service level before staff can manage case records.');
+    } catch(err) { setTeamMessage(err?.message||'Could not change this account role.'); }
+  }
+
+  async function assignCaseStaff(event) {
+    event.preventDefault();
+    setTeamBusy(true); setTeamMessage('');
+    try {
+      const form=new FormData(event.currentTarget);
+      const caseId=String(form.get('case_id')||'');
+      const staffId=String(form.get('staff_user_id')||'');
+      const level=String(form.get('assigned_level')||'');
+      const selectedCase=(cases||[]).find(item=>item.id===caseId);
+      if(!selectedCase||!staffId||!level) throw new Error('Choose a case, staff account and service level.');
+      const {data:{user}}=await sb.auth.getUser();
+      const assignment={
+        case_id:caseId,staff_user_id:staffId,assigned_level:level,
+        province:level==='national'?null:selectedCase.province,
+        district:['district','sector'].includes(level)?selectedCase.district:null,
+        sector:level==='sector'?selectedCase.sector:null,
+        assigned_by:user?.id||null
+      };
+      const {error}=await sb.from('case_staff_assignments').insert(assignment);
+      if(error) throw error;
+      event.currentTarget.reset();
+      setTeamMessage('Staff assignment saved. The staff member can now see the case at the assigned level.');
+      await refreshCaseWorkspace();
+    } catch(err) { setTeamMessage(err?.message||'Could not create this assignment.'); }
+    finally { setTeamBusy(false); }
+  }
+
+  async function endStaffAssignment(assignmentId) {
+    setTeamMessage('');
+    try {
+      const {error}=await sb.from('case_staff_assignments').update({active:false,ended_at:new Date().toISOString()}).eq('id',assignmentId);
+      if(error) throw error;
+      setTeamMessage('Assignment ended. The staff member no longer has access through this assignment.');
+      await refreshCaseWorkspace();
+    } catch(err) { setTeamMessage(err?.message||'Could not end this assignment.'); }
   }
 
   async function startMfaEnrollment() {
@@ -2291,6 +2379,7 @@ function RevenueDashboard({ onSignOut, onOpenUnai }) {
   const sections = [
     {id:'overview',label:'Overview',icon:'◫'},
     {id:'cases',label:'Case management',icon:'⚖'},
+    {id:'teams',label:'Case teams',icon:'⇄'},
     {id:'citizens',label:'Citizens',icon:'♙'},
     {id:'appointments',label:'Appointments',icon:'▦'},
     {id:'ask-unai',label:'Ask Unai',icon:'✦'},
@@ -2354,12 +2443,34 @@ function RevenueDashboard({ onSignOut, onOpenUnai }) {
 
           {section==='cases' && (
             <>
-              <div className="owner-section-heading"><div><div className="dash-section-label">CITIZEN SERVICES</div><h2>Case management</h2><p>Review incoming requests and their current status. This view is read-only.</p></div><span className="owner-count">{cases?.length ?? '…'} cases</span></div>
+              <div className="owner-section-heading"><div><div className="dash-section-label">CITIZEN SERVICES</div><h2>Case management</h2><p>Review incoming requests, update their status and create an auditable history.</p></div><span className="owner-count">{cases?.length ?? '…'} cases</span></div>
               <div className="owner-filter-row"><input aria-label="Search cases" placeholder="Search reference, name, service or district…" value={caseSearch} onChange={e=>setCaseSearch(e.target.value)}/><select aria-label="Filter case status" value={caseFilter} onChange={e=>setCaseFilter(e.target.value)}><option value="all">All statuses</option>{[...new Set((cases||[]).map(c=>c.status).filter(Boolean))].map(v=><option key={v} value={v}>{v}</option>)}</select></div>
               {loadError && <p className="submit-error">{loadError}</p>}
               {!cases && !loadError && <p className="section-description">Loading case records…</p>}
-              {cases && <div className="chart-card owner-table-card"><div className="cases-table-wrap"><table className="cases-table"><thead><tr><th>Reference</th><th>Citizen</th><th>Service</th><th>District</th><th>Status</th><th>Received</th></tr></thead><tbody>{filteredCases.map(c=><tr key={c.reference}><td>{c.reference}</td><td>{c.full_name}</td><td>{SERVICES.find(x=>x.id===c.service)?.title||c.service}</td><td>{c.district||'—'}</td><td><span className="status-pill">{c.status}</span></td><td>{formatDate(c.submitted_at)}</td></tr>)}</tbody></table>{filteredCases.length===0&&<p className="section-description">No cases match this search.</p>}</div></div>}
-              <p className="owner-privacy-note">Case records can contain sensitive personal information. Do not export, copy or share them outside an authorized service process.</p>
+              {cases && <div className="chart-card owner-table-card"><div className="cases-table-wrap"><table className="cases-table"><thead><tr><th>Reference</th><th>Citizen</th><th>Service</th><th>District</th><th>Status</th><th>Received</th><th>Update</th></tr></thead><tbody>{filteredCases.map(c=><tr key={c.reference}><td>{c.reference}</td><td>{c.full_name}</td><td>{SERVICES.find(x=>x.id===c.service)?.title||c.service}</td><td>{c.district||'—'}</td><td><span className="status-pill">{c.status}</span></td><td>{formatDate(c.submitted_at)}</td><td><details><summary>Update</summary><form className="owner-case-update-form" onSubmit={event=>updateCaseStatus(event,c.id)}><select name="status" defaultValue={c.status}><option>Submitted</option><option>Under review</option><option>More information required</option><option>Referred to responsible institution</option><option>Action in progress</option><option>Resolved</option><option>Closed</option></select><textarea name="note" rows="2" maxLength="1500" defaultValue={c.status_note||''} placeholder="Citizen-visible update. Do not include private identity details."/><button className="btn-primary" type="submit">Save update</button></form></details></td></tr>)}</tbody></table>{filteredCases.length===0&&<p className="section-description">No cases match this search.</p>}</div></div>}
+              {statusMessage&&<p className="owner-inline-message" role="status">{statusMessage}</p>}
+              <p className="owner-privacy-note">Case records can contain sensitive personal information. Status notes are visible to the citizen and assigned staff; do not include private identity details.</p>
+            </>
+          )}
+
+          {section==='teams' && (
+            <>
+              <div className="owner-section-heading"><div><div className="dash-section-label">SERVICE DELIVERY HIERARCHY</div><h2>Case teams &amp; assignments</h2><p>Assign verified staff accounts to a case at Sector, District, Province or National level. Staff only see cases assigned to them.</p></div><span className="owner-count">{teamAssignments.filter(a=>a.active).length} active assignments</span></div>
+              <div className="chart-card">
+                <h3>Assign a case to staff</h3>
+                <p className="section-description">First promote a trusted account to Case Staff in the Citizens section. Then assign that account to a case and the appropriate level.</p>
+                <form className="owner-case-update-form" onSubmit={assignCaseStaff}>
+                  <label>Case<select name="case_id" required defaultValue=""><option value="" disabled>Select a case</option>{(cases||[]).map(c=><option key={c.id} value={c.id}>{c.reference} · {c.district}, {c.province}</option>)}</select></label>
+                  <label>Staff account<select name="staff_user_id" required defaultValue=""><option value="" disabled>Select case staff</option>{(citizens||[]).filter(c=>c.role==='staff').map(s=><option key={s.id} value={s.id}>{s.full_name||s.id}</option>)}</select></label>
+                  <label>Assigned service level<select name="assigned_level" required defaultValue="sector"><option value="sector">Sector</option><option value="district">District</option><option value="province">Province</option><option value="national">National</option></select></label>
+                  <button className="btn-primary" type="submit" disabled={teamBusy||!cases?.length||!(citizens||[]).some(c=>c.role==='staff')}>{teamBusy?'Saving assignment…':'Create assignment'}</button>
+                </form>
+                {teamMessage&&<p className="owner-inline-message" role="status">{teamMessage}</p>}
+                {teamError&&<p className="submit-error">{teamError}</p>}
+              </div>
+              <div className="chart-card owner-table-card"><h3>Current and previous assignments</h3>
+                <div className="cases-table-wrap"><table className="cases-table"><thead><tr><th>Case</th><th>Staff</th><th>Level</th><th>Area</th><th>State</th><th>Action</th></tr></thead><tbody>{teamAssignments.map(a=>{const c=(cases||[]).find(x=>x.id===a.case_id);const s=(citizens||[]).find(x=>x.id===a.staff_user_id);return <tr key={a.id}><td>{c?.reference||'Case record'}</td><td>{s?.full_name||'Staff account'}</td><td>{a.assigned_level}</td><td>{[a.sector,a.district,a.province].filter(Boolean).join(' · ')||'All Rwanda'}</td><td>{a.active?'Active':'Ended'}</td><td>{a.active&&<button type="button" className="btn-secondary" onClick={()=>endStaffAssignment(a.id)}>End access</button>}</td></tr>})}</tbody></table>{teamAssignments.length===0&&<p className="section-description">No staff assignments yet.</p>}</div>
+              </div>
             </>
           )}
 
@@ -2368,8 +2479,8 @@ function RevenueDashboard({ onSignOut, onOpenUnai }) {
               <div className="owner-section-heading"><div><div className="dash-section-label">ACCOUNT DIRECTORY</div><h2>Citizen management</h2><p>View registered platform accounts without exposing private contact details.</p></div><span className="owner-count">{citizens?.length ?? '…'} accounts</span></div>
               {citizenError&&<p className="submit-error">{citizenError}</p>}
               {!citizens&&!citizenError&&<p className="section-description">Loading citizen accounts…</p>}
-              {citizens&&<div className="chart-card owner-table-card"><div className="cases-table-wrap"><table className="cases-table"><thead><tr><th>Account name</th><th>Access role</th><th>Joined</th></tr></thead><tbody>{citizens.map(c=><tr key={c.id}><td>{c.full_name||'Name not provided'}</td><td><span className="status-pill">{c.role||'citizen'}</span></td><td>{formatDate(c.created_at)}</td></tr>)}</tbody></table></div></div>}
-              <div className="owner-privacy-note">Email addresses, phone numbers and identity numbers are intentionally not displayed in this directory view.</div>
+              {citizens&&<div className="chart-card owner-table-card"><div className="cases-table-wrap"><table className="cases-table"><thead><tr><th>Account name</th><th>Access role</th><th>Joined</th><th>Staff access</th></tr></thead><tbody>{citizens.map(c=><tr key={c.id}><td>{c.full_name||'Name not provided'}</td><td><span className="status-pill">{c.role||'citizen'}</span></td><td>{formatDate(c.created_at)}</td><td>{c.role==='citizen'&&<button type="button" className="btn-secondary" onClick={()=>makeCaseStaff(c.id)}>Make case staff</button>}</td></tr>)}</tbody></table></div></div>}
+              <div className="owner-privacy-note">Email addresses, phone numbers and identity numbers are intentionally not displayed. Promote only trusted, authorized people; staff access should be limited to their assigned cases and service area.</div>
             </>
           )}
 
@@ -2852,6 +2963,46 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
 
 /* ---------------- App shell ---------------- */
 
+function CaseStaffDashboard({session,onSignOut}) {
+  const [assignments,setAssignments]=useState(null);
+  const [error,setError]=useState('');
+  const [message,setMessage]=useState('');
+  const [busyCase,setBusyCase]=useState('');
+  async function loadAssignments() {
+    setError('');
+    const {data,error:queryError}=await sb.from('case_staff_assignments')
+      .select('id,assigned_level,province,district,sector,case_id,cases(id,reference,full_name,service,province,district,sector,status,status_note,submitted_at)')
+      .eq('active',true).order('created_at',{ascending:false});
+    if(queryError) {setError(queryError.message);setAssignments([]);return;}
+    setAssignments((data||[]).filter(a=>a.cases));
+  }
+  useEffect(()=>{loadAssignments();},[]);
+  async function saveUpdate(event,caseId) {
+    event.preventDefault();setMessage('');setBusyCase(caseId);
+    const form=new FormData(event.currentTarget);
+    const status=String(form.get('status')||'').trim();
+    const note=String(form.get('note')||'').trim();
+    try {
+      const {error:updateError}=await sb.from('cases').update({status,status_note:note||null,updated_at:new Date().toISOString()}).eq('id',caseId);
+      if(updateError) throw updateError;
+      setMessage('Your update has been saved and added to the case history.');
+      await loadAssignments();
+    } catch(err) {setMessage(err?.message||'The update could not be saved.');}
+    finally {setBusyCase('');}
+  }
+  return <main className="dash-page owner-admin-page">
+    <div className="owner-hero"><div className="owner-hero-content"><div className="owner-hero-top"><span className="owner-live-tag"><i></i> ASSIGNED CASE STAFF</span><button type="button" className="owner-hero-signout" onClick={onSignOut}>Sign out</button></div><p className="owner-hero-kicker">RWANDA JUSTICE · CASE SERVICES</p><h1>Staff case workspace</h1><p>Only cases assigned to your account and service level appear here.</p></div></div>
+    <section className="owner-main-panel" style={{maxWidth:1180,margin:'28px auto',padding:'0 20px'}}>
+      <div className="owner-section-heading"><div><div className="dash-section-label">YOUR ASSIGNMENTS</div><h2>Cases requiring follow-up</h2><p>Update the case status and leave a short citizen-visible note. Never include passwords, identity numbers or confidential evidence in the note.</p></div><span className="owner-count">{assignments?.length??'…'} assigned</span></div>
+      {error&&<p className="submit-error">{error}</p>}
+      {message&&<p className="owner-inline-message" role="status">{message}</p>}
+      {assignments===null&&<p className="section-description">Loading assigned cases…</p>}
+      {assignments?.length===0&&!error&&<p className="section-description">No active case assignments were found for this account.</p>}
+      {assignments?.map(a=>{const c=a.cases;return <article className="chart-card" key={a.id} style={{marginBottom:16}}><div className="owner-section-heading"><div><div className="dash-section-label">{a.assigned_level.toUpperCase()} LEVEL</div><h3>{c.reference}</h3><p>{c.service} · {c.district}, {c.province}</p></div><span className="status-pill">{c.status}</span></div><p><strong>Citizen:</strong> {c.full_name}</p><form className="owner-case-update-form" onSubmit={event=>saveUpdate(event,c.id)}><label>New status<select name="status" defaultValue={c.status}><option>Submitted</option><option>Under review</option><option>More information required</option><option>Referred to responsible institution</option><option>Action in progress</option><option>Resolved</option><option>Closed</option></select></label><label>Update note visible to citizen<textarea name="note" rows="3" maxLength="1500" defaultValue={c.status_note||''} placeholder="Explain the progress or next step. Do not include sensitive personal information."/></label><button type="submit" className="btn-primary" disabled={busyCase===c.id}>{busyCase===c.id?'Saving…':'Save case update'}</button></form></article>})}
+    </section>
+  </main>;
+}
+
 function App() {
   const [view, setView] = useState('home');
   const viewHistory = useRef([]);
@@ -2903,7 +3054,7 @@ function App() {
   else if (view === 'account') page = session
     ? <main className="wizard-page"><div className="wizard-card login-card" style={{ textAlign: 'center' }}><h2>You're signed in</h2><p className="step-intro">{session.user.email || session.user.phone}</p><button type="button" className="btn-primary" onClick={() => navigate('dashboard')}>Open User Dashboard</button><p style={{marginTop:12}}><button type="button" className="btn-secondary" onClick={signOutUser}>Sign out</button></p></div></main>
     : <AuthForm />;
-  else if (view === 'dashboard') page = <AuthGate session={session} profile={profile}><UserDashboard session={session} onNavigate={navigate} onOpenUnai={() => setUnaiDashboardOpen(true)} onSignOut={signOutUser} /></AuthGate>;
+  else if (view === 'dashboard') page = <AuthGate session={session} profile={profile}>{profile?.role==='staff' ? <CaseStaffDashboard session={session} onSignOut={signOutUser}/> : <UserDashboard session={session} onNavigate={navigate} onOpenUnai={() => setUnaiDashboardOpen(true)} onSignOut={signOutUser} />}</AuthGate>;
   else if (view === 'owner-login') page = <OwnerLogin onNavigate={navigate} onAuthenticated={setProfile} />;
   else if (view === 'owner') page = <AuthGate session={session} profile={profile} requireAdmin onNavigate={navigate}><RevenueDashboard onSignOut={signOutUser} onOpenUnai={() => setUnaiDashboardOpen(true)} /></AuthGate>;
   else page = <main className="wizard-page"><div className="wizard-card"><h2>Page not found</h2><button className="btn-primary" onClick={() => navigate('home')}>Return home</button></div></main>;
