@@ -1,6 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import postgres from "npm:postgres";
 
 // ADVISORY PHOTO CHECK
 // Gives a signed-in citizen a non-binding hint about whether their selfie and
@@ -55,16 +54,20 @@ const secretCache = new Map<string, string>();
 async function getSecret(name: string): Promise<string> {
   const hit = secretCache.get(name);
   if (hit) return hit;
-  const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { ssl: "require" });
-  try {
-    const rows = await sql`select decrypted_secret from vault.decrypted_secrets where name = ${name} limit 1`;
-    const value = rows[0]?.decrypted_secret as string | undefined;
-    if (!value) throw new Error(`secret ${name} not found`);
-    secretCache.set(name, value);
-    return value;
-  } finally {
-    await sql.end({ timeout: 1 });
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceRoleKey) throw new Error("Secure Vault access is not configured.");
+  const vaultClient = createClient(supabaseUrl, serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data, error } = await vaultClient.rpc("get_edge_secret", { secret_name: name });
+  if (error) {
+    console.error("Photo-check Vault lookup failed:", error.message);
+    throw new Error("Photo-check AI provider configuration could not be read.");
   }
+  if (typeof data !== "string" || !data.trim()) throw new Error(`secret ${name} not found`);
+  secretCache.set(name, data);
+  return data;
 }
 
 // ---- Best-effort throttle: protects the free quota (per warm instance) -----
