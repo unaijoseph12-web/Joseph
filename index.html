@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b4f55" />
+<meta name="description" content="RWANDA JUSTICE — citizen case guidance and case progress tracking." />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
 <title>RWANDA JUSTICE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -406,6 +410,21 @@
 .jw-action strong{display:block;font-size:13px;margin:6px 0}.jw-action span{font-size:21px}
 .jw-section{margin-top:20px}
 .jw-case-row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
+.jw-back-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.jw-back-button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--teal-800);padding:10px 14px;font-weight:800;cursor:pointer}
+.jw-back-button:hover{background:var(--teal-050);border-color:var(--teal-700)}
+.jw-case-card{margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.jw-case-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.jw-case-progress{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:16px 0 8px}
+.jw-case-progress span{height:7px;border-radius:20px;background:var(--teal-100)}
+.jw-case-progress span.done{background:var(--teal-700)}
+.jw-case-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.jw-case-stage{padding:9px;border-radius:9px;background:var(--teal-050);color:var(--ink-faint);font-size:10px}
+.jw-case-stage.current{background:var(--teal-100);color:var(--teal-800);font-weight:800;outline:1px solid var(--teal-700)}
+.jw-case-detail-note{margin-top:12px;padding:12px;border-radius:10px;background:var(--teal-050);font-size:11px;line-height:1.6;color:var(--ink-soft)}
+.jw-install-button{border:1px solid rgba(255,255,255,.25);border-radius:9px;padding:9px 12px;background:var(--teal-100);color:var(--teal-800);font-weight:800;white-space:nowrap}
+.jw-global-back{display:flex;justify-content:flex-start;padding:14px 7% 0;background:var(--parchment)}
+@media(max-width:560px){.jw-case-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.jw-global-back{padding:12px 5% 0}}
 .jw-pill{display:inline-block;padding:5px 9px;border-radius:30px;background:var(--teal-100);color:var(--teal-800);font-size:10px;font-weight:800}
 .jw-note{background:#fff8e8;border:1px solid #f0dfb6;color:#69521e;padding:13px;border-radius:12px;font-size:12px;line-height:1.6;margin-top:13px}
 .jw-appointment-form{display:grid;gap:10px;margin-top:14px}
@@ -1133,6 +1152,20 @@ function OwnerLogin({ onNavigate, onAuthenticated }) {
 function Navbar({ onNavigate, session, profile, onSignOut }) {
   const [unaiOpen, setUnaiOpen] = useState(false);
   const [language, setLanguage] = useState('English');
+  const [installPrompt, setInstallPrompt] = useState(null);
+  useEffect(() => {
+    const capture = (event) => { event.preventDefault(); setInstallPrompt(event); };
+    window.addEventListener('beforeinstallprompt', capture);
+    return () => window.removeEventListener('beforeinstallprompt', capture);
+  }, []);
+  async function installWebsite() {
+    if (installPrompt) {
+      await installPrompt.prompt();
+      setInstallPrompt(null);
+      return;
+    }
+    alert('To install RWANDA JUSTICE: open your browser menu and choose Install app or Add to Home screen. If that option is not shown, use the browser menu to install this site when available.');
+  }
   const languageSettingsKey = 'rwandaJustice.settings.' + (session?.user?.id || 'guest');
   useEffect(() => {
     const saved = readJSON(languageSettingsKey, {});
@@ -1157,6 +1190,7 @@ function Navbar({ onNavigate, session, profile, onSignOut }) {
           {session && <a href="#" onClick={(e) => { e.preventDefault(); onNavigate('dashboard'); }}>👤 My Dashboard</a>}
           {session && profile?.role === 'admin' && <a href="#" onClick={(e) => { e.preventDefault(); onNavigate('owner'); }}>🛡️ Owner</a>}
           <button type="button" className="owner-access-icon" aria-label="Owner access" title="Owner access" onClick={() => onNavigate('owner-login')}>♙</button>
+          <button type="button" className="jw-install-button" onClick={installWebsite}>⬇ Install</button>
           <button className="ask-button" onClick={() => setUnaiOpen(true)}>🤖 Ask Unai</button>
           <select aria-label="Language" value={language} onChange={(e) => changeLanguage(e.target.value)}><option>English</option><option>Kinyarwanda</option><option>Français</option><option>Kiswahili</option></select>
           {session ? (
@@ -2450,6 +2484,7 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
   const [camera, setCamera] = useState({x:-125,y:-95,scale:0.78});
   const dragState = useRef(null);
   const [tab, setTab] = useState('journey');
+  const [expandedCase, setExpandedCase] = useState(null);
   const [settingsSection,setSettingsSection]=useState('profile');
   const defaultSettings={displayName:'',language:'English',masterVolume:70,music:true,soundEffects:true,vibration:false,voiceGuidance:false,graphics:'medium',theme:'system',cameraSensitivity:1,autoCenter:true,textSize:'normal',reducedMotion:false,highContrast:false,colorFriendly:false,screenReader:false,dailyReminders:false,leaderboardAlerts:false,leaderboardVisible:false,dataSaver:false,offlineHelpSaved:false,inAppAlerts:true,caseUpdates:true,appointmentAlerts:true,securityAlerts:true,keyboardShortcuts:true,avatarStyle:'explorer',schoolTag:'',profilePhotoData:'',dateFormat:'local'};
   const [prefs,setPrefs]=useState(defaultSettings); const [settingsNotice,setSettingsNotice]=useState('');
@@ -2556,8 +2591,19 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
     setActiveZone(z.id);
     setOpenHub(z.id);
   }
-  const completed = cases ? cases.filter(c => ['Resolved','Completed'].includes(c.status)).length : 0;
-  const pending = cases ? cases.filter(c => !['Resolved','Completed'].includes(c.status)).length : 0;
+  const completed = cases ? cases.filter(c => ['Resolved','Completed','Closed'].includes(c.status)).length : 0;
+  const pending = cases ? cases.filter(c => !['Resolved','Completed','Closed'].includes(c.status)).length : 0;
+  const caseStages = ['Submitted','Under review','Referred','Action in progress','Resolved','Closed'];
+  function getCaseStage(status) {
+    const value=String(status||'Under review').toLowerCase();
+    if(value.includes('more information')) return 1;
+    if(value.includes('referred')) return 2;
+    if(value.includes('action in progress')) return 3;
+    if(value.includes('resolved')||value.includes('completed')) return 4;
+    if(value.includes('closed')) return 5;
+    if(value.includes('review')) return 1;
+    return 0;
+  }
 
   function prepareAppointment(e) {
     e.preventDefault();
@@ -2589,6 +2635,7 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
 
         <button className={'jw-tab '+(tab==='settings'?'active':'')} onClick={()=>setTab('settings')}>⚙️ Settings</button>
       </div>
+      {tab!=='journey' && <div className="jw-back-row"><button type="button" className="jw-back-button" onClick={()=>{setTab('journey');setSettingsSection('profile');}}>← Back to Justice World</button><span className="jw-muted">Return to your dashboard home</span></div>}
       {tab==='settings' && <section className="jw-panel jw-settings-page">
         <div className="jw-eyebrow">PERSONAL CONTROL CENTRE</div><h2>Settings &amp; preferences</h2>
         <p className="jw-muted">Manage your profile, language, accessibility, privacy and Justice Gameworld. Preferences are saved on this device for this account. They do not change case records.</p>
@@ -2750,11 +2797,17 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
         </aside>
       </div>}
       {tab==='cases' && <section className="jw-panel">
-        <div className="jw-eyebrow">CASE JOURNEY</div><h2>My cases</h2><p className="jw-muted">Cases submitted using this signed-in account.</p>
+        <div className="jw-eyebrow">CASE JOURNEY · LIVE ACCOUNT RECORDS</div><h2>My cases &amp; progress</h2><p className="jw-muted">Review the current status saved for each case. The progress guide highlights the current stage; it does not invent staff actions or dates.</p>
         {caseError && <p className="jw-note">Could not load cases: {caseError}</p>}
         {cases===null && !caseError && <p className="jw-muted">Loading your cases…</p>}
         {cases && cases.length===0 && <p className="jw-muted">You have not submitted a case yet. Start a case to see its progress here.</p>}
-        {cases && cases.map(c=><div className="jw-case-row" key={c.reference}><div><strong>{c.reference}</strong><div className="jw-muted">{SERVICES.find(s=>s.id===c.service)?.title || c.service} · {c.district || ''} {c.province || ''}</div><small className="jw-muted">{formatDate(c.submitted_at)}</small></div><span className="jw-pill">{c.status || 'Under Review'}</span></div>)}
+        {cases && cases.map(c=>{const stage=getCaseStage(c.status);const status=String(c.status||'Under review');return <article className="jw-case-card" key={c.reference}>
+          <div className="jw-case-card-head"><div><strong>{c.reference}</strong><div className="jw-muted">{SERVICES.find(s=>s.id===c.service)?.title || c.service} · {c.district || ''} {c.province || ''}</div><small className="jw-muted">Submitted: {formatDate(c.submitted_at)}</small></div><span className="jw-pill">{status}</span></div>
+          <div className="jw-case-progress" aria-label={'Progress stage '+(stage+1)+' of 6'}>{caseStages.map((item,i)=><span key={item} className={i<=stage?'done':''}/>)}</div>
+          <div className="jw-case-stages">{caseStages.map((item,i)=><div key={item} className={'jw-case-stage '+(i===stage?'current':'')}>{i===stage?'● Current · ':i<stage?'✓ ':''}{item}</div>)}</div>
+          <button type="button" className="jw-secondary" aria-expanded={expandedCase===c.reference} onClick={()=>setExpandedCase(expandedCase===c.reference?null:c.reference)}>{expandedCase===c.reference?'Hide guidance':'View next-step guidance'}</button>
+          {expandedCase===c.reference && <div className="jw-case-detail-note"><strong>What this status means:</strong> {status.toLowerCase().includes('more information')?'The case record indicates that more information is required. Check any official message from the responsible team before responding.':status.toLowerCase().includes('referred')?'The case record indicates referral to a responsible institution. Follow official communication channels for updates.':status.toLowerCase().includes('action in progress')?'The case record indicates that action is in progress. Wait for an authorized update or contact the responsible office through verified channels.':status.toLowerCase().includes('resolved')||status.toLowerCase().includes('completed')?'The case is marked resolved. Review the official explanation or contact the responsible office if you need clarification.':status.toLowerCase().includes('closed')?'The case is marked closed. Review the closure explanation through the official channel.':'The case has been received or is under review. Keep your reference number private and check this page for an authorized status update.'}<br/><br/><strong>Important:</strong> The dashboard currently stores the latest case status, not a full staff action history. A dated audit timeline will appear after the authorized case-update workflow is connected.</div>}
+        </article>})}
         <div style={{marginTop:18}}><button className="jw-primary" onClick={()=>onNavigate('wizard')}>＋ Submit a new case</button></div>
       </section>}
       {tab==='appointments' && <section className="jw-panel">
@@ -2801,6 +2854,7 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
 
 function App() {
   const [view, setView] = useState('home');
+  const viewHistory = useRef([]);
   const [unaiDashboardOpen, setUnaiDashboardOpen] = useState(false);
   const [session, setSession] = useState(undefined); // undefined = checking, null = signed out
   const [profile, setProfile] = useState(null);
@@ -2826,13 +2880,21 @@ function App() {
   }, [session, view]);
 
   function navigate(next) {
+    if (next !== view) viewHistory.current.push(view);
     setView(next);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  function goBack() {
+    const previous = viewHistory.current.pop() || (session ? 'dashboard' : 'home');
+    setView(previous);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   async function signOutUser() {
     await sb.auth.signOut();
-    navigate('home');
+    viewHistory.current = [];
+    setView('home');
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   let page;
@@ -2849,6 +2911,7 @@ function App() {
   return (
     <div className="app-wrap">
       <Navbar onNavigate={navigate} session={session} profile={profile} onSignOut={signOutUser} />
+      {view !== 'home' && <div className="jw-global-back"><button type="button" className="jw-back-button" onClick={goBack}>← Back</button></div>}
       {page}
       <AskUnaiModal open={unaiDashboardOpen} onClose={() => setUnaiDashboardOpen(false)} language={readJSON('rwandaJustice.settings.'+(session?.user?.id||'guest'),{}).language || profile?.preferred_language || 'English'} />
       <Footer onNavigate={navigate} />
@@ -2860,6 +2923,11 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(<App />);
 // Prevent later network/auth errors from replacing an already-rendered application.
 document.getElementById('root').dataset.appStarted = 'true';
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
 </script>
 </body>
 </html>
