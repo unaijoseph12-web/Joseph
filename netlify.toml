@@ -11,7 +11,7 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "DENY"
-    Permissions-Policy = "camera=(), microphone=()"
+    Permissions-Policy = "camera=(self), microphone=()"
 
 # Always revalidate the HTML entry point so new releases are not hidden by cache.
 [[headers]]
