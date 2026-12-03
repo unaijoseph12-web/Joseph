@@ -656,14 +656,34 @@ const SUPABASE_ANON_KEY = 'sb_publishable_iq3x5A8e9q_fEA7gJN_ytw_i47x387n';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const ASK_UNAI_URL = `${SUPABASE_URL}/functions/v1/ask-unai`;
 
-async function askUnai(messages) {
-  const res = await fetch(ASK_UNAI_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messages }),
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'Something went wrong reaching Ask Unai.');
+async function askUnai(messages, language = 'English') {
+  let res;
+  try {
+    res = await fetch(ASK_UNAI_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Accept': 'application/json',
+      },
+      body: JSON.stringify({ messages, language }),
+    });
+  } catch (networkError) {
+    throw new Error('Could not connect to Ask Unai. Check your internet connection and try again.');
+  }
+  const responseText = await res.text();
+  let data = {};
+  try { data = responseText ? JSON.parse(responseText) : {}; }
+  catch { data = {}; }
+  if (!res.ok) {
+    const detail = typeof data.error === 'string' ? data.error : '';
+    throw new Error(detail || (res.status === 401 || res.status === 403
+      ? 'Ask Unai access was rejected. Please check the Supabase function configuration.'
+      : 'Ask Unai is temporarily unavailable. Please try again.'));
+  }
+  if (typeof data.reply !== 'string' || !data.reply.trim()) {
+    throw new Error('Ask Unai returned an empty response. Please try again.');
+  }
   return data.reply;
 }
 
