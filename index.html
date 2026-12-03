@@ -2711,9 +2711,6 @@ function App() {
   useEffect(() => {
     if (session && view === 'account') setView('dashboard');
   }, [session, view]);
-  useEffect(() => {
-    if (session && profile?.role === 'admin' && view === 'owner-login') setView('owner');
-  }, [session, profile, view]);
 
   function navigate(next) {
     setView(next);
