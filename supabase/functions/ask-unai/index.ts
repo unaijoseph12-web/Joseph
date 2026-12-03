@@ -1,5 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import postgres from "npm:postgres";
+import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const BASE_SYSTEM_PROMPT = `You are Unai, a warm and practical guide for RWANDA JUSTICE, a digital platform that helps citizens navigate justice services, submit cases, and understand legal processes.
 
@@ -33,17 +33,26 @@ let cachedKey: string | null = null;
 
 async function getGroqKey(): Promise<string> {
   if (cachedKey) return cachedKey;
-  const databaseUrl = Deno.env.get("SUPABASE_DB_URL");
-  if (!databaseUrl) throw new Error("Supabase database connection is not configured for Ask Unai.");
-  const sql = postgres(databaseUrl, { ssl: "require" });
-  try {
-    const rows = await sql`select decrypted_secret from vault.decrypted_secrets where name = 'groq_api_key' limit 1`;
-    if (!rows[0]?.decrypted_secret) throw new Error("Ask Unai AI provider key is not configured in Supabase Vault.");
-    cachedKey = rows[0].decrypted_secret as string;
-    return cachedKey;
-  } finally {
-    await sql.end({ timeout: 1 });
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceRoleKey) {
+    throw new Error("Ask Unai secure Vault access is not configured.");
   }
+  const vaultClient = createClient(supabaseUrl, serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data, error } = await vaultClient.rpc("get_edge_secret", {
+    secret_name: "groq_api_key",
+  });
+  if (error) {
+    console.error("Ask Unai Vault lookup failed:", error.message);
+    throw new Error("Ask Unai could not read its AI provider configuration.");
+  }
+  if (typeof data !== "string" || !data.trim()) {
+    throw new Error("Ask Unai AI provider key is not configured in Supabase Vault.");
+  }
+  cachedKey = data;
+  return cachedKey;
 }
 
 const ALLOWED_LANGUAGES: Record<string, string> = {
