@@ -578,6 +578,8 @@
 :root[data-high-contrast="true"] :focus-visible{outline:3px solid currentColor!important;outline-offset:3px!important}
 :root[data-color-friendly="true"] :is(.badge,.jw-badge,.status-badge,[data-status]){border:2px solid currentColor!important;text-decoration:underline;text-underline-offset:2px}
 :root[data-screen-reader-hints="true"] :focus-visible{outline:3px dashed currentColor!important;outline-offset:4px!important}
+:root[data-graphics="low"] .jw-world-canvas,:root[data-graphics="battery"] .jw-world-canvas{transition:none;will-change:auto}
+:root[data-graphics="battery"] .jw-road-glow{animation:none;filter:none}
 </style>
 </head>
 <body>
@@ -2035,7 +2037,7 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
   const settingsKey='rwandaJustice.settings.'+(session?.user?.id||'guest');
   const [loadedSettingsKey,setLoadedSettingsKey]=useState('');
   useEffect(()=>{const saved=readJSON(settingsKey,{});setPrefs({...defaultSettings,...(saved&&typeof saved==='object'?saved:{})});setLoadedSettingsKey(settingsKey);},[settingsKey]);
-  useEffect(()=>{if(loadedSettingsKey!==settingsKey)return;writeJSON(settingsKey,prefs);const root=document.documentElement;root.dataset.theme=prefs.theme==='system'?'':prefs.theme;root.dataset.reducedMotion=prefs.reducedMotion?'true':'false';root.dataset.highContrast=prefs.highContrast?'true':'false';root.dataset.colorFriendly=prefs.colorFriendly?'true':'false';root.dataset.screenReaderHints=prefs.screenReader?'true':'false';root.style.setProperty('--jw-ui-scale',prefs.textSize==='large'?'1.08':prefs.textSize==='small'?'0.94':'1');},[prefs,settingsKey,loadedSettingsKey]);
+  useEffect(()=>{if(loadedSettingsKey!==settingsKey)return;writeJSON(settingsKey,prefs);const root=document.documentElement;root.dataset.theme=prefs.theme==='system'?'':prefs.theme;root.dataset.reducedMotion=prefs.reducedMotion?'true':'false';root.dataset.highContrast=prefs.highContrast?'true':'false';root.dataset.colorFriendly=prefs.colorFriendly?'true':'false';root.dataset.screenReaderHints=prefs.screenReader?'true':'false';root.dataset.graphics=prefs.graphics||'medium';root.style.setProperty('--jw-ui-scale',prefs.textSize==='large'?'1.08':prefs.textSize==='small'?'0.94':'1');},[prefs,settingsKey,loadedSettingsKey]);
   function updatePref(key,value){setPrefs(p=>({...p,[key]:value}));setSettingsNotice('Preference saved on this device.');}
   function exportSettings(){const blob=new Blob([JSON.stringify({app:'RWANDA JUSTICE',type:'settings-export',version:1,preferences:prefs},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='rwanda-justice-settings.json';a.click();URL.revokeObjectURL(url);setSettingsNotice('Export contains preferences only, not cases or account credentials.');}
   function resetGameProgress(){if(!window.confirm('Reset only demo game progress on this device? Your cases, appointments and account will remain.'))return;try{localStorage.removeItem('rwandaJustice.gameworld.demo.'+session.user.id);}catch(e){}setSettingsNotice('Gameworld demo progress reset. Cases and account were not changed.');}
@@ -2043,7 +2045,7 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
   const [appointmentPrepared, setAppointmentPrepared] = useState(false);
   const [subscription, setSubscription] = useState(null);
   const [paymentMethod, setPaymentMethod] = useState('MTN Mobile Money');
-  const displayName = session?.user?.user_metadata?.full_name || session?.user?.email || 'Citizen';
+  const displayName = prefs.displayName?.trim() || session?.user?.user_metadata?.full_name || session?.user?.email || 'Citizen';
 
   // Demonstration-only subscription clock. Browser-local and NOT secure billing.
   useEffect(() => {
@@ -2105,6 +2107,7 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
     setCamera(c => ({...c,scale:Math.max(0.55,Math.min(1.35,Number((c.scale+amount).toFixed(2))))}));
   }
   function resetWorld() { setCamera({x:-125,y:-95,scale:0.78}); }
+  useEffect(() => { if (prefs.autoCenter && tab === 'journey') resetWorld(); }, [prefs.autoCenter, tab]);
   function startWorldDrag(e) {
     if (e.button !== undefined && e.button !== 0) return;
     dragState.current = {pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,originX:camera.x,originY:camera.y};
@@ -2362,7 +2365,7 @@ function App() {
     <div className="app-wrap">
       <Navbar onNavigate={navigate} session={session} profile={profile} onSignOut={signOutUser} />
       {page}
-      <AskUnaiModal open={unaiDashboardOpen} onClose={() => setUnaiDashboardOpen(false)} />
+      <AskUnaiModal open={unaiDashboardOpen} onClose={() => setUnaiDashboardOpen(false)} language={readJSON('rwandaJustice.settings.'+(session?.user?.id||'guest'),{}).language || profile?.preferred_language || 'English'} />
       <Footer onNavigate={navigate} />
     </div>
   );
