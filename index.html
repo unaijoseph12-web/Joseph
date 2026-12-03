@@ -700,6 +700,36 @@
   @media(max-width:900px){.owner-admin-shell{grid-template-columns:1fr}.owner-side-nav{position:static;display:flex;overflow-x:auto;gap:4px;align-items:center;padding:9px}.owner-side-title,.owner-side-note{display:none}.owner-nav-item{width:auto;white-space:nowrap;flex:0 0 auto;padding:10px}.owner-nav-item.active{box-shadow:inset 0 -3px var(--teal-700)}.owner-two-col,.owner-security-grid{grid-template-columns:1fr}.owner-settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:600px){.owner-hero{min-height:250px;border-radius:16px}.owner-hero-content{padding:18px}.owner-hero-kicker{margin-top:35px}.owner-photo-strip{grid-template-columns:1fr 1fr}.owner-photo-card:first-child{grid-column:span 2}.owner-stats,.owner-projection-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-section-heading{align-items:flex-start;flex-direction:column}.owner-section-heading h2{font-size:25px}.owner-filter-row{flex-direction:column}.owner-feature-banner{grid-template-columns:1fr}.owner-feature-image{min-height:150px}.owner-feature-banner>div:last-child{padding:6px}.owner-settings-grid{grid-template-columns:1fr}.owner-projection-note{align-items:flex-start;flex-direction:column}.owner-login-photo{margin:-26px -22px 22px}.owner-login-card{overflow:hidden}}
 
+
+/* Professional interaction and payment-centre refinements */
+button, input, select, textarea { transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease, transform .18s ease; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgba(14,97,105,.38); outline-offset: 3px; }
+.jw-panel { border: 1px solid var(--line); box-shadow: 0 18px 48px rgba(10,40,44,.055); }
+.jw-payment-choice-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; margin:24px 0 10px; }
+.jw-payment-choice-heading h3 { margin:5px 0 6px; }
+.jw-payment-choice-heading p { max-width:560px; }
+.jw-provider-status { display:inline-flex; align-items:center; gap:8px; flex:0 0 auto; padding:8px 11px; border:1px solid var(--line); border-radius:999px; background:var(--paper); color:var(--ink-soft); font-size:11px; font-weight:800; }
+.jw-provider-status span { width:8px; height:8px; border-radius:50%; background:#c28a32; box-shadow:0 0 0 3px rgba(194,138,50,.13); }
+.jw-payment-methods { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0; }
+.jw-payment-method { display:flex; align-items:center; gap:12px; min-height:76px; width:100%; text-align:left; padding:14px 16px; border-radius:14px; }
+.jw-payment-method:hover { border-color:var(--teal-700); transform:translateY(-1px); }
+.jw-payment-method.active { box-shadow:0 0 0 2px rgba(14,97,105,.12); }
+.jw-payment-method strong,.jw-payment-method small { display:block; }
+.jw-payment-method strong { font-size:13px; }
+.jw-payment-method small { margin-top:4px; color:var(--ink-faint); font-size:11px; font-weight:500; }
+.jw-method-mark { display:grid; place-items:center; flex:0 0 38px; width:38px; height:38px; border-radius:11px; color:white; font-weight:900; font-size:18px; }
+.mtn-mark { background:#f3c928; color:#18323a; }
+.airtel-mark { background:#df3039; }
+.jw-method-check { margin-left:auto; color:var(--teal-800); font-size:19px; font-weight:900; }
+.jw-selected-network { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 15px; margin:12px 0 16px; border-radius:12px; background:var(--teal-050); }
+.jw-selected-network span { color:var(--ink-faint); font-size:12px; }
+.jw-selected-network strong { color:var(--teal-800); font-size:13px; }
+.jw-demo-renew { min-height:46px; padding:13px 19px; box-shadow:0 7px 18px rgba(10,58,63,.15); }
+.jw-demo-renew:hover { transform:translateY(-1px); box-shadow:0 10px 22px rgba(10,58,63,.2); }
+.jw-note { line-height:1.65; }
+@media(max-width:650px){ .jw-payment-choice-heading { flex-direction:column; } .jw-payment-methods { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:reduce){ *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+
 </style>
 </head>
 <body>
@@ -2666,14 +2696,15 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
           <div className="jw-payment-metric"><span>CURRENT STATUS</span><strong>{accessExpired ? 'Demo period ended' : daysRemaining + ' days left'}</strong></div>
         </div>
         <img className="jw-payment-photo" src="https://images.pexels.com/photos/7621140/pexels-photo-7621140.jpeg?cs=srgb&dl=pexels-ivan-s-7621140.jpg&fm=jpg" alt="Smartphone and payment terminal representing digital payments" loading="lazy" referrerPolicy="no-referrer" />
-        <h3>Choose a demonstration method</h3>
-        <div className="jw-payment-methods">
-          <button type="button" className={'jw-payment-method '+(paymentMethod==='MTN Mobile Money'?'active':'')} onClick={()=>setPaymentMethod('MTN Mobile Money')}>📱 MTN Mobile Money</button>
-          <button type="button" className={'jw-payment-method '+(paymentMethod==='Airtel Money'?'active':'')} onClick={()=>setPaymentMethod('Airtel Money')}>📱 Airtel Money</button>
+        <div className="jw-payment-choice-heading"><div><div className="jw-eyebrow">SUPPORTED RWANDAN NETWORKS · PLANNED</div><h3>Choose your preferred network</h3><p className="jw-muted">Select the mobile-money option you would prefer when secure checkout is activated.</p></div><span className="jw-provider-status"><span aria-hidden="true"></span> Provider not connected</span></div>
+        <div className="jw-payment-methods" role="group" aria-label="Preferred mobile money network">
+          <button type="button" aria-pressed={paymentMethod==='MTN Mobile Money'} className={'jw-payment-method '+(paymentMethod==='MTN Mobile Money'?'active':'')} onClick={()=>setPaymentMethod('MTN Mobile Money')}><span className="jw-method-mark mtn-mark">M</span><span><strong>MTN Mobile Money</strong><small>Pay with MTN MoMo</small></span><span className="jw-method-check" aria-hidden="true">{paymentMethod==='MTN Mobile Money'?'✓':'○'}</span></button>
+          <button type="button" aria-pressed={paymentMethod==='Airtel Money'} className={'jw-payment-method '+(paymentMethod==='Airtel Money'?'active':'')} onClick={()=>setPaymentMethod('Airtel Money')}><span className="jw-method-mark airtel-mark">A</span><span><strong>Airtel Money</strong><small>Pay with Airtel Money</small></span><span className="jw-method-check" aria-hidden="true">{paymentMethod==='Airtel Money'?'✓':'○'}</span></button>
         </div>
-        <div className="jw-note">Proposed payment contact: <strong>0780182309</strong> (not verified or connected to a payment provider). Do not send money using this demonstration screen. Never enter a PIN, password or OTP here.</div>
-        <button type="button" className="jw-demo-renew" onClick={simulateDemoRenewal}>Simulate demo renewal · 1,000 RWF</button>
-        <div className="jw-note">DEMO ONLY: clicking the button adds 30 days to this browser's demonstration timer and creates a clearly labelled demo record. It does not mean that payment was received.</div>
+        <div className="jw-selected-network"><span>Selected preference</span><strong>{paymentMethod}</strong></div>
+        <div className="jw-note"><strong>Not accepting real payments yet.</strong> The payment provider, merchant account and server-side transaction verification have not been connected. Do not send money to a phone number from this prototype. Never enter a Mobile Money PIN, password or OTP into this app.</div>
+        <button type="button" className="jw-demo-renew" onClick={simulateDemoRenewal}>Preview 30-day renewal · 1,000 RWF</button>
+        <div className="jw-note">PREVIEW ONLY: this button updates a local demonstration timer. It does not charge an account, send a payment request or confirm that money was received.</div>
         <div className="jw-section"><h3>Renewal history</h3>
           {subscription?.renewals?.length ? subscription.renewals.map(item=><div className="jw-history-row" key={item.id}><span><strong>{item.amount.toLocaleString()} RWF</strong><br/><span className="jw-muted">{item.method} · {formatDate(item.createdAt)}</span></span><span className="jw-pill">DEMO ONLY</span></div>) : <p className="jw-muted">No demonstration renewals yet.</p>}
         </div>
