@@ -34,6 +34,13 @@ jobs:
           grep -q 'type="text/babel"' index.html
           grep -q 'supabase.createClient' index.html
           grep -q 'Settings &amp; preferences' index.html
+          grep -q 'function CaseStaffDashboard' index.html
+          grep -q 'case_status_history' index.html
+          grep -q 'case_staff_assignments' index.html
+          grep -q 'Case teams' index.html
+          test -s supabase/migrations/20261203160000_add_case_staff_role.sql
+          test -s supabase/migrations/20261203160100_case_hierarchy_and_status_history.sql
+          test -s supabase/migrations/20261203160200_fix_case_history_actor_level.sql
           grep -q 'function showStartupError' index.html
           grep -q "'apikey': SUPABASE_ANON_KEY" index.html
           grep -q 'loadedSettingsKey!==settingsKey' index.html
