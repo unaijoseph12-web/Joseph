@@ -586,6 +586,119 @@
 :root[data-screen-reader-hints="true"] :focus-visible{outline:3px dashed currentColor!important;outline-offset:4px!important}
 :root[data-graphics="low"] .jw-world-canvas,:root[data-graphics="battery"] .jw-world-canvas{transition:none;will-change:auto}
 :root[data-graphics="battery"] .jw-road-glow{animation:none;filter:none}
+
+  .owner-admin-page{max-width:1440px!important;padding-top:28px!important}
+  .owner-hero{position:relative;min-height:280px;border-radius:24px;overflow:hidden;background:#082f39;margin-bottom:22px;color:#fff;isolation:isolate}
+  .owner-hero-photo{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(5,28,35,.94) 0%,rgba(5,35,43,.72) 54%,rgba(5,35,43,.22) 100%),url('https://upload.wikimedia.org/wikipedia/commons/0/04/Kigali_skyline.jpg');background-size:cover;background-position:center 48%;z-index:-1}
+  .owner-hero-content{position:relative;padding:26px 34px 24px;max-width:760px}
+  .owner-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .owner-live-tag{font-size:10px;letter-spacing:.13em;font-weight:800;color:#d7efea;display:flex;align-items:center;gap:8px}
+  .owner-live-tag i{width:7px;height:7px;border-radius:50%;background:#8fe0bb;box-shadow:0 0 0 4px rgba(143,224,187,.16)}
+  .owner-hero-signout{border:1px solid rgba(255,255,255,.38);background:rgba(4,24,30,.34);color:white;border-radius:9px;padding:8px 13px;font-size:12px}
+  .owner-hero-kicker{font-size:10px;letter-spacing:.18em;color:#b9d9d4;margin-top:42px;font-weight:700}
+  .owner-hero h1{font-size:clamp(32px,4vw,48px);line-height:1.06;margin:8px 0 12px;color:#fff}
+  .owner-hero-content>p:not(.owner-hero-kicker){font-size:14px;line-height:1.7;color:#e3efed;max-width:610px}
+  .owner-hero-credit{font-size:10px;color:#d5e5e2;margin-top:18px}
+  .owner-hero-credit a{text-decoration:underline}
+  .owner-admin-shell{display:grid;grid-template-columns:232px minmax(0,1fr);gap:20px;align-items:start}
+  .owner-side-nav{position:sticky;top:18px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow-card)}
+  .owner-side-title{font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--ink-faint);padding:8px 10px 13px}
+  .owner-nav-item{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--ink-soft);padding:11px 10px;border-radius:10px;text-align:left;font-size:12px;font-weight:650;margin:2px 0}
+  .owner-nav-item:hover,.owner-nav-item.active{background:var(--teal-050);color:var(--teal-800)}
+  .owner-nav-item.active{box-shadow:inset 3px 0 var(--teal-700)}
+  .owner-nav-icon{width:24px;flex:0 0 24px;text-align:center;font-size:16px}
+  .owner-nav-item em{font-style:normal;font-size:8px;font-weight:800;letter-spacing:.04em;margin-left:auto;color:#9a6a23}
+  .owner-nav-item em.secure{color:#167a58}
+  .owner-side-note{font-size:10px;line-height:1.55;color:var(--ink-faint);border-top:1px solid var(--line);margin-top:12px;padding:14px 8px 4px}
+  .owner-main-panel{min-width:0}
+  .owner-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:8px 0 20px}
+  .owner-section-heading h2{font-size:29px;margin:7px 0}
+  .owner-section-heading p{font-size:12px;color:var(--ink-soft);line-height:1.6}
+  .owner-date,.owner-count{font-size:11px;color:var(--ink-faint);white-space:nowrap;padding-bottom:5px}
+  .owner-photo-strip{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px;margin-bottom:18px}
+  .owner-photo-card{position:relative;min-height:124px;border-radius:14px;overflow:hidden;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff;isolation:isolate}
+  .owner-photo-card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,22,27,.83),rgba(3,22,27,.05));z-index:-1}
+  .owner-photo-city{background-image:url('https://upload.wikimedia.org/wikipedia/commons/0/04/Kigali_skyline.jpg')}
+  .owner-photo-green{background-image:linear-gradient(130deg,rgba(6,64,58,.25),rgba(5,45,38,.6)),url('https://upload.wikimedia.org/wikipedia/commons/0/04/Kigali_skyline.jpg');background-position:35% center}
+  .owner-photo-justice{background-image:linear-gradient(130deg,rgba(13,43,75,.35),rgba(4,25,45,.68)),url('https://upload.wikimedia.org/wikipedia/commons/0/04/Kigali_skyline.jpg');background-position:80% center}
+  .owner-photo-card span{font-size:8px;letter-spacing:.13em;font-weight:800;color:#d7ebe6}
+  .owner-photo-card strong{font-family:var(--font-display);font-size:17px;margin-top:5px}
+  .owner-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+  .owner-stats .stat-card{padding:15px}
+  .owner-stats .stat-card strong{font-size:23px}
+  .owner-two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .owner-two-col .chart-card{margin-bottom:16px;padding:19px}
+  .owner-two-col .chart-card h3{margin-bottom:14px}
+  .owner-mini-list{margin-bottom:14px}
+  .owner-mini-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .owner-mini-row>div{min-width:0;display:flex;flex-direction:column;gap:4px}
+  .owner-mini-row strong{font-size:11px}
+  .owner-mini-row small{font-size:10px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .owner-mini-row .status-pill{white-space:nowrap}
+  .owner-security-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:11px}
+  .owner-security-row strong{text-align:right;max-width:58%;font-size:10px}
+  .owner-ok{color:#13805b!important}.owner-warn{color:#a56c17!important}
+  .owner-two-col .btn-secondary{margin-top:10px;font-size:11px}
+  .owner-projection-note{display:flex;justify-content:space-between;gap:14px;align-items:center;background:var(--teal-050);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:8px 0 12px}
+  .owner-projection-note strong{font-size:11px;color:var(--teal-800)}
+  .owner-projection-note span{font-size:10px;color:var(--ink-soft)}
+  .owner-projection-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .owner-projection-stats .stat-card{padding:14px}
+  .owner-projection-stats .stat-card strong{font-size:18px}
+  .owner-filter-row{display:flex;gap:10px;margin-bottom:14px}
+  .owner-filter-row input,.owner-filter-row select{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:11px 12px;font-size:11px;min-width:0}
+  .owner-filter-row input{flex:1}
+  .owner-table-card{padding:18px;margin-bottom:16px}
+  .owner-table-card .cases-table{min-width:760px}
+  .owner-privacy-note{font-size:10px;line-height:1.6;color:var(--ink-faint);margin:12px 2px}
+  .owner-feature-banner{display:grid;grid-template-columns:minmax(180px,.8fr) 1.2fr;gap:22px;align-items:stretch;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:14px;margin-bottom:16px}
+  .owner-feature-image{min-height:250px;border-radius:12px;background-size:cover;background-position:center}
+  .owner-feature-appointment{background-image:url('https://upload.wikimedia.org/wikipedia/commons/0/04/Kigali_skyline.jpg')}
+  .owner-feature-unai{background-image:linear-gradient(135deg,rgba(6,59,67,.25),rgba(5,29,45,.4)),url('https://upload.wikimedia.org/wikipedia/commons/0/04/Kigali_skyline.jpg');background-position:35% center}
+  .owner-feature-payments{background-image:linear-gradient(135deg,rgba(14,68,64,.2),rgba(5,29,45,.5)),url('https://upload.wikimedia.org/wikipedia/commons/0/04/Kigali_skyline.jpg');background-position:80% center}
+  .owner-feature-banner>div:last-child{padding:16px 12px 14px 0}
+  .owner-feature-status{font-size:9px;letter-spacing:.13em;font-weight:800;color:var(--teal-700)}
+  .owner-feature-banner h3{font-size:21px;margin:8px 0}
+  .owner-feature-banner p,.owner-feature-banner li{font-size:11px;line-height:1.7;color:var(--ink-soft)}
+  .owner-feature-banner ul{padding-left:18px;margin:10px 0 16px}
+  .owner-security-badge{font-size:9px;font-weight:800;letter-spacing:.06em;border:1px solid #e4c58c;color:#9a6a23;border-radius:30px;padding:7px 10px}
+  .owner-security-badge.good{border-color:#a8d9c3;color:#167a58;background:#effaf4}
+  .owner-security-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .owner-security-grid .chart-card{padding:20px;margin-bottom:14px}
+  .owner-security-card-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .owner-security-card-head h3{margin:0 0 4px}
+  .owner-security-card-head p{font-size:10px;color:var(--ink-faint)}
+  .owner-security-symbol{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--teal-100);color:var(--teal-800);font-size:18px}
+  .owner-mfa-success{background:#effaf4;color:#17684d;border-radius:10px;padding:13px;font-size:11px;line-height:1.6}
+  .owner-mfa-setup{display:flex;flex-direction:column;gap:10px}
+  .owner-mfa-qr{width:172px;height:172px;object-fit:contain;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}
+  .owner-mfa-setup p,.owner-mfa-setup label{font-size:11px;color:var(--ink-soft)}
+  .owner-mfa-setup form{display:flex;gap:8px;flex-wrap:wrap}
+  .owner-mfa-setup input{width:130px;border:1px solid var(--line);border-radius:9px;padding:10px}
+  .owner-inline-message{font-size:10px;color:var(--teal-700);margin-top:12px;line-height:1.5}
+  .owner-activity-card{padding:20px}
+  .owner-activity-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+  .owner-activity-head h3{margin:0 0 5px}
+  .owner-activity-head p{font-size:10px;color:var(--ink-faint)}
+  .owner-activity-list{display:flex;flex-direction:column}
+  .owner-activity-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .owner-activity-row>div{display:flex;flex-direction:column;gap:4px;flex:1}
+  .owner-activity-row strong{font-size:11px}
+  .owner-activity-row small{font-size:10px;color:var(--ink-faint)}
+  .owner-activity-row>span:last-child{font-size:9px;font-weight:800}
+  .owner-activity-dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+  .owner-activity-dot.good{background:#24966d}.owner-activity-dot.bad{background:#cf8a36}
+  .owner-settings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .owner-setting-card{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:17px;min-height:180px}
+  .owner-setting-card>span{font-size:22px}
+  .owner-setting-card h3{font-size:16px;margin:12px 0 7px}
+  .owner-setting-card p{font-size:10px;line-height:1.65;color:var(--ink-soft);min-height:54px}
+  .owner-setting-card em{display:inline-block;font-style:normal;font-size:8px;font-weight:800;letter-spacing:.06em;color:var(--teal-700);margin-top:10px}
+  .owner-login-photo{height:120px;margin:-32px -32px 24px;background-image:linear-gradient(90deg,rgba(4,38,43,.15),rgba(4,38,43,.25)),url('https://upload.wikimedia.org/wikipedia/commons/0/04/Kigali_skyline.jpg');background-size:cover;background-position:center 46%;border-radius:20px 20px 0 0}
+  .owner-mfa-icon{width:42px;height:42px;display:grid;place-items:center;margin:0 auto 12px;background:var(--teal-100);color:var(--teal-800);border-radius:14px;font-size:20px}
+  @media(max-width:900px){.owner-admin-shell{grid-template-columns:1fr}.owner-side-nav{position:static;display:flex;overflow-x:auto;gap:4px;align-items:center;padding:9px}.owner-side-title,.owner-side-note{display:none}.owner-nav-item{width:auto;white-space:nowrap;flex:0 0 auto;padding:10px}.owner-nav-item.active{box-shadow:inset 0 -3px var(--teal-700)}.owner-two-col,.owner-security-grid{grid-template-columns:1fr}.owner-settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.owner-hero{min-height:250px;border-radius:16px}.owner-hero-content{padding:18px}.owner-hero-kicker{margin-top:35px}.owner-photo-strip{grid-template-columns:1fr 1fr}.owner-photo-card:first-child{grid-column:span 2}.owner-stats,.owner-projection-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-section-heading{align-items:flex-start;flex-direction:column}.owner-section-heading h2{font-size:25px}.owner-filter-row{flex-direction:column}.owner-feature-banner{grid-template-columns:1fr}.owner-feature-image{min-height:150px}.owner-feature-banner>div:last-child{padding:6px}.owner-settings-grid{grid-template-columns:1fr}.owner-projection-note{align-items:flex-start;flex-direction:column}.owner-login-photo{margin:-26px -22px 22px}.owner-login-card{overflow:hidden}}
+
 </style>
 </head>
 <body>
@@ -823,6 +936,22 @@ function OwnerLogin({ onNavigate, onAuthenticated }) {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [mfaStep, setMfaStep] = useState(false);
+  const [mfaFactorId, setMfaFactorId] = useState('');
+  const [mfaChallengeId, setMfaChallengeId] = useState('');
+  const [mfaCode, setMfaCode] = useState('');
+
+  async function finishOwnerLogin() {
+    const { data: userData, error: userError } = await sb.auth.getUser();
+    if (userError || !userData?.user) throw new Error('The owner session could not be confirmed.');
+    const ownerProfile = await fetchProfile(userData.user.id);
+    if (ownerProfile?.role !== 'admin') {
+      await sb.auth.signOut();
+      throw new Error('This account is not authorized for Owner Access.');
+    }
+    onAuthenticated(ownerProfile);
+    onNavigate('owner');
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -844,13 +973,23 @@ function OwnerLogin({ onNavigate, onAuthenticated }) {
         refresh_token: data.refresh_token,
       });
       if (sessionError || !sessionData?.user) throw new Error('The secure owner session could not be started.');
-      const ownerProfile = await fetchProfile(sessionData.user.id);
-      if (ownerProfile?.role !== 'admin') {
-        await sb.auth.signOut();
-        throw new Error('This account is not authorized for Owner Access.');
+
+      const { data: assurance, error: assuranceError } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (assuranceError) throw assuranceError;
+      if (assurance?.nextLevel === 'aal2' && assurance?.currentLevel !== 'aal2') {
+        const { data: factors, error: factorsError } = await sb.auth.mfa.listFactors();
+        if (factorsError) throw factorsError;
+        const factor = (factors?.totp || []).find((item) => item.status === 'verified');
+        if (!factor) throw new Error('Multi-factor authentication is required, but no verified authenticator is available.');
+        const { data: challenge, error: challengeError } = await sb.auth.mfa.challenge({ factorId: factor.id });
+        if (challengeError || !challenge?.id) throw new Error('Could not start the second verification step.');
+        setMfaFactorId(factor.id);
+        setMfaChallengeId(challenge.id);
+        setMfaStep(true);
+        setBusy(false);
+        return;
       }
-      onAuthenticated(ownerProfile);
-      onNavigate('owner');
+      await finishOwnerLogin();
     } catch (err) {
       setError(err?.message || 'Owner sign-in could not be completed. Please try again.');
     } finally {
@@ -859,32 +998,76 @@ function OwnerLogin({ onNavigate, onAuthenticated }) {
     }
   }
 
+  async function verifySecondFactor(event) {
+    event.preventDefault();
+    setError('');
+    if (!/^\d{6}$/.test(mfaCode)) {
+      setError('Enter the six-digit code from your authenticator app.');
+      return;
+    }
+    setBusy(true);
+    try {
+      const { error: verifyError } = await sb.auth.mfa.verify({
+        factorId: mfaFactorId,
+        challengeId: mfaChallengeId,
+        code: mfaCode,
+      });
+      if (verifyError) throw verifyError;
+      await finishOwnerLogin();
+    } catch (err) {
+      setError(err?.message || 'The verification code was not accepted.');
+    } finally {
+      setBusy(false);
+      setMfaCode('');
+    }
+  }
+
   return (
     <main className="wizard-page">
       <section className="wizard-card owner-login-card">
+        <div className="owner-login-photo" role="img" aria-label="Kigali skyline, Rwanda"></div>
         <div className="owner-lock" aria-hidden="true">🔒</div>
         <div className="section-label" style={{textAlign:'center'}}>PRIVATE AREA</div>
         <h2 style={{textAlign:'center'}}>Owner Access</h2>
-        <p className="step-intro" style={{textAlign:'center'}}>Sign in to open the protected administration dashboard.</p>
-        <form onSubmit={handleSubmit}>
-          <div className="field">
-            <label htmlFor="owner-username">Username</label>
-            <input id="owner-username" name="username" type="text" value={username}
-              onChange={e=>setUsername(e.target.value)} autoComplete="off" required
-              placeholder="Enter owner username" maxLength="80" />
-          </div>
-          <div className="field">
-            <label htmlFor="owner-password">Password</label>
-            <input id="owner-password" name="password" type="password" value={password}
-              onChange={e=>setPassword(e.target.value)} autoComplete="current-password"
-              required placeholder="Enter owner password" maxLength="256" />
-          </div>
-          {error && <p className="field-error" role="alert" style={{marginBottom:14}}>{error}</p>}
-          <button type="submit" className="btn-primary full" disabled={busy}>
-            {busy ? 'Verifying securely…' : 'Open Owner Dashboard'}
-          </button>
-        </form>
-        <p className="owner-login-note">Owner credentials are checked by the secure server. This page does not display or save your password.</p>
+        <p className="step-intro" style={{textAlign:'center'}}>Sign in to open the protected RWANDA JUSTICE administration dashboard.</p>
+        {!mfaStep ? (
+          <form onSubmit={handleSubmit}>
+            <div className="field">
+              <label htmlFor="owner-username">Private username</label>
+              <input id="owner-username" name="username" value={username}
+                onChange={e=>setUsername(e.target.value)} autoComplete="username"
+                required maxLength="80" placeholder="Enter owner username" />
+            </div>
+            <div className="field">
+              <label htmlFor="owner-password">Password</label>
+              <input id="owner-password" name="password" type="password" value={password}
+                onChange={e=>setPassword(e.target.value)} autoComplete="current-password"
+                required placeholder="Enter owner password" maxLength="256" />
+            </div>
+            {error && <p className="field-error" role="alert" style={{marginBottom:14}}>{error}</p>}
+            <button type="submit" className="btn-primary full" disabled={busy}>
+              {busy ? 'Verifying securely…' : 'Open Owner Dashboard'}
+            </button>
+          </form>
+        ) : (
+          <form onSubmit={verifySecondFactor}>
+            <div className="owner-mfa-icon">✦</div>
+            <h3 style={{textAlign:'center',marginBottom:8}}>Two-step verification</h3>
+            <p className="section-description" style={{textAlign:'center',marginBottom:18}}>Enter the six-digit code from your verified authenticator app.</p>
+            <div className="field">
+              <label htmlFor="owner-mfa-code">Authenticator code</label>
+              <input id="owner-mfa-code" inputMode="numeric" autoComplete="one-time-code"
+                value={mfaCode} onChange={e=>setMfaCode(e.target.value.replace(/\D/g,'').slice(0,6))}
+                placeholder="000000" maxLength="6" required />
+            </div>
+            {error && <p className="field-error" role="alert" style={{marginBottom:14}}>{error}</p>}
+            <button type="submit" className="btn-primary full" disabled={busy || mfaCode.length!==6}>
+              {busy ? 'Checking code…' : 'Verify and continue'}
+            </button>
+            <button type="button" className="btn-secondary full" style={{marginTop:10}} onClick={()=>{setMfaStep(false);setMfaCode('');setError('');}}>Back to sign in</button>
+          </form>
+        )}
+        <p className="owner-login-note">Credentials are checked by the secure server. This page does not display or save your password. Repeated failed attempts are temporarily limited.</p>
         <div style={{textAlign:'center',marginTop:18}}>
           <button type="button" className="btn-secondary" onClick={()=>onNavigate('home')}>Return to website</button>
         </div>
@@ -1899,166 +2082,243 @@ function RevenueChart({ data }) {
   );
 }
 
-function RevenueDashboard({ onSignOut }) {
+function RevenueDashboard({ onSignOut, onOpenUnai }) {
   const first = REVENUE_HISTORY[0].value;
   const last = REVENUE_HISTORY[REVENUE_HISTORY.length - 1].value;
   const growth = Math.round(((last - first) / first) * 100);
   const total = REVENUE_HISTORY.reduce((sum, d) => sum + d.value, 0);
   const avgMonthly = Math.round(total / REVENUE_HISTORY.length);
-
+  const [section, setSection] = useState('overview');
   const [cases, setCases] = useState(null);
+  const [citizens, setCitizens] = useState(null);
   const [loadError, setLoadError] = useState('');
+  const [citizenError, setCitizenError] = useState('');
+  const [caseFilter, setCaseFilter] = useState('all');
+  const [caseSearch, setCaseSearch] = useState('');
+  const [activity, setActivity] = useState([]);
+  const [activityError, setActivityError] = useState('');
+  const [mfaFactors, setMfaFactors] = useState([]);
+  const [mfaEnrollment, setMfaEnrollment] = useState(null);
+  const [mfaCode, setMfaCode] = useState('');
+  const [mfaBusy, setMfaBusy] = useState(false);
+  const [mfaMessage, setMfaMessage] = useState('');
+  const [sessionExpiry, setSessionExpiry] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
-    sb.from('cases')
-      .select('reference, full_name, service, province, district, status, submitted_at')
-      .order('submitted_at', { ascending: false })
-      .limit(200)
-      .then(({ data, error }) => {
-        if (cancelled) return;
-        if (error) setLoadError(error.message || 'Could not load cases.');
-        else setCases(data || []);
-      });
+    Promise.all([
+      sb.from('cases').select('reference, full_name, service, province, district, status, submitted_at').order('submitted_at', {ascending:false}).limit(200),
+      sb.from('profiles').select('id, full_name, role, created_at').order('created_at', {ascending:false}).limit(200),
+      sb.rpc('get_owner_login_activity'),
+      sb.auth.getSession(),
+      sb.auth.mfa.listFactors(),
+    ]).then(([caseResult, citizenResult, activityResult, sessionResult, factorResult]) => {
+      if (cancelled) return;
+      if (caseResult.error) setLoadError(caseResult.error.message || 'Could not load cases.');
+      else setCases(caseResult.data || []);
+      if (citizenResult.error) setCitizenError(citizenResult.error.message || 'Could not load citizen accounts.');
+      else setCitizens(citizenResult.data || []);
+      if (activityResult.error) setActivityError(activityResult.error.message || 'Login activity is not available.');
+      else setActivity(activityResult.data || []);
+      setSessionExpiry(sessionResult?.data?.session?.expires_at || null);
+      if (!factorResult.error) setMfaFactors((factorResult.data?.totp || []).filter(f => f.status === 'verified'));
+    }).catch(err => {
+      if (!cancelled) setLoadError(err?.message || 'The dashboard could not load all information.');
+    });
     return () => { cancelled = true; };
   }, []);
 
   const now = new Date();
-  const casesThisMonth = cases ? cases.filter((c) => {
+  const casesThisMonth = cases ? cases.filter(c => {
     const d = new Date(c.submitted_at);
     return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
   }).length : null;
-
   const byService = {};
-  (cases || []).forEach((c) => { byService[c.service] = (byService[c.service] || 0) + 1; });
-  const topServices = Object.entries(byService).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  (cases || []).forEach(c => { byService[c.service] = (byService[c.service] || 0) + 1; });
+  const topServices = Object.entries(byService).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const openCases = (cases || []).filter(c => !['Resolved','Closed','Rejected'].includes(c.status)).length;
+  const verifiedMfa = mfaFactors.length > 0;
+  const filteredCases = (cases || []).filter(c => {
+    const matchesStatus = caseFilter === 'all' || c.status === caseFilter;
+    const q = caseSearch.trim().toLowerCase();
+    const matchesSearch = !q || [c.reference,c.full_name,c.service,c.district,c.province].some(v => String(v || '').toLowerCase().includes(q));
+    return matchesStatus && matchesSearch;
+  });
+
+  async function refreshSecurity() {
+    const [{data: factors}, {data: logs}] = await Promise.all([sb.auth.mfa.listFactors(), sb.rpc('get_owner_login_activity')]);
+    setMfaFactors((factors?.totp || []).filter(f => f.status === 'verified'));
+    setActivity(logs || []);
+  }
+
+  async function startMfaEnrollment() {
+    setMfaBusy(true); setMfaMessage('');
+    try {
+      const {data, error} = await sb.auth.mfa.enroll({factorType:'totp', friendlyName:'RWANDA JUSTICE Owner'});
+      if (error) throw error;
+      setMfaEnrollment(data);
+      setMfaMessage('Scan the QR code with an authenticator app, then enter its six-digit code.');
+    } catch (err) {
+      setMfaMessage(err?.message || 'Could not start authenticator setup.');
+    } finally { setMfaBusy(false); }
+  }
+
+  async function verifyMfaEnrollment(event) {
+    event.preventDefault(); setMfaBusy(true); setMfaMessage('');
+    try {
+      const factorId = mfaEnrollment?.id;
+      const {data: challenge, error: challengeError} = await sb.auth.mfa.challenge({factorId});
+      if (challengeError) throw challengeError;
+      const {error: verifyError} = await sb.auth.mfa.verify({factorId, challengeId:challenge.id, code:mfaCode});
+      if (verifyError) throw verifyError;
+      setMfaEnrollment(null); setMfaCode('');
+      setMfaMessage('Two-step verification is now enabled for this account.');
+      await refreshSecurity();
+    } catch (err) {
+      setMfaMessage(err?.message || 'The code could not be verified. Try again.');
+    } finally { setMfaBusy(false); }
+  }
+
+  const sections = [
+    {id:'overview',label:'Overview',icon:'◫'},
+    {id:'cases',label:'Case management',icon:'⚖'},
+    {id:'citizens',label:'Citizens',icon:'♙'},
+    {id:'appointments',label:'Appointments',icon:'▦'},
+    {id:'ask-unai',label:'Ask Unai',icon:'✦'},
+    {id:'payments',label:'Payments',icon:'RWF'},
+    {id:'security',label:'Security centre',icon:'▣'},
+    {id:'settings',label:'Website settings',icon:'⚙'},
+  ];
 
   return (
-    <main className="dash-page">
-      <div className="dash-header">
-        <div className="dash-header-top">
-          <div className="section-label">OWNER DASHBOARD</div>
-          <button type="button" className="signout-button" onClick={onSignOut}>Sign out</button>
-        </div>
-        <h2>How the platform earns, and how it's growing</h2>
-        <p className="section-description">
-          Figures below are illustrative projections, not real transactions — no payment system is
-          connected yet. They're here to show the intended business model and what growth could look
-          like once monetization is switched on.
-        </p>
-      </div>
-
-      <div className="dash-stats">
-        <div className="stat-card">
-          <span>This month (Dec)</span>
-          <strong>{formatRWF(last)}</strong>
-        </div>
-        <div className="stat-card highlight">
-          <span>Growth over 12 months</span>
-          <strong>+{growth}%</strong>
-        </div>
-        <div className="stat-card">
-          <span>Average monthly revenue</span>
-          <strong>{formatRWF(avgMonthly)}</strong>
-        </div>
-        <div className="stat-card">
-          <span>Projected annual total</span>
-          <strong>{formatRWF(total)}</strong>
-        </div>
-      </div>
-
-      <div className="chart-card">
-        <h3>Monthly revenue trend</h3>
-        <RevenueChart data={REVENUE_HISTORY} />
-      </div>
-
-      <div className="dash-section-label">LIVE ACTIVITY</div>
-      <h3 className="dash-subheading">Real case submissions</h3>
-      <p className="section-description" style={{ marginBottom: 20 }}>
-        This part is real — pulled straight from your Supabase <code>cases</code> table.
-      </p>
-
-      {loadError && (
-        <p className="submit-error" style={{ marginBottom: 24 }}>
-          Couldn't load cases: {loadError}. Make sure you've run the "authenticated can view cases"
-          policy from the setup SQL.
-        </p>
-      )}
-
-      {!loadError && (
-        <>
-          <div className="dash-stats" style={{ marginBottom: 30 }}>
-            <div className="stat-card">
-              <span>Total cases submitted</span>
-              <strong>{cases === null ? '…' : cases.length}</strong>
-            </div>
-            <div className="stat-card highlight">
-              <span>Submitted this month</span>
-              <strong>{casesThisMonth === null ? '…' : casesThisMonth}</strong>
-            </div>
-            <div className="stat-card">
-              <span>Top service</span>
-              <strong className="small-strong">
-                {topServices[0] ? (SERVICES.find((s) => s.id === topServices[0][0])?.title || topServices[0][0]) : '—'}
-              </strong>
-            </div>
-            <div className="stat-card">
-              <span>Under review</span>
-              <strong>{cases === null ? '…' : cases.filter((c) => c.status === 'Under Review').length}</strong>
-            </div>
+    <main className="dash-page owner-admin-page">
+      <div className="owner-hero">
+        <div className="owner-hero-photo"></div>
+        <div className="owner-hero-content">
+          <div className="owner-hero-top">
+            <span className="owner-live-tag"><i></i> PRIVATE ADMINISTRATION</span>
+            <button type="button" className="owner-hero-signout" onClick={onSignOut}>Sign out</button>
           </div>
+          <p className="owner-hero-kicker">RWANDA JUSTICE · JUSTICE 2050 VISION</p>
+          <h1>Owner Control Centre</h1>
+          <p>One place to oversee services, citizen support, platform security and the journey toward accessible justice.</p>
+          <div className="owner-hero-credit">Kigali skyline · Photo by Honeybarger · <a href="https://commons.wikimedia.org/wiki/File:Kigali_skyline.jpg" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></div>
+        </div>
+      </div>
 
-          <div className="chart-card">
-            <h3>Recent submissions</h3>
-            {cases === null && <p className="section-description">Loading…</p>}
-            {cases && cases.length === 0 && <p className="section-description">No cases submitted yet.</p>}
-            {cases && cases.length > 0 && (
-              <div className="cases-table-wrap">
-                <table className="cases-table">
-                  <thead>
-                    <tr><th>Reference</th><th>Applicant</th><th>Service</th><th>Location</th><th>Status</th><th>Submitted</th></tr>
-                  </thead>
-                  <tbody>
-                    {cases.slice(0, 15).map((c) => {
-                      const service = SERVICES.find((s) => s.id === c.service);
-                      return (
-                        <tr key={c.reference}>
-                          <td>{c.reference}</td>
-                          <td>{c.full_name}</td>
-                          <td>{service ? service.title : c.service}</td>
-                          <td>{[c.district, c.province].filter(Boolean).join(', ')}</td>
-                          <td><span className="status-pill">{c.status}</span></td>
-                          <td>{formatDate(c.submitted_at)}</td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
+      <div className="owner-admin-shell">
+        <aside className="owner-side-nav" aria-label="Owner dashboard sections">
+          <div className="owner-side-title">CONTROL CENTRE</div>
+          {sections.map(item => (
+            <button type="button" key={item.id} className={section===item.id?'owner-nav-item active':'owner-nav-item'} onClick={()=>setSection(item.id)}>
+              <span className="owner-nav-icon">{item.icon}</span><span>{item.label}</span>
+              {item.id==='security' && <em className={verifiedMfa?'secure':'attention'}>{verifiedMfa?'ON':'CHECK'}</em>}
+            </button>
+          ))}
+          <div className="owner-side-note">Private owner area. Citizen accounts and case records are shown only to an authorized administrator.</div>
+        </aside>
+
+        <section className="owner-main-panel">
+          {section==='overview' && (
+            <>
+              <div className="owner-section-heading"><div><div className="dash-section-label">PLATFORM OVERVIEW</div><h2>Welcome to your control centre</h2><p>Monitor real service activity and keep an eye on the platform's next steps.</p></div><span className="owner-date">{now.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}</span></div>
+              <div className="owner-photo-strip">
+                <div className="owner-photo-card owner-photo-city"><span>RWANDA · VISION 2050</span><strong>A connected future</strong></div>
+                <div className="owner-photo-card owner-photo-green"><span>PEOPLE FIRST</span><strong>Services within reach</strong></div>
+                <div className="owner-photo-card owner-photo-justice"><span>TRUST & ACCOUNTABILITY</span><strong>Justice with dignity</strong></div>
               </div>
-            )}
-          </div>
-        </>
-      )}
+              <div className="dash-stats owner-stats">
+                <div className="stat-card"><span>Cases received</span><strong>{cases===null?'…':cases.length}</strong></div>
+                <div className="stat-card highlight"><span>Cases this month</span><strong>{casesThisMonth===null?'…':casesThisMonth}</strong></div>
+                <div className="stat-card"><span>Awaiting action</span><strong>{cases===null?'…':openCases}</strong></div>
+                <div className="stat-card"><span>Citizen accounts</span><strong>{citizens===null?'…':citizens.length}</strong></div>
+              </div>
+              <div className="owner-two-col">
+                <div className="chart-card"><h3>Recent case activity</h3>{loadError?<p className="submit-error">{loadError}</p>:!cases?<p className="section-description">Loading live case data…</p>:cases.length===0?<p className="section-description">No case submissions yet.</p>:<div className="owner-mini-list">{cases.slice(0,5).map(c=><div className="owner-mini-row" key={c.reference}><div><strong>{c.reference}</strong><small>{c.full_name} · {c.service}</small></div><span className="status-pill">{c.status}</span></div>)}</div>}<button className="btn-secondary" type="button" onClick={()=>setSection('cases')}>Open case management</button></div>
+                <div className="chart-card"><h3>Security snapshot</h3><div className="owner-security-row"><span>Two-step verification</span><strong className={verifiedMfa?'owner-ok':'owner-warn'}>{verifiedMfa?'Enabled':'Not enabled'}</strong></div><div className="owner-security-row"><span>Login attempt protection</span><strong className="owner-ok">Active</strong></div><div className="owner-security-row"><span>Owner activity log</span><strong>{activity.length?'Recording':'No entries yet'}</strong></div><button className="btn-secondary" type="button" onClick={()=>setSection('security')}>Open Security Centre</button></div>
+              </div>
+              <div className="owner-projection-note"><strong>Illustrative revenue preview</strong><span>These projections are examples only. They are not actual payments or income.</span></div>
+              <div className="dash-stats owner-projection-stats"><div className="stat-card"><span>Projected monthly revenue</span><strong>{formatRWF(last)}</strong></div><div className="stat-card"><span>Projected annual total</span><strong>{formatRWF(total)}</strong></div><div className="stat-card"><span>Average monthly projection</span><strong>{formatRWF(avgMonthly)}</strong></div><div className="stat-card"><span>Illustrative growth</span><strong>+{growth}%</strong></div></div>
+            </>
+          )}
 
-      <div className="dash-section-label">WHERE IT COMES FROM</div>
-      <h3 className="dash-subheading">Revenue streams</h3>
-      <div className="stream-grid">
-        {REVENUE_STREAMS.map((s) => (
-          <div className="stream-card" key={s.title}>
-            <div className="stream-top">
-              <span className="stream-icon">{s.icon}</span>
-              <span className="stream-share">{s.share}%</span>
-            </div>
-            <h4>{s.title}</h4>
-            <p>{s.desc}</p>
-            <div className="stream-bar"><span style={{ width: `${s.share * 3}%` }}></span></div>
-          </div>
-        ))}
+          {section==='cases' && (
+            <>
+              <div className="owner-section-heading"><div><div className="dash-section-label">CITIZEN SERVICES</div><h2>Case management</h2><p>Review incoming requests and their current status. This view is read-only.</p></div><span className="owner-count">{cases?.length ?? '…'} cases</span></div>
+              <div className="owner-filter-row"><input aria-label="Search cases" placeholder="Search reference, name, service or district…" value={caseSearch} onChange={e=>setCaseSearch(e.target.value)}/><select aria-label="Filter case status" value={caseFilter} onChange={e=>setCaseFilter(e.target.value)}><option value="all">All statuses</option>{[...new Set((cases||[]).map(c=>c.status).filter(Boolean))].map(v=><option key={v} value={v}>{v}</option>)}</select></div>
+              {loadError && <p className="submit-error">{loadError}</p>}
+              {!cases && !loadError && <p className="section-description">Loading case records…</p>}
+              {cases && <div className="chart-card owner-table-card"><div className="cases-table-wrap"><table className="cases-table"><thead><tr><th>Reference</th><th>Citizen</th><th>Service</th><th>District</th><th>Status</th><th>Received</th></tr></thead><tbody>{filteredCases.map(c=><tr key={c.reference}><td>{c.reference}</td><td>{c.full_name}</td><td>{SERVICES.find(x=>x.id===c.service)?.title||c.service}</td><td>{c.district||'—'}</td><td><span className="status-pill">{c.status}</span></td><td>{formatDate(c.submitted_at)}</td></tr>)}</tbody></table>{filteredCases.length===0&&<p className="section-description">No cases match this search.</p>}</div></div>}
+              <p className="owner-privacy-note">Case records can contain sensitive personal information. Do not export, copy or share them outside an authorized service process.</p>
+            </>
+          )}
+
+          {section==='citizens' && (
+            <>
+              <div className="owner-section-heading"><div><div className="dash-section-label">ACCOUNT DIRECTORY</div><h2>Citizen management</h2><p>View registered platform accounts without exposing private contact details.</p></div><span className="owner-count">{citizens?.length ?? '…'} accounts</span></div>
+              {citizenError&&<p className="submit-error">{citizenError}</p>}
+              {!citizens&&!citizenError&&<p className="section-description">Loading citizen accounts…</p>}
+              {citizens&&<div className="chart-card owner-table-card"><div className="cases-table-wrap"><table className="cases-table"><thead><tr><th>Account name</th><th>Access role</th><th>Joined</th></tr></thead><tbody>{citizens.map(c=><tr key={c.id}><td>{c.full_name||'Name not provided'}</td><td><span className="status-pill">{c.role||'citizen'}</span></td><td>{formatDate(c.created_at)}</td></tr>)}</tbody></table></div></div>}
+              <div className="owner-privacy-note">Email addresses, phone numbers and identity numbers are intentionally not displayed in this directory view.</div>
+            </>
+          )}
+
+          {section==='appointments' && (
+            <>
+              <div className="owner-section-heading"><div><div className="dash-section-label">SERVICE COORDINATION</div><h2>Appointments</h2><p>A future workspace for appointment requests and service schedules.</p></div></div>
+              <div className="owner-feature-banner"><div className="owner-feature-image owner-feature-appointment"></div><div><span className="owner-feature-status">CONNECTION NEEDED</span><h3>Appointment management workspace</h3><p>The current website prepares appointment requests but does not yet save confirmed appointments to a backend schedule. This section is ready for the next integration.</p><ul><li>Incoming appointment requests</li><li>Proposed dates and service locations</li><li>Confirmation and rescheduling history</li><li>Citizen notification status</li></ul></div></div>
+            </>
+          )}
+
+          {section==='ask-unai' && (
+            <>
+              <div className="owner-section-heading"><div><div className="dash-section-label">AI SUPPORT</div><h2>Ask Unai</h2><p>Open the platform's guidance assistant and monitor its readiness.</p></div></div>
+              <div className="owner-feature-banner"><div className="owner-feature-image owner-feature-unai"></div><div><span className="owner-feature-status">ASSISTANT WORKSPACE</span><h3>Unai · Your justice information guide</h3><p>Unai can help explain platform services and general justice processes. It is not a lawyer, judge or substitute for qualified legal advice.</p><button className="btn-primary" type="button" onClick={onOpenUnai}>Open Ask Unai</button></div></div>
+              <div className="owner-privacy-note">AI availability depends on the Ask Unai Edge Function and its configured provider key. A successful page load alone does not confirm the AI service is working.</div>
+            </>
+          )}
+
+          {section==='payments' && (
+            <>
+              <div className="owner-section-heading"><div><div className="dash-section-label">FINANCIAL OVERVIEW</div><h2>Payments and subscriptions</h2><p>See the intended billing structure without mistaking sample values for collected money.</p></div></div>
+              <div className="owner-feature-banner"><div className="owner-feature-image owner-feature-payments"></div><div><span className="owner-feature-status">DEMO ONLY · NO LIVE COLLECTION</span><h3>Renewal and payment workspace</h3><p>The 30-day access and 1,000 RWF renewal concept is currently a demonstration interface. No live MTN MoMo or Airtel Money transaction is being collected or verified here.</p><ul><li>Subscription status and renewal dates</li><li>MTN MoMo and Airtel Money provider connection</li><li>Server-verified payment receipts</li><li>Refund and reconciliation history</li></ul></div></div>
+              <div className="owner-projection-note"><strong>Revenue projections</strong><span>{formatRWF(total)} projected across the sample period. Actual collected revenue: not connected.</span></div>
+              <div className="chart-card"><h3>Illustrative monthly trend</h3><RevenueChart data={REVENUE_HISTORY}/></div>
+            </>
+          )}
+
+          {section==='security' && (
+            <>
+              <div className="owner-section-heading"><div><div className="dash-section-label">ACCOUNT PROTECTION</div><h2>Security Centre</h2><p>Protect Owner Access and review recent sign-in events.</p></div><span className={verifiedMfa?'owner-security-badge good':'owner-security-badge'}>{verifiedMfa?'MFA ENABLED':'MFA NOT ENABLED'}</span></div>
+              <div className="owner-security-grid">
+                <div className="chart-card"><div className="owner-security-card-head"><span className="owner-security-symbol">✦</span><div><h3>Two-step verification</h3><p>Add an authenticator code after your password.</p></div></div>
+                  {verifiedMfa?<div className="owner-mfa-success">Your account has a verified authenticator factor. The owner login asks for a second code when Supabase requires it.</div>:!mfaEnrollment?<><p className="section-description">Enable an authenticator app to add a second verification step to Owner Access.</p><button className="btn-primary" type="button" onClick={startMfaEnrollment} disabled={mfaBusy}>{mfaBusy?'Preparing…':'Set up two-step verification'}</button></>:<div className="owner-mfa-setup">{mfaEnrollment.totp?.qr_code&&<img className="owner-mfa-qr" src={mfaEnrollment.totp.qr_code} alt="Authenticator setup QR code"/>}<p>Scan this QR code in your authenticator app.</p><label htmlFor="owner-totp-code">Six-digit verification code</label><form onSubmit={verifyMfaEnrollment}><input id="owner-totp-code" inputMode="numeric" value={mfaCode} onChange={e=>setMfaCode(e.target.value.replace(/\D/g,'').slice(0,6))} placeholder="000000" maxLength="6" required/><button className="btn-primary" type="submit" disabled={mfaBusy||mfaCode.length!==6}>{mfaBusy?'Verifying…':'Verify and enable'}</button></form></div>}
+                  {mfaMessage&&<p className="owner-inline-message" role="status">{mfaMessage}</p>}
+                </div>
+                <div className="chart-card"><div className="owner-security-card-head"><span className="owner-security-symbol">⏱</span><div><h3>Session protection</h3><p>Know when the current sign-in session expires.</p></div></div><div className="owner-security-row"><span>Current session expires</span><strong>{sessionExpiry?new Date(sessionExpiry*1000).toLocaleString():'Not available'}</strong></div><div className="owner-security-row"><span>Repeated failed attempts</span><strong className="owner-ok">Limited to five per 15 minutes per network address</strong></div><p className="owner-privacy-note">For shared computers, always sign out when finished. Never share your password or authenticator codes.</p></div>
+              </div>
+              <div className="chart-card owner-activity-card"><div className="owner-activity-head"><div><h3>Recent owner sign-in activity</h3><p>Successful and unsuccessful sign-in attempts recorded by the secure server.</p></div><button type="button" className="btn-secondary" onClick={()=>refreshSecurity()}>Refresh</button></div>{activityError&&<p className="section-description">{activityError}</p>}{!activityError&&activity.length===0&&<p className="section-description">No sign-in events recorded yet.</p>}{activity.length>0&&<div className="owner-activity-list">{activity.map((item,i)=><div className="owner-activity-row" key={i}><span className={item.success?'owner-activity-dot good':'owner-activity-dot bad'}></span><div><strong>{item.success?'Successful owner sign-in':'Unsuccessful sign-in attempt'}</strong><small>{new Date(item.attempted_at).toLocaleString()}</small></div><span className={item.success?'owner-ok':'owner-warn'}>{item.success?'SUCCESS':'BLOCKED / FAILED'}</span></div>)}</div>}</div>
+            </>
+          )}
+
+          {section==='settings' && (
+            <>
+              <div className="owner-section-heading"><div><div className="dash-section-label">PLATFORM CONFIGURATION</div><h2>Website settings</h2><p>Review platform configuration areas and their current connection status.</p></div></div>
+              <div className="owner-settings-grid">
+                <article className="owner-setting-card"><span>🌐</span><h3>Languages</h3><p>English, Kinyarwanda, French and Kiswahili selector is available. Full translation of every screen is still in progress.</p><em>PARTIALLY CONNECTED</em></article>
+                <article className="owner-setting-card"><span>🧭</span><h3>Justice Gameworld</h3><p>Citizen map, learning quests and local display preferences remain separate from case records.</p><em>AVAILABLE IN CITIZEN DASHBOARD</em></article>
+                <article className="owner-setting-card"><span>🔔</span><h3>Notifications</h3><p>Reminder preferences are present, but push and email delivery need a verified notification service.</p><em>SETTINGS ONLY</em></article>
+                <article className="owner-setting-card"><span>🗃️</span><h3>Backups and recovery</h3><p>Configure database backups and test a restore process in the Supabase project before handling real cases.</p><em>MANUAL PROJECT SETUP</em></article>
+                <article className="owner-setting-card"><span>🔐</span><h3>Privacy and access</h3><p>Citizen records use role-based database access. Keep administrator access limited to trusted authorized people.</p><em>DATABASE PROTECTED</em></article>
+                <article className="owner-setting-card"><span>📷</span><h3>Photo and identity checks</h3><p>Photo verification is not active until its AI provider secret and user-facing flow are configured and tested.</p><em>NOT CONNECTED</em></article>
+              </div>
+            </>
+          )}
+        </section>
       </div>
     </main>
   );
 }
-
 
 /* ---------------- User dashboard: interactive justice world ---------------- */
 function JusticeQuestboard({ userId }) {
@@ -2448,7 +2708,7 @@ function App() {
     : <AuthForm />;
   else if (view === 'dashboard') page = <AuthGate session={session} profile={profile}><UserDashboard session={session} onNavigate={navigate} onOpenUnai={() => setUnaiDashboardOpen(true)} onSignOut={signOutUser} /></AuthGate>;
   else if (view === 'owner-login') page = <OwnerLogin onNavigate={navigate} onAuthenticated={setProfile} />;
-  else if (view === 'owner') page = <AuthGate session={session} profile={profile} requireAdmin><RevenueDashboard onSignOut={signOutUser} /></AuthGate>;
+  else if (view === 'owner') page = <AuthGate session={session} profile={profile} requireAdmin><RevenueDashboard onSignOut={signOutUser} onOpenUnai={() => setUnaiDashboardOpen(true)} /></AuthGate>;
   else page = <main className="wizard-page"><div className="wizard-card"><h2>Page not found</h2><button className="btn-primary" onClick={() => navigate('home')}>Return home</button></div></main>;
 
   return (
