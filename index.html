@@ -619,7 +619,7 @@
   .owner-photo-card{position:relative;min-height:124px;border-radius:14px;overflow:hidden;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff;isolation:isolate}
   .owner-photo-card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,22,27,.83),rgba(3,22,27,.05));z-index:-1}
   .owner-photo-city{background-image:url('https://upload.wikimedia.org/wikipedia/commons/0/04/Kigali_skyline.jpg')}
-  .owner-photo-green{background-image:linear-gradient(130deg,rgba(6,64,58,.25),rgba(5,45,38,.6)),url('https://upload.wikimedia.org/wikipedia/commons/0/04/Kigali_skyline.jpg');background-position:35% center}
+  .owner-photo-green{background-image:linear-gradient(130deg,rgba(6,64,58,.18),rgba(5,45,38,.56)),url('https://upload.wikimedia.org/wikipedia/commons/4/48/Kigali_Convention_Centre.jpg');background-position:center 55%}
   .owner-photo-justice{background-image:linear-gradient(130deg,rgba(13,43,75,.35),rgba(4,25,45,.68)),url('https://upload.wikimedia.org/wikipedia/commons/0/04/Kigali_skyline.jpg');background-position:80% center}
   .owner-photo-card span{font-size:8px;letter-spacing:.13em;font-weight:800;color:#d7ebe6}
   .owner-photo-card strong{font-family:var(--font-display);font-size:17px;margin-top:5px}
@@ -653,9 +653,9 @@
   .owner-privacy-note{font-size:10px;line-height:1.6;color:var(--ink-faint);margin:12px 2px}
   .owner-feature-banner{display:grid;grid-template-columns:minmax(180px,.8fr) 1.2fr;gap:22px;align-items:stretch;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:14px;margin-bottom:16px}
   .owner-feature-image{min-height:250px;border-radius:12px;background-size:cover;background-position:center}
-  .owner-feature-appointment{background-image:url('https://upload.wikimedia.org/wikipedia/commons/0/04/Kigali_skyline.jpg')}
+  .owner-feature-appointment{background-image:url('https://upload.wikimedia.org/wikipedia/commons/4/48/Kigali_Convention_Centre.jpg')}
   .owner-feature-unai{background-image:linear-gradient(135deg,rgba(6,59,67,.25),rgba(5,29,45,.4)),url('https://upload.wikimedia.org/wikipedia/commons/0/04/Kigali_skyline.jpg');background-position:35% center}
-  .owner-feature-payments{background-image:linear-gradient(135deg,rgba(14,68,64,.2),rgba(5,29,45,.5)),url('https://upload.wikimedia.org/wikipedia/commons/0/04/Kigali_skyline.jpg');background-position:80% center}
+  .owner-feature-payments{background-image:linear-gradient(135deg,rgba(14,68,64,.2),rgba(5,29,45,.5)),url('https://upload.wikimedia.org/wikipedia/commons/4/48/Kigali_Convention_Centre.jpg');background-position:center 55%}
   .owner-feature-banner>div:last-child{padding:16px 12px 14px 0}
   .owner-feature-status{font-size:9px;letter-spacing:.13em;font-weight:800;color:var(--teal-700)}
   .owner-feature-banner h3{font-size:21px;margin:8px 0}
@@ -695,7 +695,7 @@
   .owner-setting-card p{font-size:10px;line-height:1.65;color:var(--ink-soft);min-height:54px}
   .owner-setting-card em{display:inline-block;font-style:normal;font-size:8px;font-weight:800;letter-spacing:.06em;color:var(--teal-700);margin-top:10px}
   .owner-login-photo{height:120px;margin:-32px -32px 24px;background-image:linear-gradient(90deg,rgba(4,38,43,.15),rgba(4,38,43,.25)),url('https://upload.wikimedia.org/wikipedia/commons/0/04/Kigali_skyline.jpg');background-size:cover;background-position:center 46%;border-radius:20px 20px 0 0}
-  .owner-login-photo-credit{font-size:9px;color:var(--ink-faint);text-align:center;margin:-16px 0 18px}.owner-login-photo-credit a{text-decoration:underline}
+  .owner-photo-credit-line{font-size:9px;color:var(--ink-faint);margin:-7px 2px 16px}.owner-login-photo-credit{font-size:9px;color:var(--ink-faint);text-align:center;margin:-16px 0 18px}.owner-login-photo-credit a{text-decoration:underline}
   .owner-mfa-icon{width:42px;height:42px;display:grid;place-items:center;margin:0 auto 12px;background:var(--teal-100);color:var(--teal-800);border-radius:14px;font-size:20px}
   @media(max-width:900px){.owner-admin-shell{grid-template-columns:1fr}.owner-side-nav{position:static;display:flex;overflow-x:auto;gap:4px;align-items:center;padding:9px}.owner-side-title,.owner-side-note{display:none}.owner-nav-item{width:auto;white-space:nowrap;flex:0 0 auto;padding:10px}.owner-nav-item.active{box-shadow:inset 0 -3px var(--teal-700)}.owner-two-col,.owner-security-grid{grid-template-columns:1fr}.owner-settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:600px){.owner-hero{min-height:250px;border-radius:16px}.owner-hero-content{padding:18px}.owner-hero-kicker{margin-top:35px}.owner-photo-strip{grid-template-columns:1fr 1fr}.owner-photo-card:first-child{grid-column:span 2}.owner-stats,.owner-projection-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-section-heading{align-items:flex-start;flex-direction:column}.owner-section-heading h2{font-size:25px}.owner-filter-row{flex-direction:column}.owner-feature-banner{grid-template-columns:1fr}.owner-feature-image{min-height:150px}.owner-feature-banner>div:last-child{padding:6px}.owner-settings-grid{grid-template-columns:1fr}.owner-projection-note{align-items:flex-start;flex-direction:column}.owner-login-photo{margin:-26px -22px 22px}.owner-login-card{overflow:hidden}}
@@ -2251,6 +2251,7 @@ function RevenueDashboard({ onSignOut, onOpenUnai }) {
                 <div className="owner-photo-card owner-photo-green"><span>PEOPLE FIRST</span><strong>Services within reach</strong></div>
                 <div className="owner-photo-card owner-photo-justice"><span>TRUST & ACCOUNTABILITY</span><strong>Justice with dignity</strong></div>
               </div>
+              <p className="owner-photo-credit-line">Photos: Kigali skyline by Honeybarger (CC BY-SA 4.0) · Kigali Convention Centre by Igiraneza Divine (CC0)</p>
               <div className="dash-stats owner-stats">
                 <div className="stat-card"><span>Cases received</span><strong>{cases===null?'…':cases.length}</strong></div>
                 <div className="stat-card highlight"><span>Cases this month</span><strong>{casesThisMonth===null?'…':casesThisMonth}</strong></div>
