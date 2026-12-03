@@ -40,7 +40,9 @@ jobs:
           grep -q "dataset.appStarted = 'true'" index.html
           test -s supabase/functions/ask-unai/index.ts
           grep -q 'Access-Control-Allow-Methods' supabase/functions/ask-unai/index.ts
-          test -s supabase/migrations/20261203160000_tighten_trigger_function_permissions.sql
+          test -s supabase/functions/photo-check/index.ts
+          grep -q 'Access-Control-Allow-Methods' supabase/functions/photo-check/index.ts
+          test -s supabase/migrations/20261203134059_tighten_trigger_function_permissions.sql
           echo "RWANDA JUSTICE entry point and backend source checks passed."
 
       - name: Configure GitHub Pages
