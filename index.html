@@ -839,6 +839,40 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media(max-width:600px){.jw-page{padding:22px 4% 55px}.jw-welcome{padding:24px 20px;border-radius:18px}.jw-welcome>div:last-child{display:flex;align-items:center;justify-content:space-between;gap:10px}.jw-welcome>div:last-child>div:last-child{margin-top:0!important}.jw-quick-start{padding:16px}.jw-quick-head{align-items:flex-start;flex-direction:column}.jw-quick-head h2{font-size:22px}.jw-quick-grid{grid-template-columns:1fr}.jw-quick-card{padding:13px}.jw-tabbar{top:4px;overflow-x:auto;flex-wrap:nowrap}.jw-tab{flex:0 0 auto}.owner-hero-content{padding:22px 20px}.owner-section-heading{align-items:flex-start;flex-direction:column}.owner-photo-strip{grid-template-columns:1fr}.owner-photo-card{min-height:110px}.owner-two-col,.owner-security-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.jw-stat,.jw-quick-card{transition:none}.jw-stat:hover,.jw-quick-card:hover{transform:none}}
 
+
+  .unai-memory-modal { width:min(1080px,96vw); max-width:1080px; max-height:90vh; overflow:auto; padding:28px; }
+  .unai-workspace-head { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:4px 34px 18px 0; }
+  .unai-workspace-head h2 { font-size:30px; margin:6px 0; }.unai-workspace-head h2 span {color:#16a89b;}
+  .unai-workspace-head p,.unai-memory-intro p,.unai-history-content>p {color:var(--ink-soft);font-size:13px;line-height:1.55;}
+  .unai-secure-label {background:var(--teal-050);border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:12px;white-space:nowrap;}
+  .unai-memory-nav {display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:0 0 12px;margin-bottom:16px;flex-wrap:wrap;}
+  .unai-memory-nav button {border:1px solid transparent;background:transparent;border-radius:9px;padding:10px 13px;font-weight:700;color:var(--ink-soft);}
+  .unai-memory-nav button.active {background:var(--teal-100);color:var(--teal-800);border-color:var(--line);}
+  .unai-memory-nav button span {font-size:11px;background:var(--paper);border-radius:20px;padding:2px 6px;margin-left:4px;}
+  .unai-memory-nav .unai-new-chat {margin-left:auto;background:var(--teal-800);color:white;}
+  .unai-chat-layout {display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;}
+  .unai-chat-main .chat-thread {height:340px;max-height:48vh;overflow:auto;background:var(--teal-050);border:1px solid var(--line);border-radius:14px;padding:16px;}
+  .unai-chat-aside {background:var(--teal-050);border:1px solid var(--line);border-radius:14px;padding:16px;align-self:start;}
+  .unai-chat-aside p {font-size:12px;color:var(--ink-soft);padding:9px 0;border-bottom:1px solid var(--line);}
+  .unai-chat-aside .btn-secondary {margin-top:12px;font-size:12px;}
+  .unai-chat-aside small {display:block;color:var(--ink-faint);font-size:11px;line-height:1.5;margin-top:12px;}
+  .unai-memory-content {display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr);gap:20px;}
+  .unai-memory-intro {grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+  .unai-memory-intro h3,.unai-history-content h3 {font-size:23px;margin-bottom:5px;}
+  .unai-memory-count {font-size:25px;font-weight:800;color:var(--teal-800);text-align:center;min-width:90px;}
+  .unai-memory-count small {display:block;font-size:10px;color:var(--ink-faint);font-weight:600;}
+  .unai-memory-form,.unai-memory-list {border:1px solid var(--line);background:var(--teal-050);border-radius:14px;padding:17px;}
+  .unai-memory-form h4,.unai-memory-list>h4 {margin:0 0 12px;font-size:15px;}
+  .unai-memory-form label {display:block;font-size:12px;font-weight:700;margin:10px 0;}
+  .unai-memory-form input,.unai-memory-form textarea,.unai-memory-form select {display:block;width:100%;border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:10px;margin-top:5px;}
+  .unai-memory-card,.unai-history-card {display:flex;justify-content:space-between;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:13px;margin-top:10px;}
+  .unai-memory-card span {font-size:10px;text-transform:uppercase;color:var(--teal-700);font-weight:800;}
+  .unai-memory-card h4 {margin:5px 0;font-size:14px;}.unai-memory-card p {font-size:12px;line-height:1.5;color:var(--ink-soft);white-space:pre-wrap;}
+  .unai-memory-card small,.unai-history-card small {display:block;color:var(--ink-faint);font-size:10px;margin-top:7px;}
+  .unai-memory-card button,.unai-history-card>button:last-child {border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 9px;font-size:11px;color:var(--error);}
+  .unai-history-content {max-width:760px;margin:auto;}.unai-history-card {align-items:center;}
+  .unai-history-open {text-align:left;flex:1;border:0;background:transparent;}.unai-history-open strong {display:block;color:var(--ink);}.unai-empty-state {border:1px dashed var(--line);background:var(--teal-050);border-radius:12px;padding:20px;color:var(--ink-soft);font-size:13px;line-height:1.55;margin-top:12px;}
+  @media(max-width:720px){.unai-memory-modal{padding:18px;}.unai-chat-layout,.unai-memory-content{grid-template-columns:1fr;}.unai-memory-intro{grid-column:auto;}.unai-chat-aside{display:none;}.unai-workspace-head{display:block;}.unai-secure-label{display:inline-block;margin-top:10px;}.unai-memory-nav button{padding:8px;font-size:12px;}.unai-memory-nav .unai-new-chat{margin-left:0;}}
 </style>
 </head>
 <body>
@@ -917,7 +951,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_iq3x5A8e9q_fEA7gJN_ytw_i47x387n';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const ASK_UNAI_URL = `${SUPABASE_URL}/functions/v1/ask-unai`;
 
-async function askUnai(messages, language = 'English') {
+async function askUnai(messages, language = 'English', memoryContext = '') {
   let res;
   try {
     res = await fetch(ASK_UNAI_URL, {
@@ -928,7 +962,7 @@ async function askUnai(messages, language = 'English') {
         'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
         'Accept': 'application/json',
       },
-      body: JSON.stringify({ messages, language }),
+      body: JSON.stringify({ messages, language, memory_context: memoryContext }),
     });
   } catch (networkError) {
     throw new Error('Could not connect to Ask Unai. Check your internet connection and try again.');
@@ -1003,20 +1037,68 @@ function formatSize(bytes) {
 
 /* ---------------- Ask Unai modal (real AI chat) ---------------- */
 
-function AskUnaiModal({ open, onClose, language = 'English' }) {
-  const [messages, setMessages] = useState([
-    { role: 'assistant', content: 'Muraho! I\'m Unai. Ask me anything about justice services on this platform, or about your situation in general — I\'ll give you a straight answer.' },
-  ]);
+function AskUnaiModal({ open, onClose, language = 'English', session }) {
+  const [messages, setMessages] = useState([{ role: 'assistant', content: "Muraho! I'm Unai. I can help you understand your personal justice situation and Rwanda justice services. Tell me what is happening, and we can work through the next steps together." }]);
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
+  const [tab, setTab] = useState('chat');
+  const [memories, setMemories] = useState([]);
+  const [conversations, setConversations] = useState([]);
+  const [conversationId, setConversationId] = useState(null);
+  const [memoryTitle, setMemoryTitle] = useState('');
+  const [memoryContent, setMemoryContent] = useState('');
+  const [memoryCategory, setMemoryCategory] = useState('General');
+  const [notice, setNotice] = useState('');
+  const [loadingSaved, setLoadingSaved] = useState(false);
   const scrollRef = useRef(null);
 
   useEffect(() => {
+    if (!open || !session?.user?.id) return;
+    let cancelled = false;
+    setLoadingSaved(true);
+    Promise.all([
+      sb.from('unai_memory').select('*').eq('user_id', session.user.id).order('updated_at', { ascending: false }),
+      sb.from('unai_conversations').select('id,title,messages,updated_at').eq('user_id', session.user.id).order('updated_at', { ascending: false }).limit(30)
+    ]).then(([memoryResult, conversationResult]) => {
+      if (cancelled) return;
+      if (memoryResult.error) setError('Memory could not load: ' + memoryResult.error.message);
+      else setMemories(memoryResult.data || []);
+      if (!conversationResult.error) setConversations(conversationResult.data || []);
+      else setError('Conversation history could not load. Please try again.');
+    }).finally(() => { if (!cancelled) setLoadingSaved(false); });
+    return () => { cancelled = true; };
+  }, [open, session?.user?.id]);
+
+  useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-  }, [messages, sending]);
+  }, [messages, sending, tab]);
 
   if (!open) return null;
+
+  function startNewChat() {
+    setConversationId(null);
+    setMessages([{ role: 'assistant', content: "Muraho! I'm Unai. I can help with your personal justice problem and Rwanda justice services. What would you like help understanding?" }]);
+    setTab('chat');
+    setError('');
+    setNotice('');
+  }
+
+  async function persistConversation(nextMessages, existingId) {
+    if (!session?.user?.id) return;
+    const firstQuestion = nextMessages.find(m => m.role === 'user')?.content || 'New conversation';
+    const title = firstQuestion.slice(0, 72);
+    if (existingId) {
+      const { error: updateError } = await sb.from('unai_conversations').update({ title, messages: nextMessages, updated_at: new Date().toISOString() }).eq('id', existingId).eq('user_id', session.user.id);
+      if (updateError) throw updateError;
+    } else {
+      const { data, error: insertError } = await sb.from('unai_conversations').insert({ user_id: session.user.id, title, messages: nextMessages }).select('id').single();
+      if (insertError) throw insertError;
+      setConversationId(data.id);
+    }
+    const { data } = await sb.from('unai_conversations').select('id,title,messages,updated_at').eq('user_id', session.user.id).order('updated_at', { ascending: false }).limit(30);
+    setConversations(data || []);
+  }
 
   async function handleSend(e) {
     e.preventDefault();
@@ -1026,10 +1108,14 @@ function AskUnaiModal({ open, onClose, language = 'English' }) {
     setMessages(nextMessages);
     setInput('');
     setError('');
+    setNotice('');
     setSending(true);
     try {
-      const reply = await askUnai(nextMessages, language);
-      setMessages((m) => [...m, { role: 'assistant', content: reply }]);
+      const memoryContext = memories.map(m => '- ' + m.title + ': ' + m.content).join('\n').slice(0, 3000);
+      const reply = await askUnai(nextMessages, language, memoryContext);
+      const completed = [...nextMessages, { role: 'assistant', content: reply }];
+      setMessages(completed);
+      await persistConversation(completed, conversationId);
     } catch (err) {
       setError(err.message || 'Something went wrong. Please try again.');
     } finally {
@@ -1037,35 +1123,111 @@ function AskUnaiModal({ open, onClose, language = 'English' }) {
     }
   }
 
+  async function saveMemory(e) {
+    e.preventDefault();
+    if (!session?.user?.id) { setError('Sign in to save private memory to your account.'); return; }
+    if (!memoryTitle.trim() || !memoryContent.trim()) return;
+    setLoadingSaved(true);
+    setError('');
+    try {
+      const { data, error: saveError } = await sb.from('unai_memory').insert({
+        user_id: session.user.id, title: memoryTitle.trim(), content: memoryContent.trim(), category: memoryCategory
+      }).select('*').single();
+      if (saveError) throw saveError;
+      setMemories(list => [data, ...list]);
+      setMemoryTitle('');
+      setMemoryContent('');
+      setNotice('Saved. Unai may use this information as context in future conversations.');
+      setTab('memory');
+    } catch (err) { setError(err.message || 'Could not save this information.'); }
+    finally { setLoadingSaved(false); }
+  }
+
+  async function deleteMemory(id) {
+    if (!window.confirm('Delete this saved memory? Unai will no longer use it as context.')) return;
+    const { error: deleteError } = await sb.from('unai_memory').delete().eq('id', id).eq('user_id', session.user.id);
+    if (deleteError) setError(deleteError.message);
+    else setMemories(list => list.filter(item => item.id !== id));
+  }
+
+  async function deleteConversation(id) {
+    if (!window.confirm('Delete this conversation from your history?')) return;
+    const { error: deleteError } = await sb.from('unai_conversations').delete().eq('id', id).eq('user_id', session.user.id);
+    if (deleteError) setError(deleteError.message);
+    else {
+      setConversations(list => list.filter(item => item.id !== id));
+      if (conversationId === id) startNewChat();
+    }
+  }
+
+  function openConversation(item) {
+    setConversationId(item.id);
+    setMessages(Array.isArray(item.messages) && item.messages.length ? item.messages : [{ role: 'assistant', content: 'Welcome back. What would you like to continue?' }]);
+    setTab('chat');
+    setError('');
+  }
+
   return (
     <div className="modal-background" onClick={onClose}>
-      <div className="unai-modal" onClick={(e) => e.stopPropagation()}>
+      <div className="unai-modal unai-memory-modal" onClick={e => e.stopPropagation()}>
         <button className="modal-close" onClick={onClose} aria-label="Close">×</button>
-        <div className="section-label">AI JUSTICE GUIDE</div>
-        <h2>Ask Unai 🤖</h2>
-
-        <div className="chat-thread" ref={scrollRef}>
-          {messages.map((m, i) => (
-            <div key={i} className={m.role === 'user' ? 'chat-message user' : 'chat-message'}>
-              {m.content}
-            </div>
-          ))}
-          {sending && <div className="chat-message"><em>Unai is typing…</em></div>}
+        <div className="unai-workspace-head">
+          <div><div className="section-label">RWANDA JUSTICE · PERSONAL AI GUIDE</div><h2>Ask Unai <span>✦</span></h2><p>Your justice guide for personal situations and Rwanda justice services.</p></div>
+          <div className="unai-secure-label">🔒 Private workspace</div>
         </div>
-
-        {error && <p className="field-error" style={{ marginBottom: 10 }}>{error}</p>}
-
-        <form className="chat-input-row" onSubmit={handleSend}>
-          <input
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask a question…"
-            autoFocus
-          />
-          <button type="submit" className="btn-primary" disabled={sending || !input.trim()}>Send</button>
-        </form>
-
-        <small>Ask Unai is a guidance assistant, not a lawyer. It does not act as a judge and does not guarantee legal outcomes.</small>
+        <nav className="unai-memory-nav" aria-label="Unai navigation">
+          <button className={tab === 'chat' ? 'active' : ''} onClick={() => setTab('chat')}>💬 Chat</button>
+          <button className={tab === 'memory' ? 'active' : ''} onClick={() => setTab('memory')}>✦ Memory <span>{memories.length}</span></button>
+          <button className={tab === 'history' ? 'active' : ''} onClick={() => setTab('history')}>◷ History <span>{conversations.length}</span></button>
+          <button className="unai-new-chat" onClick={startNewChat}>＋ New chat</button>
+        </nav>
+        {notice && <p className="tracker-message" role="status">{notice}</p>}
+        {error && <p className="field-error" role="alert">{error}</p>}
+        {!session && tab !== 'chat' && <div className="unai-empty-state"><strong>Sign in to use private memory</strong><p>Your saved information and conversation history are linked to your account.</p></div>}
+        {tab === 'chat' && (
+          <div className="unai-chat-layout">
+            <div className="unai-chat-main">
+              <div className="chat-thread" ref={scrollRef}>
+                {messages.map((m, i) => <div key={i} className={m.role === 'user' ? 'chat-message user' : 'chat-message'}>{m.content}</div>)}
+                {sending && <div className="chat-message"><em>Unai is thinking through your question…</em></div>}
+              </div>
+              <form className="chat-input-row" onSubmit={handleSend}>
+                <input value={input} onChange={e => setInput(e.target.value)} placeholder="Describe your situation or ask about a Rwanda justice service…" autoFocus />
+                <button type="submit" className="btn-primary" disabled={sending || !input.trim()}>{sending ? 'Thinking…' : 'Send'}</button>
+              </form>
+              <small>Unai offers general guidance, not legal representation or guaranteed outcomes. For your privacy, save only information you choose to keep.</small>
+            </div>
+            <aside className="unai-chat-aside">
+              <strong>How Unai can help</strong>
+              <p>Understand your situation</p><p>Explore Rwanda justice services</p><p>Prepare questions for a responsible office</p>
+              <button className="btn-secondary full" onClick={() => setTab('memory')}>Manage my memory</button>
+              {!session && <small>Sign in to save chats and memory across devices.</small>}
+            </aside>
+          </div>
+        )}
+        {tab === 'memory' && (
+          <div className="unai-memory-content">
+            <div className="unai-memory-intro"><div><h3>Your Memory</h3><p>Only information you deliberately save is used as context by Unai. Sensitive case details should not be saved here.</p></div><div className="unai-memory-count">{memories.length}<small>Saved items</small></div></div>
+            {session ? <form className="unai-memory-form" onSubmit={saveMemory}>
+              <h4>＋ Save information for Unai</h4>
+              <label>Title<input value={memoryTitle} onChange={e => setMemoryTitle(e.target.value)} maxLength="120" placeholder="e.g. Preferred language" required /></label>
+              <label>Information<textarea value={memoryContent} onChange={e => setMemoryContent(e.target.value)} maxLength="2000" rows="3" placeholder="Write only information you want Unai to remember." required /></label>
+              <label>Category<select value={memoryCategory} onChange={e => setMemoryCategory(e.target.value)}><option>General</option><option>Preference</option><option>Justice context</option><option>Important detail</option></select></label>
+              <button className="btn-primary" type="submit" disabled={loadingSaved || !memoryTitle.trim() || !memoryContent.trim()}>{loadingSaved ? 'Saving…' : 'Save to my memory'}</button>
+            </form> : <div className="unai-empty-state">Sign in to create private, account-linked memory.</div>}
+            <div className="unai-memory-list"><h4>Saved information</h4>{loadingSaved && <p>Loading saved information…</p>}{memories.length === 0 && !loadingSaved && <div className="unai-empty-state">No saved information yet. Add something above when you are ready.</div>}
+              {memories.map(item => <article className="unai-memory-card" key={item.id}><div><span>{item.category}</span><h4>{item.title}</h4><p>{item.content}</p><small>Saved {new Date(item.created_at).toLocaleDateString()}</small></div><button onClick={() => deleteMemory(item.id)} aria-label="Delete saved memory">Delete</button></article>)}
+            </div>
+          </div>
+        )}
+        {tab === 'history' && (
+          <div className="unai-history-content"><h3>Conversation history</h3><p>Continue a previous discussion or remove a conversation from your account.</p>
+            {!session && <div className="unai-empty-state">Sign in to see your saved conversations.</div>}
+            {session && loadingSaved && <p>Loading history…</p>}
+            {session && conversations.length === 0 && <div className="unai-empty-state">Your conversations will appear here after you chat with Unai.</div>}
+            {conversations.map(item => <article className="unai-history-card" key={item.id}><button className="unai-history-open" onClick={() => openConversation(item)}><strong>{item.title}</strong><small>{new Date(item.updated_at).toLocaleString()} · {(item.messages || []).filter(m => m.role === 'user').length} messages</small></button><button onClick={() => deleteConversation(item.id)}>Delete</button></article>)}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -1269,7 +1431,7 @@ function Navbar({ onNavigate, session, profile, onSignOut }) {
           )}
         </nav>
       </header>
-      <AskUnaiModal open={unaiOpen} onClose={() => setUnaiOpen(false)} language={language} />
+      <AskUnaiModal open={unaiOpen} onClose={() => setUnaiOpen(false)} language={language} session={session} />
     </>
   );
 }
@@ -3154,7 +3316,7 @@ function App() {
       <Navbar onNavigate={navigate} session={session} profile={profile} onSignOut={signOutUser} />
       {view !== 'home' && <div className="jw-global-back"><button type="button" className="jw-back-button" onClick={goBack}>← Back</button></div>}
       {page}
-      <AskUnaiModal open={unaiDashboardOpen} onClose={() => setUnaiDashboardOpen(false)} language={readJSON('rwandaJustice.settings.'+(session?.user?.id||'guest'),{}).language || profile?.preferred_language || 'English'} />
+      <AskUnaiModal open={unaiDashboardOpen} onClose={() => setUnaiDashboardOpen(false)} language={readJSON('rwandaJustice.settings.'+(session?.user?.id||'guest'),{}).language || profile?.preferred_language || 'English'} session={session} />
       <Footer onNavigate={navigate} />
     </div>
   );
