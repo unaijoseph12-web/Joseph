@@ -1,21 +1,9 @@
-const CACHE_NAME = 'rwanda-justice-shell-v1';
+const CACHE_NAME = 'rwanda-justice-shell-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
-const EXTERNAL_SCRIPTS = [
-  'https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.28.4/babel.min.js',
-  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'
-];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(SHELL);
-    await Promise.all(EXTERNAL_SCRIPTS.map(async url => {
-      try {
-        const response = await fetch(url, { mode: 'no-cors' });
-        await cache.put(url, response);
-      } catch (_) {}
-    }));
     await self.skipWaiting();
   })());
 });
@@ -46,8 +34,5 @@ self.addEventListener('fetch', event => {
     }
     event.respondWith(caches.match(request).then(cached => cached || fetch(request)));
     return;
-  }
-  if (EXTERNAL_SCRIPTS.includes(request.url)) {
-    event.respondWith(caches.match(request).then(cached => cached || fetch(request)));
   }
 });
