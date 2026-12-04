@@ -25,7 +25,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate static website before deployment
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install pinned build dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Validate source website before build
         run: |
           set -eu
           test -s index.html
@@ -59,7 +67,24 @@ jobs:
           test -s supabase/migrations/20261203134059_tighten_trigger_function_permissions.sql
           test -s supabase/migrations/20261203134855_move_admin_rls_helper_to_private_schema.sql
           test -s supabase/migrations/20261203135207_secure_edge_function_vault_access.sql
-          echo "RWANDA JUSTICE entry point and backend source checks passed."
+          echo "RWANDA JUSTICE source and backend checks passed."
+
+      - name: Build production website
+        run: npm run build
+
+      - name: Validate production output
+        run: |
+          set -eu
+          test -s dist/index.html
+          test -s dist/vendor/react.production.min.js
+          test -s dist/vendor/react-dom.production.min.js
+          test -s dist/vendor/supabase.js
+          ! grep -q 'type="text/babel"' dist/index.html
+          ! grep -q 'cdnjs.cloudflare.com/ajax/libs/react' dist/index.html
+          ! grep -q 'unpkg.com/react' dist/index.html
+          grep -q './vendor/react.production.min.js' dist/index.html
+          grep -q './vendor/supabase.js' dist/index.html
+          echo "Production output passed: JSX compiled and core scripts bundled locally."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -67,7 +92,7 @@ jobs:
       - name: Upload website files
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: dist
           name: github-pages
 
       - name: Deploy website
