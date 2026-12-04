@@ -2,16 +2,16 @@
 
 ## Netlify
 
-This repository is a static HTML website. The production entry point is `index.html` at the repository root.
+This repository builds a production-ready static site into `dist/`. The build precompiles JSX before deployment and places React, ReactDOM and Supabase browser libraries in the local `vendor/` folder. The live page no longer needs those core JavaScript libraries from third-party CDNs.
 
-Use these Netlify build settings:
+Netlify settings are configured in `netlify.toml`:
 
 - Production branch: `main`
 - Base directory: leave blank
-- Build command: leave blank (no build step is required)
-- Publish directory: `.`
+- Build command: `npm run build`
+- Publish directory: `dist`
 
-The repository's `netlify.toml` already sets the publish directory and basic response headers. A push to `main` should start a Netlify deploy if the Netlify site is connected to this GitHub repository. Confirm the deploy in the Netlify Deploys page before announcing a release.
+A push to `main` should start a Netlify deploy if the Netlify site is connected to this GitHub repository. Confirm the deploy in Netlify Deploys before announcing a release.
 
 ## GitHub Pages
 
