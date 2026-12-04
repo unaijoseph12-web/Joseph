@@ -1,0 +1,15 @@
+{
+  "name": "rwanda-justice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RWANDA JUSTICE static web application",
+  "scripts": {
+    "build": "node scripts/build.cjs"
+  },
+  "devDependencies": {
+    "@babel/standalone": "7.28.4",
+    "@supabase/supabase-js": "2.57.4",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  }
+}
