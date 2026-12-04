@@ -878,6 +878,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .auth-password-toggle { position: absolute; right: 9px; border: 0; background: transparent; color: var(--teal-700); font-size: 12px; font-weight: 700; padding: 8px; }
   .auth-forgot-button { display: block; margin: 12px 0 4px auto; border: 0; background: transparent; color: var(--teal-700); text-decoration: underline; font-size: 13px; font-weight: 700; }
   .auth-forgot-button:disabled { opacity: .6; cursor: wait; }
+  .password-strength { margin: 8px 0 4px; }
+  .password-strength-track { display: grid; grid-template-columns: repeat(4,1fr); gap: 5px; margin-bottom: 6px; }
+  .password-strength-track span { height: 5px; border-radius: 99px; background: var(--line, #d8dee5); }
+  .password-strength-track span.filled { background: var(--teal-700, #16766f); }
+  .password-strength-label { color: var(--ink-soft); font-size: 11px; }
+  .password-strength p { margin: 4px 0 0; color: var(--ink-faint); font-size: 11px; line-height: 1.45; }
   .auth-session-note { margin: 7px 0 12px; color: var(--ink-faint); font-size: 11px; line-height: 1.5; }
   .auth-remember-email{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--ink-soft);margin:0 0 14px;}.auth-remember-email input{width:16px;height:16px;accent-color:var(--teal-800);}
 </style>
@@ -2266,6 +2272,17 @@ function AuthForm({ notice: initialNotice }) {
 
   const isVerifying = mode === 'verify';
   const isSigningUp = mode === 'signup';
+  const passwordStrength = (() => {
+    if (!password) return 0;
+    let score = 0;
+    if (password.length >= 8) score++;
+    if (password.length >= 12) score++;
+    if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score++;
+    if (/\d/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+    return Math.min(4, score);
+  })();
+  const passwordStrengthLabel = ['Too short / weak', 'Weak', 'Fair', 'Good', 'Strong'][passwordStrength];
 
   return (
     <main className="wizard-page">
@@ -2335,7 +2352,7 @@ function AuthForm({ notice: initialNotice }) {
                 <label htmlFor="auth-identifier">Email or phone number</label>
                 <input id="auth-identifier" type="text" inputMode="email" autoComplete="username" value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="you@example.com or +25078XXXXXXX" required autoFocus />
               </div>
-              <label className="auth-remember-email"><input type="checkbox" checked={rememberEmail} onChange={e => setRememberEmail(e.target.checked)} /> Remember my email on this device</label>
+              <label className="auth-remember-email"><input type="checkbox" checked={rememberEmail} onChange={e => { const checked=e.target.checked; setRememberEmail(checked); if(!checked) localStorage.removeItem('rwandaJustice.rememberedEmail'); }} /> Remember my email on this device</label>
               <p className="auth-session-note">Your secure sign-in session is kept by Supabase on this device. Sign out when using a shared computer.</p>
               </>
             )}
@@ -2345,6 +2362,11 @@ function AuthForm({ notice: initialNotice }) {
                 <input id="auth-password" type={showPassword ? 'text' : 'password'} autoComplete={isSigningUp ? 'new-password' : 'current-password'} value={password} onChange={(e) => setPassword(e.target.value)} minLength={isSigningUp ? 8 : undefined} required />
                 <button type="button" className="auth-password-toggle" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} onClick={() => setShowPassword(v => !v)}>{showPassword ? 'Hide' : 'Show'}</button>
               </div>
+              {isSigningUp && password.length > 0 && <div className="password-strength" aria-live="polite">
+                <div className="password-strength-track" aria-hidden="true">{[1,2,3,4].map(level => <span key={level} className={passwordStrength >= level ? 'filled' : ''} />)}</div>
+                <span className="password-strength-label">Password strength: <strong>{passwordStrengthLabel}</strong></span>
+                <p>Use at least 8 characters. A longer password with uppercase and lowercase letters, numbers and symbols is stronger.</p>
+              </div>}
             </div>
             {error && <span className="field-error" role="alert">{error}</span>}
 
