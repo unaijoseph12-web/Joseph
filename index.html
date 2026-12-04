@@ -873,6 +873,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .unai-history-content {max-width:760px;margin:auto;}.unai-history-card {align-items:center;}
   .unai-history-open {text-align:left;flex:1;border:0;background:transparent;}.unai-history-open strong {display:block;color:var(--ink);}.unai-empty-state {border:1px dashed var(--line);background:var(--teal-050);border-radius:12px;padding:20px;color:var(--ink-soft);font-size:13px;line-height:1.55;margin-top:12px;}
   @media(max-width:720px){.unai-memory-modal{padding:18px;}.unai-chat-layout,.unai-memory-content{grid-template-columns:1fr;}.unai-memory-intro{grid-column:auto;}.unai-chat-aside{display:none;}.unai-workspace-head{display:block;}.unai-secure-label{display:inline-block;margin-top:10px;}.unai-memory-nav button{padding:8px;font-size:12px;}.unai-memory-nav .unai-new-chat{margin-left:0;}}
+.auth-remember-email{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--ink-soft);margin:0 0 14px;}.auth-remember-email input{width:16px;height:16px;accent-color:var(--teal-800);}
 </style>
 </head>
 <body>
@@ -2106,7 +2107,8 @@ function AuthForm({ notice: initialNotice }) {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [identifier, setIdentifier] = useState('');
+  const [identifier, setIdentifier] = useState(() => readJSON('rwandaJustice.rememberedEmail', ''));
+  const [rememberEmail, setRememberEmail] = useState(true);
   const [password, setPassword] = useState('');
   const [otp, setOtp] = useState('');
   const [error, setError] = useState('');
@@ -2154,6 +2156,8 @@ function AuthForm({ notice: initialNotice }) {
           : { phone: normalizePhoneNumber(contact), password };
         const { error: signInError } = await sb.auth.signInWithPassword(credentials);
         if (signInError) throw signInError;
+        if (rememberEmail && contact.includes('@')) writeJSON('rwandaJustice.rememberedEmail', contact.toLowerCase());
+        else if (!rememberEmail) localStorage.removeItem('rwandaJustice.rememberedEmail');
         return;
       }
 
@@ -2303,6 +2307,7 @@ function AuthForm({ notice: initialNotice }) {
                 <label htmlFor="auth-identifier">Email or phone number</label>
                 <input id="auth-identifier" type="text" inputMode="email" autoComplete="username" value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="you@example.com or +25078XXXXXXX" required autoFocus />
               </div>
+              <label className="auth-remember-email"><input type="checkbox" checked={rememberEmail} onChange={e => setRememberEmail(e.target.checked)} /> Remember my email on this device</label>
               </>
             )}
             <div className="field">
