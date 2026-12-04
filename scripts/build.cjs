@@ -61,9 +61,10 @@ async function main() {
     html = replaceExactlyOnce(html, item.pattern, item.replacement, item.label);
   }
 
-  const remainingExternalScripts = html.match(/<script\b[^>]*(?:cdnjs\.cloudflare\.com|unpkg\.com|cdn\.jsdelivr\.net)[^>]*>/gi) || [];
-  if (remainingExternalScripts.length || /type=["']text\/babel["']/.test(html)) {
-    throw new Error('A runtime CDN or uncompiled JSX script remains in production HTML: ' + remainingExternalScripts.join(' | '));
+  const remainingExternalScripts = html.match(/<script\b[^>]*\bsrc=["'][^"']*(?:cdnjs\.cloudflare\.com|unpkg\.com|cdn\.jsdelivr\.net)[^"']*["'][^>]*>/gi) || [];
+  const remainingBabelScripts = html.match(/<script\b[^>]*\btype=["']text\/babel["'][^>]*>/gi) || [];
+  if (remainingExternalScripts.length || remainingBabelScripts.length) {
+    throw new Error('A runtime CDN or uncompiled JSX script remains: ' + remainingExternalScripts.concat(remainingBabelScripts).join(' | '));
   }
 
   fs.writeFileSync(path.join(dist, 'index.html'), html);
