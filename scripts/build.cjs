@@ -33,7 +33,9 @@ async function main() {
       ['react', { runtime: 'classic' }]
     ],
     sourceType: 'script',
-    comments: false
+    comments: false,
+    compact: true,
+    minified: true
   }).code;
   const originalBabelTag = babelMatches[0][0];
   const originalBabelIndex = babelMatches[0].index;
