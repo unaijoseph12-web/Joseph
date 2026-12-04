@@ -775,6 +775,70 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media(max-width:650px){ .jw-payment-choice-heading { flex-direction:column; } .jw-payment-methods { grid-template-columns:1fr; } }
 @media(prefers-reduced-motion:reduce){ *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
 
+
+/* RWANDA JUSTICE 2050 — polished dashboard interface */
+.jw-page{max-width:1260px;padding-top:34px}
+.jw-welcome{position:relative;isolation:isolate;overflow:hidden;min-height:190px;padding:30px 32px;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:linear-gradient(115deg,#082f38 0%,#0d5556 54%,#176b63 100%);box-shadow:0 22px 55px rgba(7,48,53,.16);color:#fff}
+.jw-welcome:after{content:"";position:absolute;z-index:-1;width:390px;height:390px;right:-85px;top:-180px;border:1px solid rgba(222,194,126,.35);border-radius:50%;box-shadow:0 0 0 32px rgba(255,255,255,.035),0 0 0 72px rgba(255,255,255,.025),0 0 0 112px rgba(255,255,255,.02)}
+.jw-welcome>div{position:relative;z-index:1}
+.jw-welcome .jw-eyebrow{color:#b8e6dc}
+.jw-welcome h1{color:#fff;font-size:clamp(32px,4vw,48px);margin:10px 0}
+.jw-welcome p{color:#e0efeb;max-width:680px}
+.jw-welcome .jw-user-chip{display:inline-flex;align-items:center;gap:8px;background:#ffffff13;border:1px solid #ffffff40;color:#f2faf7}
+.jw-welcome .jw-secondary{background:#ffffff12;border-color:#ffffff48;color:#fff}
+.jw-welcome .jw-secondary:hover{background:#ffffff24}
+.jw-stats{gap:12px;margin:16px 0 22px}
+.jw-stat{position:relative;overflow:hidden;border-radius:16px;padding:17px 18px;box-shadow:0 7px 22px rgba(10,40,44,.035);transition:transform .18s ease,border-color .18s ease}
+.jw-stat:hover{transform:translateY(-2px);border-color:#a8c9c3}
+.jw-stat span{display:flex;align-items:center;gap:7px;font-weight:750;color:var(--ink-soft)}
+.jw-stat span i{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:var(--teal-100);color:var(--teal-800);font-style:normal}
+.jw-stat strong{font-size:30px;line-height:1.1;margin-top:12px}
+.jw-stat small{display:block;margin-top:6px;color:var(--ink-faint);font-size:10px}
+.jw-quick-start{margin:22px 0 26px;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,var(--paper),var(--teal-050))}
+.jw-quick-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.jw-quick-head h2{font-size:25px;margin:5px 0}
+.jw-quick-head p{color:var(--ink-soft);font-size:12px;line-height:1.5}
+.jw-quick-secure{white-space:nowrap;color:#197452;font-size:10px;font-weight:800;padding:8px 11px;border:1px solid #b8ddca;border-radius:999px;background:#f0faf4}
+.jw-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.jw-quick-card{display:flex;align-items:center;gap:11px;min-width:0;padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);text-align:left;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.jw-quick-card:hover{transform:translateY(-3px);border-color:#83b5aa;box-shadow:0 12px 25px rgba(9,55,58,.09)}
+.jw-quick-card>span:nth-child(2){display:block;flex:1;min-width:0}
+.jw-quick-card strong,.jw-quick-card small{display:block}
+.jw-quick-card strong{font-size:12px;line-height:1.35}
+.jw-quick-card small{margin-top:4px;color:var(--ink-faint);font-size:10px;line-height:1.4}
+.jw-quick-card>b{color:var(--teal-700);font-size:17px}
+.jw-quick-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:11px;background:var(--teal-100);color:var(--teal-800);font-size:20px;font-weight:800}
+.jw-quick-primary{border-color:#0b5b5e;background:linear-gradient(130deg,#0b4f55,#116e68);color:#fff}
+.jw-quick-primary .jw-quick-icon{background:#ffffff1e;color:#fff}
+.jw-quick-primary small,.jw-quick-primary>b{color:#d5eee7}
+.jw-tabbar{position:sticky;top:8px;z-index:12;padding:8px;border:1px solid var(--line);border-radius:15px;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(8,38,43,.06)}
+.jw-tab{padding:10px 15px;font-weight:750;transition:background .15s ease,color .15s ease}
+.jw-tab.active{box-shadow:0 5px 13px rgba(7,55,58,.17)}
+.jw-panel{border-radius:20px}
+.jw-case-card{border-radius:16px;box-shadow:0 7px 22px rgba(10,40,44,.035)}
+.jw-case-card:hover{border-color:#aaccc5}
+.jw-case-detail-note{border:1px solid var(--line)}
+.jw-back-row{padding:8px 0}
+.jw-back-button{font-size:12px}
+.owner-admin-page{max-width:1500px!important}
+.owner-hero{box-shadow:0 20px 50px rgba(6,36,43,.16)}
+.owner-side-nav{border-radius:18px}
+.owner-main-panel .chart-card,.owner-main-panel .stat-card{border-radius:16px}
+.owner-nav-item{min-height:42px}
+.owner-nav-item.active{font-weight:850}
+.owner-case-update-form button:disabled{opacity:.55;cursor:not-allowed}
+.owner-table-card .cases-table td{vertical-align:top}
+.owner-case-update-form details{min-width:200px}
+.owner-case-update-form summary{padding:7px 0}
+.owner-case-update-form textarea{min-height:66px}
+.owner-inline-message{padding:10px 12px;border-radius:10px;background:var(--teal-050);border:1px solid var(--line)}
+.staff-case-card{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:20px;margin:14px 0;box-shadow:0 10px 28px rgba(9,39,42,.045)}
+.staff-case-card .owner-section-heading{margin-bottom:12px}
+.staff-case-card .owner-case-update-form{max-width:700px}
+@media(max-width:950px){.jw-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-admin-shell{grid-template-columns:1fr}.owner-side-nav{position:relative;top:auto;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}.owner-side-title,.owner-side-note{display:none}.owner-nav-item{width:auto;flex:0 0 auto}}
+@media(max-width:600px){.jw-page{padding:22px 4% 55px}.jw-welcome{padding:24px 20px;border-radius:18px}.jw-welcome>div:last-child{display:flex;align-items:center;justify-content:space-between;gap:10px}.jw-welcome>div:last-child>div:last-child{margin-top:0!important}.jw-quick-start{padding:16px}.jw-quick-head{align-items:flex-start;flex-direction:column}.jw-quick-head h2{font-size:22px}.jw-quick-grid{grid-template-columns:1fr}.jw-quick-card{padding:13px}.jw-tabbar{top:4px;overflow-x:auto;flex-wrap:nowrap}.jw-tab{flex:0 0 auto}.owner-hero-content{padding:22px 20px}.owner-section-heading{align-items:flex-start;flex-direction:column}.owner-photo-strip{grid-template-columns:1fr}.owner-photo-card{min-height:110px}.owner-two-col,.owner-security-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.jw-stat,.jw-quick-card{transition:none}.jw-stat:hover,.jw-quick-card:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -2745,12 +2809,21 @@ function UserDashboard({ session, onNavigate, onOpenUnai, onSignOut }) {
         <div><div className="jw-eyebrow">JUSTICE 2050 · ACCESS STATUS</div><strong>{subscription ? (accessExpired ? 'Demo access period ended' : daysRemaining + ' days remaining') : 'Preparing access details…'}</strong><p>{subscription ? '30-day trial began ' + formatDate(subscription.trialStartedAt) + '. Renewal extends the demo period by another 30 days.' : 'Your account trial is being calculated from its creation date.'}</p></div>
         <button type="button" className="jw-secondary" onClick={()=>setTab('payments')}>View access & renewal</button>
       </div>
-      <div className="jw-stats">
-        <div className="jw-stat"><span>My cases</span><strong>{cases === null ? '…' : cases.length}</strong></div>
-        <div className="jw-stat"><span>In progress</span><strong>{cases === null ? '…' : pending}</strong></div>
-        <div className="jw-stat"><span>Resolved</span><strong>{cases === null ? '…' : completed}</strong></div>
-        <div className="jw-stat"><span>Journey level</span><strong>1 / 6</strong></div>
+      <div className="jw-stats" aria-label="Your justice service overview">
+        <div className="jw-stat"><span><i>▤</i> My cases</span><strong>{cases === null ? '…' : cases.length}</strong><small>All requests in your account</small></div>
+        <div className="jw-stat"><span><i>◷</i> In progress</span><strong>{cases === null ? '…' : pending}</strong><small>Awaiting the next step</small></div>
+        <div className="jw-stat"><span><i>✓</i> Resolved</span><strong>{cases === null ? '…' : completed}</strong><small>Marked complete or closed</small></div>
+        <div className="jw-stat"><span><i>✦</i> Journey level</span><strong>1 / 6</strong><small>Justice World exploration</small></div>
       </div>
+      <section className="jw-quick-start" aria-labelledby="jw-quick-start-title">
+        <div className="jw-quick-head"><div><div className="jw-eyebrow">YOUR NEXT STEP</div><h2 id="jw-quick-start-title">What would you like to do?</h2><p>Access the most important services without searching through menus.</p></div><span className="jw-quick-secure">● Citizen services</span></div>
+        <div className="jw-quick-grid">
+          <button type="button" className="jw-quick-card jw-quick-primary" onClick={()=>onNavigate('wizard')}><span className="jw-quick-icon">＋</span><span><strong>Submit a case</strong><small>Start a guided justice request</small></span><b>→</b></button>
+          <button type="button" className="jw-quick-card" onClick={()=>setTab('cases')}><span className="jw-quick-icon">▤</span><span><strong>Track my cases</strong><small>View status and dated updates</small></span><b>→</b></button>
+          <button type="button" className="jw-quick-card" onClick={onOpenUnai}><span className="jw-quick-icon">✧</span><span><strong>Ask Unai</strong><small>Get platform and justice guidance</small></span><b>→</b></button>
+          <button type="button" className="jw-quick-card" onClick={()=>setTab('appointments')}><span className="jw-quick-icon">▦</span><span><strong>Appointments</strong><small>Prepare an appointment request</small></span><b>→</b></button>
+        </div>
+      </section>
       <JusticeQuestboard userId={session.user.id} />
       <div className="jw-tabbar">
         <button className={'jw-tab '+(tab==='journey'?'active':'')} onClick={()=>setTab('journey')}>🗺️ Justice World</button>
