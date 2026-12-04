@@ -873,7 +873,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .unai-history-content {max-width:760px;margin:auto;}.unai-history-card {align-items:center;}
   .unai-history-open {text-align:left;flex:1;border:0;background:transparent;}.unai-history-open strong {display:block;color:var(--ink);}.unai-empty-state {border:1px dashed var(--line);background:var(--teal-050);border-radius:12px;padding:20px;color:var(--ink-soft);font-size:13px;line-height:1.55;margin-top:12px;}
   @media(max-width:720px){.unai-memory-modal{padding:18px;}.unai-chat-layout,.unai-memory-content{grid-template-columns:1fr;}.unai-memory-intro{grid-column:auto;}.unai-chat-aside{display:none;}.unai-workspace-head{display:block;}.unai-secure-label{display:inline-block;margin-top:10px;}.unai-memory-nav button{padding:8px;font-size:12px;}.unai-memory-nav .unai-new-chat{margin-left:0;}}
-.auth-remember-email{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--ink-soft);margin:0 0 14px;}.auth-remember-email input{width:16px;height:16px;accent-color:var(--teal-800);}
+.auth-password-wrap { position: relative; display: flex; align-items: center; }
+  .auth-password-wrap input { width: 100%; padding-right: 68px; }
+  .auth-password-toggle { position: absolute; right: 9px; border: 0; background: transparent; color: var(--teal-700); font-size: 12px; font-weight: 700; padding: 8px; }
+  .auth-forgot-button { display: block; margin: 12px 0 4px auto; border: 0; background: transparent; color: var(--teal-700); text-decoration: underline; font-size: 13px; font-weight: 700; }
+  .auth-forgot-button:disabled { opacity: .6; cursor: wait; }
+  .auth-session-note { margin: 7px 0 12px; color: var(--ink-faint); font-size: 11px; line-height: 1.5; }
+  .auth-remember-email{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--ink-soft);margin:0 0 14px;}.auth-remember-email input{width:16px;height:16px;accent-color:var(--teal-800);}
 </style>
 </head>
 <body>
@@ -2117,6 +2123,8 @@ function AuthForm({ notice: initialNotice }) {
   const [identifier, setIdentifier] = useState(() => readJSON('rwandaJustice.rememberedEmail', ''));
   const [rememberEmail, setRememberEmail] = useState(true);
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [resetBusy, setResetBusy] = useState(false);
   const [otp, setOtp] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState(initialNotice || '');
@@ -2131,6 +2139,19 @@ function AuthForm({ notice: initialNotice }) {
     if (digits.startsWith('250')) return '+' + digits;
     if (digits.startsWith('0')) return '+250' + digits.slice(1);
     return '+' + digits;
+  }
+
+  async function sendPasswordReset() {
+    const contact = identifier.trim();
+    if (!contact || !contact.includes('@')) { setError('Enter the email address linked to your account first.'); return; }
+    setResetBusy(true); setError(''); setNotice('');
+    try {
+      const redirectTo = window.location.origin + window.location.pathname + '?password-reset=1';
+      const { error: resetError } = await sb.auth.resetPasswordForEmail(contact.toLowerCase(), { redirectTo });
+      if (resetError) throw resetError;
+      setNotice('If an account exists for this email, a password-reset link has been sent. Check your inbox and spam folder.');
+    } catch (err) { setError(err?.message || 'We could not request a password reset. Please try again.'); }
+    finally { setResetBusy(false); }
   }
 
   async function handleSubmit(e) {
@@ -2315,14 +2336,19 @@ function AuthForm({ notice: initialNotice }) {
                 <input id="auth-identifier" type="text" inputMode="email" autoComplete="username" value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="you@example.com or +25078XXXXXXX" required autoFocus />
               </div>
               <label className="auth-remember-email"><input type="checkbox" checked={rememberEmail} onChange={e => setRememberEmail(e.target.checked)} /> Remember my email on this device</label>
+              <p className="auth-session-note">Your secure sign-in session is kept by Supabase on this device. Sign out when using a shared computer.</p>
               </>
             )}
             <div className="field">
               <label htmlFor="auth-password">Password</label>
-              <input id="auth-password" type="password" autoComplete={isSigningUp ? 'new-password' : 'current-password'} value={password} onChange={(e) => setPassword(e.target.value)} minLength={isSigningUp ? 8 : undefined} required />
+              <div className="auth-password-wrap">
+                <input id="auth-password" type={showPassword ? 'text' : 'password'} autoComplete={isSigningUp ? 'new-password' : 'current-password'} value={password} onChange={(e) => setPassword(e.target.value)} minLength={isSigningUp ? 8 : undefined} required />
+                <button type="button" className="auth-password-toggle" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} onClick={() => setShowPassword(v => !v)}>{showPassword ? 'Hide' : 'Show'}</button>
+              </div>
             </div>
             {error && <span className="field-error" role="alert">{error}</span>}
 
+            {!isSigningUp && <button type="button" className="auth-forgot-button" onClick={sendPasswordReset} disabled={resetBusy || loading}>{resetBusy ? 'Requesting reset…' : 'Forgot password?'}</button>}
             <div className="wizard-actions">
               <button type="button" className="btn-secondary" onClick={() => { setMode(isSigningUp ? 'signin' : 'signup'); setError(''); setNotice(''); }}>
                 {isSigningUp ? 'Have an account? Sign in' : 'Create an account'}
@@ -2337,6 +2363,34 @@ function AuthForm({ notice: initialNotice }) {
     </main>
   );
 }
+function PasswordRecoveryForm({ onComplete }) {
+  const [newPassword,setNewPassword]=useState('');
+  const [confirmPassword,setConfirmPassword]=useState('');
+  const [showPassword,setShowPassword]=useState(false);
+  const [error,setError]=useState('');
+  const [busy,setBusy]=useState(false);
+  async function saveNewPassword(event) {
+    event.preventDefault();setError('');
+    if(newPassword.length<8) {setError('Use at least 8 characters for your new password.');return;}
+    if(newPassword!==confirmPassword) {setError('The passwords do not match.');return;}
+    setBusy(true);
+    try {
+      const {error:updateError}=await sb.auth.updateUser({password:newPassword});
+      if(updateError) throw updateError;
+      await sb.auth.signOut(); onComplete();
+    } catch(err) {setError(err?.message||'The password could not be updated. Request a new reset link and try again.');}
+    finally {setBusy(false);}
+  }
+  return <main className="wizard-page"><form className="wizard-card login-card" onSubmit={saveNewPassword}>
+    <div className="section-label">ACCOUNT RECOVERY</div><h2>Choose a new password</h2>
+    <p className="step-intro">Create a new password for your account. Use at least 8 characters and do not share it with anyone.</p>
+    <div className="field"><label htmlFor="recovery-password">New password</label><div className="auth-password-wrap"><input id="recovery-password" type={showPassword?'text':'password'} autoComplete="new-password" minLength={8} value={newPassword} onChange={e=>setNewPassword(e.target.value)} required/><button type="button" className="auth-password-toggle" onClick={()=>setShowPassword(v=>!v)}>{showPassword?'Hide':'Show'}</button></div></div>
+    <div className="field"><label htmlFor="recovery-confirm">Confirm new password</label><input id="recovery-confirm" type={showPassword?'text':'password'} autoComplete="new-password" minLength={8} value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} required/></div>
+    {error&&<p className="field-error" role="alert">{error}</p>}
+    <button className="btn-primary full" type="submit" disabled={busy}>{busy?'Updating…':'Update password'}</button>
+  </form></main>;
+}
+
 function AuthGate({ session, profile, requireAdmin, children, onNavigate }) {
   const [aalStatus, setAalStatus] = useState('checking');
   useEffect(() => {
@@ -3273,12 +3327,16 @@ function App() {
   const [unaiDashboardOpen, setUnaiDashboardOpen] = useState(false);
   const [session, setSession] = useState(undefined); // undefined = checking, null = signed out
   const [profile, setProfile] = useState(null);
+  const [passwordRecovery, setPasswordRecovery] = useState(() => new URLSearchParams(window.location.search).get('password-reset') === '1');
 
   useEffect(() => {
     sb.auth.getSession()
       .then(({ data }) => setSession(data.session ?? null))
       .catch(() => setSession(null));
-    const { data: sub } = sb.auth.onAuthStateChange((_event, sess) => setSession(sess ?? null));
+    const { data: sub } = sb.auth.onAuthStateChange((event, sess) => {
+      setSession(sess ?? null);
+      if (event === 'PASSWORD_RECOVERY') setPasswordRecovery(true);
+    });
     return () => sub.subscription.unsubscribe();
   }, []);
 
@@ -3313,7 +3371,8 @@ function App() {
   }
 
   let page;
-  if (view === 'home') page = <Home onNavigate={navigate} />;
+  if (passwordRecovery) page = <PasswordRecoveryForm onComplete={() => { setPasswordRecovery(false); setView('account'); window.history.replaceState({}, '', window.location.pathname); }} />;
+  else if (view === 'home') page = <Home onNavigate={navigate} />;
   else if (view === 'wizard') page = <AuthGate session={session} profile={profile}><SubmitCase onNavigate={navigate} /></AuthGate>;
   else if (view === 'account') page = session
     ? <main className="wizard-page"><div className="wizard-card login-card" style={{ textAlign: 'center' }}><h2>You're signed in</h2><p className="step-intro">{session.user.email || session.user.phone}</p><button type="button" className="btn-primary" onClick={() => navigate('dashboard')}>Open User Dashboard</button><p style={{marginTop:12}}><button type="button" className="btn-secondary" onClick={signOutUser}>Sign out</button></p></div></main>
