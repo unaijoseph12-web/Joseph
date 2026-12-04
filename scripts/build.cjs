@@ -35,7 +35,9 @@ async function main() {
     sourceType: 'script',
     comments: false
   }).code;
-  html = html.replace(babelScriptPattern, '<script>\n' + compiled + '\n</script>');
+  const originalBabelTag = babelMatches[0][0];
+  const originalBabelIndex = babelMatches[0].index;
+  html = html.slice(0, originalBabelIndex) + '<script>\n' + compiled + '\n</script>' + html.slice(originalBabelIndex + originalBabelTag.length);
 
   const babelCdnPattern = /<script\b(?=[^>]*src=["'][^"']*babel-standalone\/7\.28\.4\/babel\.min\.js["'])[^>]*><\/script>/i;
   html = replaceExactlyOnce(html, babelCdnPattern, '', 'Babel CDN script');
