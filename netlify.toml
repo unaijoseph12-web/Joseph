@@ -1,8 +1,8 @@
 [build]
-  publish = "."
+  command = "npm run build"
+  publish = "dist"
 
-# RWANDA JUSTICE is a static single-page HTML site.
-# No build command or package installation is required.
+# Production build precompiles JSX and serves core browser libraries locally.
 
 # Safer browser defaults for the public site.
 [[headers]]
