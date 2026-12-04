@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://unaijoseph12-web.github.io/Rwanda-Justice-2030/sitemap.xml
