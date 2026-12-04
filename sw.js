@@ -1,5 +1,5 @@
-const CACHE_NAME = 'rwanda-justice-shell-v2';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
+const CACHE_NAME = 'rwanda-justice-shell-v3';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './vendor/react.production.min.js', './vendor/react-dom.production.min.js', './vendor/supabase.js'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
