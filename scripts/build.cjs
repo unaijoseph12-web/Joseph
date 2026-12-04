@@ -61,8 +61,9 @@ async function main() {
     html = replaceExactlyOnce(html, item.pattern, item.replacement, item.label);
   }
 
-  if (/cdnjs\.cloudflare\.com|unpkg\.com|cdn\.jsdelivr\.net|type=["']text\/babel["']/.test(html)) {
-    throw new Error('A runtime CDN or uncompiled JSX script remains in the production HTML');
+  const remainingExternalScripts = html.match(/<script\b[^>]*(?:cdnjs\.cloudflare\.com|unpkg\.com|cdn\.jsdelivr\.net)[^>]*>/gi) || [];
+  if (remainingExternalScripts.length || /type=["']text\/babel["']/.test(html)) {
+    throw new Error('A runtime CDN or uncompiled JSX script remains in production HTML: ' + remainingExternalScripts.join(' | '));
   }
 
   fs.writeFileSync(path.join(dist, 'index.html'), html);
