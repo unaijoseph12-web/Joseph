@@ -10,10 +10,10 @@
 <title>RWANDA JUSTICE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.28.4/babel.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://unpkg.com/react@18.2.0/umd/react.production.min.js';}else{window.__rjFailedScript=this.src;}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js';}else{window.__rjFailedScript=this.src;}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.28.4/babel.min.js" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://unpkg.com/@babel/standalone@7.28.4/babel.min.js';}else{window.__rjFailedScript=this.src;}"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://unpkg.com/@supabase/supabase-js@2.57.4/dist/umd/supabase.js';}else{window.__rjFailedScript=this.src;}"></script>
 <style>
   :root {
     --ink: #12252b; --ink-soft: #4a5c61; --ink-faint: #7c8c90;
@@ -896,8 +896,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         '</p><p style="font-size:13px;">Please send this message to support so the issue can be fixed.</p></div>';
     }
     window.addEventListener('error', function (event) {
+      // Script resource failures are handled by each script's primary/fallback
+      // onerror handler below; do not replace the page before fallback loads.
+      if (event && event.target && event.target.tagName === 'SCRIPT') return;
       if (event && (event.error || event.message)) {
-        showStartupError(event.message || (event.error && event.error.message));
+        var detail = event.message || (event.error && event.error.message) || 'Unknown JavaScript error';
+        if (event.filename) detail += ' (' + event.filename + ':' + (event.lineno || 0) + ')';
+        showStartupError(detail);
       }
     }, true);
     window.addEventListener('unhandledrejection', function (event) {
@@ -908,7 +913,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       setTimeout(function () {
         var root = document.getElementById('root');
         if (root && root.innerHTML.trim() === '') {
-          showStartupError('The app did not render. Check the browser Console (F12) for the first red error.');
+          showStartupError(window.__rjFailedScript
+            ? 'A required script could not load from either source: ' + window.__rjFailedScript
+            : 'The app did not render. Check the browser Console (F12) for the first red error. Confirm React, ReactDOM, Babel and Supabase loaded.');
         }
       }, 5000);
     });
