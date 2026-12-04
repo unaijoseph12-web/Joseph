@@ -70,9 +70,9 @@ async function main() {
     fs.copyFileSync(path.join(root, '.nojekyll'), path.join(dist, '.nojekyll'));
   }
 
-  fs.copyFileSync(require.resolve('react/umd/react.production.min.js'), path.join(vendor, 'react.production.min.js'));
-  fs.copyFileSync(require.resolve('react-dom/umd/react-dom.production.min.js'), path.join(vendor, 'react-dom.production.min.js'));
-  fs.copyFileSync(require.resolve('@supabase/supabase-js/dist/umd/supabase.js'), path.join(vendor, 'supabase.js'));
+  fs.copyFileSync(path.join(root, 'node_modules/react/umd/react.production.min.js'), path.join(vendor, 'react.production.min.js'));
+  fs.copyFileSync(path.join(root, 'node_modules/react-dom/umd/react-dom.production.min.js'), path.join(vendor, 'react-dom.production.min.js'));
+  fs.copyFileSync(path.join(root, 'node_modules/@supabase/supabase-js/dist/umd/supabase.js'), path.join(vendor, 'supabase.js'));
 
   const required = [
     'index.html', 'manifest.webmanifest', 'sw.js', 'icon.svg',
