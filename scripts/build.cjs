@@ -37,6 +37,9 @@ async function main() {
   }).code;
   html = html.replace(babelScriptPattern, '<script>\n' + compiled + '\n</script>');
 
+  const babelCdnPattern = /<script\\b(?=[^>]*src=["'][^"']*babel-standalone\\/7\\.28\\.4\\/babel\\.min\\.js["'])[^>]*><\\/script>/i;
+  html = replaceExactlyOnce(html, babelCdnPattern, '', 'Babel CDN script');
+
   const scriptReplacements = [
     {
       pattern: /<script\b(?=[^>]*src=["'][^"']*react\/18\.2\.0\/umd\/react\.production\.min\.js["'])[^>]*><\/script>/i,
